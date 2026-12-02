@@ -16,6 +16,20 @@ describe("AsyncSeriesBailHook", () => {
 		expect(result).toMatchSnapshot();
 	});
 
+	it("should reject when a result interceptor throws after an async tap", async () => {
+		const hook = new AsyncSeriesBailHook([]);
+		hook.intercept({
+			result: () => {
+				throw new Error("interceptor error");
+			}
+		});
+		hook.tapAsync("Test", (callback) =>
+			setTimeout(() => callback(null, 42), 1)
+		);
+
+		await expect(hook.promise()).rejects.toThrow("interceptor error");
+	});
+
 	it("should not crash with many plugins", () => {
 		const hook = new AsyncSeriesBailHook(["x"]);
 		for (let i = 0; i < 1000; i++) {

@@ -91,6 +91,31 @@ describe("SyncBailHook", () => {
 		expect(mockTap).toHaveBeenCalled();
 	});
 
+	it("should call the error interceptor when a tap throws in call()", () => {
+		const hook = new SyncBailHook(["x"]);
+		const error = new Error("boom");
+
+		const mockError = jest.fn();
+		const mockResult = jest.fn();
+
+		hook.intercept({
+			error: mockError,
+			result: mockResult
+		});
+
+		hook.tap("test1", () => undefined);
+		hook.tap("test2", () => {
+			throw error;
+		});
+		hook.tap("test3", () => 10);
+
+		expect(() => hook.call(5)).toThrow(error);
+
+		expect(mockError).toHaveBeenCalledTimes(1);
+		expect(mockError).toHaveBeenLastCalledWith(error);
+		expect(mockResult).not.toHaveBeenCalled();
+	});
+
 	it("should throw on tapAsync", () => {
 		const hook = new SyncBailHook(["x"]);
 		expect(() => hook.tapAsync()).toThrow(/tapAsync/);

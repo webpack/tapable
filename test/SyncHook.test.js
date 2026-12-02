@@ -120,6 +120,51 @@ describe("SyncHook", () => {
 		expect(mock0).toHaveBeenLastCalledWith(1, 2);
 	});
 
+	it("should call the error interceptor when a tap throws in call()", () => {
+		const hook = new SyncHookTest(["arg1"]);
+		const error = new Error("boom");
+
+		const mockError = jest.fn();
+		const mockDone = jest.fn();
+		const mock2 = jest.fn();
+
+		hook.intercept({
+			error: mockError,
+			done: mockDone
+		});
+
+		hook.tap("Test1", () => {
+			throw error;
+		});
+		hook.tap("Test2", mock2);
+
+		expect(() => hook.call(1)).toThrow(error);
+
+		expect(mockError).toHaveBeenCalledTimes(1);
+		expect(mockError).toHaveBeenLastCalledWith(error);
+		expect(mockDone).not.toHaveBeenCalled();
+		expect(mock2).not.toHaveBeenCalled();
+	});
+
+	it("should report an error thrown by an interceptor", async () => {
+		const hook = new SyncHookTest([]);
+		const mockTap = jest.fn();
+		const mockCallback = jest.fn();
+		hook.intercept({
+			call: () => {
+				throw new Error("interceptor error");
+			}
+		});
+		hook.tap("Test", mockTap);
+
+		expect(() => hook.call()).toThrow("interceptor error");
+		hook.callAsync(mockCallback);
+		expect(mockCallback).toHaveBeenCalledTimes(1);
+		expect(mockCallback.mock.calls[0][0].message).toBe("interceptor error");
+		await expect(hook.promise()).rejects.toThrow("interceptor error");
+		expect(mockTap).not.toHaveBeenCalled();
+	});
+
 	it("should throw error on tapAsync", () => {
 		const hook = new SyncHookTest(["arg1", "arg2"]);
 		expect(() => hook.tapAsync()).toThrow(/tapAsync/);
@@ -128,5 +173,28 @@ describe("SyncHook", () => {
 	it("should throw error on tapPromise", () => {
 		const hook = new SyncHookTest(["arg1", "arg2"]);
 		expect(() => hook.tapPromise()).toThrow(/tapPromise/);
+	});
+
+	it("should report an error in callAsync when a tap throws a falsy value", () => {
+		for (const value of [null, undefined, 0, false, ""]) {
+			const hook = new SyncHookTest();
+			const mock = jest.fn();
+			const error = jest.fn();
+			const callback = jest.fn();
+			hook.intercept({ error });
+			hook.tap("A", () => {
+				throw value;
+			});
+			hook.tap("B", mock);
+
+			hook.callAsync(callback);
+
+			expect(mock).not.toHaveBeenCalled();
+			expect(callback).toHaveBeenCalledTimes(1);
+			const [[err]] = callback.mock.calls;
+			expect(err).toBeInstanceOf(Error);
+			expect(err.message).toBe(`Tap function (tap) throws "${value}" value`);
+			expect(error).toHaveBeenCalledWith(err);
+		}
 	});
 });

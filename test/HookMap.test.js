@@ -54,6 +54,62 @@ describe("HookMap", () => {
 		expect(map.get("bar")).toBe(hook);
 	});
 
+	it("should keep the hook cached by a nested for(...) from an interceptor", () => {
+		const map = new HookMapTest(() => new SyncHook(["a"]));
+		const mock = jest.fn();
+		const installed = new Set();
+
+		map.intercept({
+			factory: (key, hook) => {
+				if (!installed.has(key)) {
+					installed.add(key);
+					map.for(key).tap("lazy", mock);
+				}
+				return hook;
+			}
+		});
+
+		const hook = map.for("k");
+		expect(map.get("k")).toBe(hook);
+		expect(map.for("k")).toBe(hook);
+
+		hook.call(1);
+		expect(mock).toHaveBeenCalledTimes(1);
+		expect(mock).toHaveBeenCalledWith(1);
+	});
+
+	it("should keep the hook cached by a nested for(...) from the factory", () => {
+		const mock = jest.fn();
+		let nested = false;
+		const map = new HookMapTest((key) => {
+			if (!nested) {
+				nested = true;
+				map.for(key).tap("lazy", mock);
+			}
+			return new SyncHook(["a"]);
+		});
+
+		const hook = map.for("k");
+		expect(map.get("k")).toBe(hook);
+
+		hook.call(1);
+		expect(mock).toHaveBeenCalledTimes(1);
+		expect(mock).toHaveBeenCalledWith(1);
+	});
+
+	it("should treat an undefined interceptor factory as pass-through", () => {
+		const created = new SyncHook();
+		const map = new HookMapTest(() => created);
+		const factory = jest.fn((key, hook) => hook);
+
+		map.intercept({ factory: undefined });
+		map.intercept({ factory });
+
+		expect(map.for("bar")).toBe(created);
+		expect(map.get("bar")).toBe(created);
+		expect(factory).toHaveBeenCalledWith("bar", created);
+	});
+
 	it("should forward deprecated tap helpers to the underlying hook", () => {
 		const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
 		const map = new HookMapTest(() => new SyncHook(["a"]));

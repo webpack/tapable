@@ -64,6 +64,19 @@ describe("Hook", () => {
 		expect(interceptorCalls).toEqual([1]);
 	});
 
+	it("should not expose taps/interceptors on the withOptions wrapper", () => {
+		const hook = new SyncHook(["a"]);
+		const wrapped = hook.withOptions({ stage: 10 });
+
+		wrapped.tap("A", () => {});
+		wrapped.intercept({});
+
+		expect(hook.taps).toHaveLength(1);
+		expect(hook.interceptors).toHaveLength(1);
+		expect(wrapped.taps).toBeUndefined();
+		expect(wrapped.interceptors).toBeUndefined();
+	});
+
 	it("should allow nested withOptions to merge options", () => {
 		const hook = new SyncHook();
 		const nested = hook.withOptions({ stage: -5 }).withOptions({ before: "Z" });
@@ -77,6 +90,196 @@ describe("Hook", () => {
 		hook.intercept({ register: () => undefined });
 		hook.tap("A", () => {});
 		expect(hook.taps[0].name).toBe("A");
+	});
+
+	it("should keep existing taps when an interceptor's register returns undefined", () => {
+		const hook = new SyncHook();
+		const calls = [];
+		hook.tap("A", () => calls.push("A"));
+		hook.intercept({ register: () => undefined });
+		expect(hook.taps[0].name).toBe("A");
+		hook.call();
+		expect(calls).toEqual(["A"]);
+	});
+
+	it("should call an interceptor's register with the same this for existing and later taps", () => {
+		const hook = new SyncHook();
+		hook.tap("A", () => {});
+		hook.tap("B", () => {});
+		hook.intercept({
+			nextId: 1,
+			register(tap) {
+				return { ...tap, id: this.nextId++ };
+			}
+		});
+		hook.tap("C", () => {});
+		hook.tap("D", () => {});
+		expect(hook.taps.map((tap) => tap.id)).toEqual([1, 2, 3, 4]);
+	});
+
+	it("should call register of an interceptor added during register for the tap being registered", () => {
+		const hook = new SyncHook();
+		const registered = [];
+		const wrapped = [];
+		hook.intercept({
+			register(tap) {
+				if (tap.name === "B") {
+					hook.intercept({
+						register(tap) {
+							registered.push(tap.name);
+							const { fn } = tap;
+							return {
+								...tap,
+								fn: () => {
+									wrapped.push(tap.name);
+									return fn();
+								}
+							};
+						}
+					});
+				}
+				return tap;
+			}
+		});
+		hook.tap("A", () => {});
+		hook.tap("B", () => {});
+		hook.tap("C", () => {});
+		hook.call();
+		expect(registered).toEqual(["A", "B", "C"]);
+		expect(wrapped).toEqual(["A", "B", "C"]);
+	});
+
+	it("should call the current taps through a reference to call saved before they changed", () => {
+		const hook = new SyncHook(["arg"]);
+		const calls = [];
+		hook.tap("A", (arg) => calls.push(`A ${arg}`));
+		hook.call(1);
+		const saved = hook.call.bind(hook);
+
+		hook.tap("B", (arg) => calls.push(`B ${arg}`));
+		saved(2);
+		hook.intercept({ call: (arg) => calls.push(`call ${arg}`) });
+		saved(3);
+		hook.call(4);
+		saved(5);
+
+		expect(calls).toEqual([
+			"A 1",
+			"A 2",
+			"B 2",
+			"call 3",
+			"A 3",
+			"B 3",
+			"call 4",
+			"A 4",
+			"B 4",
+			"call 5",
+			"A 5",
+			"B 5"
+		]);
+	});
+
+	it("should call a tap added while the arguments of the call are evaluated", () => {
+		const hook = new SyncHook(["arg"]);
+		const calls = [];
+		hook.tap("A", (arg) => calls.push(`A ${arg}`));
+		hook.call(1);
+		const tapAndGetArgument = () => {
+			hook.tap("B", (arg) => calls.push(`B ${arg}`));
+			return 2;
+		};
+		// `hook.call` is read before `tapAndGetArgument()` is evaluated
+		hook.call(tapAndGetArgument());
+
+		expect(calls).toEqual(["A 1", "A 2", "B 2"]);
+	});
+
+	it("should not call a tap as another type through saved references to callAsync and promise", async () => {
+		const hook = new AsyncSeriesHook(["arg"]);
+		const calls = [];
+		hook.tap("A", (arg) => calls.push(`A ${arg}`));
+		await new Promise((resolve) => {
+			hook.callAsync(1, resolve);
+		});
+		await hook.promise(2);
+		const savedCallAsync = hook.callAsync.bind(hook);
+		const savedPromise = hook.promise.bind(hook);
+
+		// B takes the index that the saved functions call as a sync tap
+		hook.tapAsync({ name: "B", stage: -1 }, (arg, callback) => {
+			calls.push(`B ${arg}`);
+			setImmediate(callback);
+		});
+		// recompile, so that the hook holds the functions of the new taps
+		await new Promise((resolve) => {
+			hook.callAsync(3, resolve);
+		});
+		await hook.promise(4);
+		await new Promise((resolve) => {
+			savedCallAsync(5, resolve);
+		});
+		await savedPromise(6);
+
+		expect(calls).toEqual([
+			"A 1",
+			"A 2",
+			"B 3",
+			"A 3",
+			"B 4",
+			"A 4",
+			"B 5",
+			"A 5",
+			"B 6",
+			"A 6"
+		]);
+	});
+
+	it("should pass the tap that runs to tap interceptors when a tap is inserted during a call", () => {
+		const hookClasses = [
+			SyncHook,
+			SyncBailHook,
+			SyncLoopHook,
+			SyncWaterfallHook,
+			AsyncParallelHook,
+			AsyncParallelBailHook,
+			AsyncSeriesHook,
+			AsyncSeriesBailHook,
+			AsyncSeriesLoopHook,
+			AsyncSeriesWaterfallHook
+		];
+
+		for (const HookClass of hookClasses) {
+			for (const options of [{ stage: -1 }, { before: "A" }]) {
+				const hook = new HookClass(["arg"]);
+				const announced = [];
+				const executed = [];
+				hook.intercept({ tap: (tap) => announced.push(tap.name) });
+				hook.tap("A", () => {
+					executed.push("A");
+					if (hook.taps.length === 2) {
+						// Sorts ahead of "A" and shifts the entries of `hook.taps`
+						// while the compiled call is still running.
+						hook.tap({ name: "Added", ...options }, () => {
+							executed.push("Added");
+						});
+					}
+				});
+				hook.tap("B", () => {
+					executed.push("B");
+				});
+
+				hook.callAsync(1, () => {});
+				expect(executed).toEqual(["A", "B"]);
+				expect(announced).toEqual(executed);
+
+				// The next call is recompiled and includes the added tap.
+				announced.length = 0;
+				executed.length = 0;
+				hook.callAsync(1, () => {});
+				expect(executed).toEqual(["Added", "A", "B"]);
+				expect(announced).toEqual(executed);
+			}
+		}
 	});
 
 	it("should throw when options.name is missing entirely on an object tap", () => {
@@ -192,6 +395,23 @@ describe("Hook", () => {
 		);
 	});
 
+	it("should not modify the options object passed to tap", () => {
+		const hook = new SyncHook();
+		const frozen = Object.freeze({ name: "A", stage: 10 });
+		const padded = { name: " B ", stage: 20 };
+
+		// Options with a key besides `name` go through the slow path, which
+		// must put the trimmed name on its own copy of the options.
+		expect(() => hook.tap(frozen, () => {})).not.toThrow();
+		hook.tap(padded, () => {});
+
+		expect(hook.taps.map((tap) => [tap.name, tap.stage])).toEqual([
+			["A", 10],
+			["B", 20]
+		]);
+		expect(padded).toEqual({ name: " B ", stage: 20 });
+	});
+
 	it("should preserve custom tap options (e.g. webpack's `additionalAssets`) on the tap descriptor", () => {
 		const hook = new SyncHook();
 
@@ -207,6 +427,35 @@ describe("Hook", () => {
 		expect(hook.taps[0].additionalAssets).toBe(true);
 		expect(hook.taps[1].name).toBe("B");
 		expect(hook.taps[1].extra).toBe("value");
+	});
+
+	it("should preserve symbol-keyed custom tap options on the tap descriptor", () => {
+		const hook = new SyncHook();
+		const custom = Symbol("custom");
+		/** @type {unknown[]} */
+		const registered = [];
+		hook.intercept({
+			register: (tap) => {
+				registered.push(tap[custom]);
+				return tap;
+			}
+		});
+
+		// Only `name` plus a symbol key - `for...in` can't see the symbol, so
+		// the fast-path in `_tap` must check for it explicitly.
+		hook.tap({ name: "A", [custom]: "value" }, () => {});
+		// Slow path, for completeness.
+		hook.tap({ name: "B", stage: 10, [custom]: "value" }, () => {});
+		// Options merged by `withOptions` go through the same path.
+		hook.withOptions({ [custom]: "value" }).tap("C", () => {});
+
+		expect(hook.taps.map((tap) => tap.name)).toEqual(["A", "C", "B"]);
+		expect(hook.taps.map((tap) => tap[custom])).toEqual([
+			"value",
+			"value",
+			"value"
+		]);
+		expect(registered).toEqual(["value", "value", "value"]);
 	});
 
 	describe("instance shape (V8 hidden-class layout)", () => {
@@ -232,6 +481,8 @@ describe("Hook", () => {
 			"_promise",
 			"promise",
 			"_x",
+			"_taps",
+			"_version",
 			"compile",
 			"tap",
 			"tapAsync",
@@ -339,6 +590,110 @@ describe("Hook", () => {
 		});
 	});
 
+	it("should pass null as error to the callAsync callback on success", async () => {
+		const hookClasses = [
+			SyncHook,
+			SyncBailHook,
+			SyncLoopHook,
+			SyncWaterfallHook,
+			AsyncParallelHook,
+			AsyncParallelBailHook,
+			AsyncSeriesHook,
+			AsyncSeriesBailHook,
+			AsyncSeriesLoopHook,
+			AsyncSeriesWaterfallHook
+		];
+
+		for (const HookClass of hookClasses) {
+			const hook = new HookClass(["arg"]);
+			const callAsync = () =>
+				new Promise((resolve) => {
+					hook.callAsync("value", (...args) => resolve(args));
+				});
+			// Only waterfall hooks complete with a result when no tap returns one
+			const expected = HookClass.name.includes("Waterfall")
+				? [null, "value"]
+				: [null];
+
+			expect(await callAsync()).toStrictEqual(expected);
+
+			hook.tap("sync", () => {});
+
+			expect(await callAsync()).toStrictEqual(expected);
+
+			if (HookClass.name.startsWith("Async")) {
+				hook.tapAsync("async", (arg, callback) => callback());
+				hook.tapPromise("promise", () => Promise.resolve());
+
+				expect(await callAsync()).toStrictEqual(expected);
+			}
+		}
+	});
+
+	describe("instanceof", () => {
+		// The hook factories have a null `prototype`, `Symbol.hasInstance`
+		// makes `instanceof` follow the class hierarchy of `tapable.d.ts`.
+		const syncSubclasses = [SyncBailHook, SyncLoopHook, SyncWaterfallHook];
+		const asyncClasses = [
+			AsyncParallelHook,
+			AsyncParallelBailHook,
+			AsyncSeriesHook,
+			AsyncSeriesBailHook,
+			AsyncSeriesLoopHook,
+			AsyncSeriesWaterfallHook
+		];
+		const classes = [SyncHook, ...syncSubclasses, ...asyncClasses];
+
+		it("should be true only for hooks created by the class", () => {
+			for (const HookClass of classes) {
+				const hook = new HookClass(["arg"]);
+
+				for (const OtherClass of classes) {
+					expect(hook instanceof OtherClass).toBe(
+						OtherClass === HookClass ||
+							(OtherClass === SyncHook && syncSubclasses.includes(HookClass))
+					);
+				}
+			}
+		});
+
+		it("should treat the other sync hooks as subclasses of SyncHook", () => {
+			for (const HookClass of syncSubclasses) {
+				expect(new HookClass(["arg"]) instanceof SyncHook).toBe(true);
+				expect(new SyncHook(["arg"]) instanceof HookClass).toBe(false);
+			}
+		});
+
+		it("should be false for values that are not hooks", () => {
+			const values = [
+				null,
+				undefined,
+				0,
+				"hook",
+				{},
+				() => {},
+				{ constructor: SyncHook },
+				new HookTest(["arg"]),
+				new SyncHook().withOptions({ stage: 1 })
+			];
+
+			for (const HookClass of classes) {
+				for (const value of values) {
+					expect(value instanceof HookClass).toBe(false);
+				}
+			}
+		});
+
+		it("should use the default check for classes extending a hook class", () => {
+			for (const HookClass of classes) {
+				class NamedHook extends HookClass {}
+
+				expect(new HookClass(["arg"]) instanceof NamedHook).toBe(false);
+				expect({} instanceof NamedHook).toBe(false);
+			}
+		});
+	});
+
 	it("should not ignore invalid before values", () => {
 		// A plugin may use a hook that will never be executed
 		const hook = new SyncHook();
@@ -382,5 +737,150 @@ describe("Hook", () => {
 		calls.length = 0;
 		hook.call();
 		expect(calls).toEqual(["C", "B", "A", "D", "E"]);
+	});
+
+	it("should treat a NaN stage as the default stage", () => {
+		const hook = new SyncHook();
+
+		const calls = [];
+
+		hook.tap({ name: "A", stage: 10 }, () => calls.push("A"));
+		hook.tap({ name: "B", stage: Number.NaN }, () => calls.push("B"));
+		// Taps registered after the NaN one must still be ordered by stage
+		hook.tap("C", () => calls.push("C"));
+		hook.tap({ name: "D", stage: 5 }, () => calls.push("D"));
+		hook.tap({ name: "E", stage: -5 }, () => calls.push("E"));
+
+		hook.call();
+		expect(calls).toEqual(["E", "B", "C", "D", "A"]);
+	});
+
+	it("should trim before values like tap names", () => {
+		const hook = new SyncHook();
+
+		const calls = [];
+
+		hook.tap({ name: "First", stage: -10 }, () => calls.push("First"));
+		hook.tap("A ", () => calls.push("A"));
+		hook.tap({ name: " B" }, () => calls.push("B"));
+
+		hook.tap(
+			{
+				name: "C",
+				before: "A "
+			},
+			() => calls.push("C")
+		);
+
+		hook.tap(
+			{
+				name: "D",
+				before: [" B", " A "]
+			},
+			() => calls.push("D")
+		);
+
+		hook.tap(
+			{
+				name: "E",
+				before: [" B", 1]
+			},
+			() => calls.push("E")
+		);
+
+		hook.call();
+		expect(calls).toEqual(["E", "First", "C", "D", "A", "B"]);
+	});
+
+	it("should insert before all taps sharing a name used in before", () => {
+		const hook = new SyncHook();
+
+		const calls = [];
+
+		hook.tap("X", () => calls.push("X"));
+		hook.tap("A", () => calls.push("A1"));
+		hook.tap("Y", () => calls.push("Y"));
+		hook.tap("A", () => calls.push("A2"));
+
+		hook.tap(
+			{
+				name: "B",
+				before: "A"
+			},
+			() => calls.push("B")
+		);
+
+		calls.length = 0;
+		hook.call();
+		expect(calls).toEqual(["X", "B", "A1", "Y", "A2"]);
+
+		hook.tap(
+			{
+				name: "C",
+				before: ["A", "Y"],
+				stage: 5
+			},
+			() => calls.push("C")
+		);
+
+		calls.length = 0;
+		hook.call();
+		expect(calls).toEqual(["X", "B", "C", "A1", "Y", "A2"]);
+
+		hook.tap(
+			{
+				name: "D",
+				before: "A",
+				stage: -5
+			},
+			() => calls.push("D")
+		);
+
+		calls.length = 0;
+		hook.call();
+		expect(calls).toEqual(["D", "X", "B", "C", "A1", "Y", "A2"]);
+	});
+
+	it("should keep every tap when an interceptor's register taps the same hook", () => {
+		const hook = new SyncHook();
+
+		const calls = [];
+		hook.tap("A", () => calls.push("A"));
+		hook.tap("B", () => calls.push("B"));
+		hook.tap("C", () => calls.push("C"));
+
+		const registered = [];
+		let tapped = false;
+		hook.intercept({
+			register: (tap) => {
+				registered.push(tap.name);
+				if (tap.name === "B" && !tapped) {
+					tapped = true;
+					// lands in front of the tap that is being visited
+					hook.tap({ name: "First", stage: -1 }, () => calls.push("First"));
+					// lands exactly where the tap that is being visited was
+					hook.tap({ name: "BeforeB", before: "B" }, () =>
+						calls.push("BeforeB")
+					);
+					// lands behind the taps that are still to be visited
+					hook.tap("Last", () => calls.push("Last"));
+				}
+				return { ...tap, seen: true };
+			}
+		});
+
+		expect(registered).toEqual(["A", "B", "First", "BeforeB", "Last", "C"]);
+		expect(hook.taps.map((tap) => tap.name)).toEqual([
+			"First",
+			"A",
+			"BeforeB",
+			"B",
+			"C",
+			"Last"
+		]);
+		expect(hook.taps.every((tap) => tap.seen)).toBe(true);
+
+		hook.call();
+		expect(calls).toEqual(["First", "A", "BeforeB", "B", "C", "Last"]);
 	});
 });
