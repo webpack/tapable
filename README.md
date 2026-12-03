@@ -24,7 +24,7 @@ npm install --save tapable
 
 ## Usage
 
-All Hook constructors take one optional argument, which is a list of argument names as strings.
+All Hook constructors take one optional argument, which is a list of argument names as strings. It can only be omitted when the hook has no arguments; waterfall hooks need at least one.
 
 ```js
 const hook = new SyncHook(["arg1", "arg2", "arg3"]);
@@ -148,7 +148,9 @@ A plugin registers a callback on a hook using one of the `tap*` methods. The hoo
 
 - `hook.tap(nameOrOptions, fn)` — register a synchronous callback.
 - `hook.tapAsync(nameOrOptions, fn)` — register a callback-based async callback. The last argument passed to `fn` is a node-style callback `(err, result)`.
-- `hook.tapPromise(nameOrOptions, fn)` — register a promise-returning async callback. If `fn` returns something that is not thenable, the hook throws.
+- `hook.tapPromise(nameOrOptions, fn)` — register a promise-returning async callback. If `fn` returns something that is not thenable, this is reported as an error of the tap.
+
+An exception thrown synchronously by a `tapAsync` or `tapPromise` callback is handled like an error passed to the tap's callback or a rejected promise. It is not thrown by `callAsync`.
 
 The first argument can be either a string (the plugin name) or an options object that also allows influencing the order in which taps run:
 
@@ -327,7 +329,7 @@ hook.call({});
 
 ### AsyncParallelHook
 
-An asynchronous hook that runs all of its tapped functions in parallel. It completes when every tap has signalled completion (sync return, callback, or promise resolution). Return values and resolution values are ignored; `callAsync`'s callback is invoked with no result and `promise()` resolves to `undefined`. If any tap errors, the error is forwarded and remaining taps still complete but their results are discarded.
+An asynchronous hook that starts its tapped functions in registration order, without waiting for the previous one to complete. It completes when every tap has signalled completion (sync return, callback, or promise resolution). Return values and resolution values are ignored; `callAsync`'s callback is invoked with no result and `promise()` resolves to `undefined`. If any tap errors, the error is forwarded. Taps that have already been started still complete but their results are discarded; taps that have not been started yet, because an earlier one threw or passed an error to its callback synchronously, are not started.
 
 - Tap methods: `tap`, `tapAsync`, `tapPromise`
 - Call methods: `callAsync`, `promise`
@@ -345,7 +347,7 @@ await hook.promise("https://example.com");
 
 ### AsyncParallelBailHook
 
-Like `AsyncParallelHook`, but designed to bail out with a result. All tapped functions start in parallel; the first tap to produce a non-`undefined` value (synchronously, via its callback, or by resolving its promise) determines the hook’s result. The remaining taps continue to run but their results are ignored. Order is determined by tap registration order: an earlier tap’s value takes precedence over a later one’s, even if the later one finishes first.
+Like `AsyncParallelHook`, but designed to bail out with a result. The first tap to produce a non-`undefined` value (synchronously, via its callback, or by resolving its promise) determines the hook’s result. Taps that have already been started continue to run but their results are ignored. Once a tap has produced a value or an error, taps registered after it that have not been started yet are not started, even if earlier taps are still pending. Order is determined by tap registration order: an earlier tap’s value takes precedence over a later one’s, even if the later one finishes first.
 
 - Tap methods: `tap`, `tapAsync`, `tapPromise`
 - Call methods: `callAsync`, `promise`
@@ -453,10 +455,12 @@ myCar.hooks.calculateRoutes.intercept({
 | `loop`     | `(...args) => void`              | At the start of each iteration of a `SyncLoopHook` / `AsyncSeriesLoopHook`.                                                                |
 | `error`    | `(err: Error) => void`           | Whenever a tap throws, rejects, or calls its callback with an error.                                                                       |
 | `result`   | `(result: any) => void`          | When a bail or waterfall hook produces a value, or when a tap produces one for a loop hook.                                                |
-| `done`     | `() => void`                     | When the hook finishes successfully (no error, no early bail).                                                                             |
+| `done`     | `() => void`                     | When the hook finishes successfully without a result (no error, no early bail). Waterfall hooks always call `result` instead.              |
 | `register` | `(tap: Tap) => Tap \| undefined` | Once per tap at registration time (including taps that existed before the interceptor was added). Return a new `Tap` object to replace it. |
 | `name`     | `string`                         | Optional label used by ecosystems for debugging.                                                                                           |
 | `context`  | `boolean`                        | Opt into the shared `context` object. See [Context](#context).                                                                             |
+
+If a `call`, `tap`, `loop`, `error`, `result` or `done` handler throws, the hook fails with that error: `hook.call()` throws it, `hook.callAsync()` passes it to its callback and `hook.promise()` rejects with it.
 
 Adding an interceptor invalidates the hook's compiled call function — the next `call` / `callAsync` / `promise` recompiles it so that the new interceptor is woven in.
 
@@ -543,7 +547,7 @@ The generated function is tailored to:
 - **Context** — a `_context` object is only created when at least one tap or interceptor opts into it with `context: true`.
 - **Arity** — the generated code hard-codes the number of arguments declared when the hook was constructed, so no `arguments`/rest handling happens at runtime.
 
-The compiled function is invalidated (reset back to a one-shot "recompile then call" trampoline) whenever the hook's shape changes — i.e. on any new `tap*` or `intercept` call. Steady-state calls therefore run straight through the cached function with no per-tap branching.
+The compiled function is invalidated (reset back to a one-shot "recompile then call" trampoline) whenever the hook's shape changes — i.e. on any new `tap*` or `intercept` call. Steady-state calls therefore run straight through the cached function with no per-tap branching. A compiled function that was read from the hook before such a change (for example `const call = hook.call.bind(hook)`) starts with a check for it and hands over to the trampoline, so it never runs for taps it was not compiled for.
 
 ### Why this matters
 

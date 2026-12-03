@@ -5,6 +5,7 @@ Object {
   "async": Object {
     "callAsyncBrokenPromise": Object {
       "error": "Tap function (tapPromise) did not return promise (returned this is not a promise)",
+      "type": "async",
     },
     "callAsyncMixed": Object {
       "type": "async",

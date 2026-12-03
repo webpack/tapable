@@ -31,6 +31,19 @@ export default defineConfig([
 		}
 	},
 	{
+		// Type tests only need to type-check: values are created for their
+		// types, and callbacks are empty on purpose.
+		files: ["test/types/**/*"],
+		rules: {
+			"no-new": "off",
+			"no-lone-blocks": "off",
+			"import/extensions": "off",
+			"@typescript-eslint/no-unused-vars": "off",
+			"@typescript-eslint/no-empty-function": "off",
+			"@typescript-eslint/no-unused-expressions": "off"
+		}
+	},
+	{
 		files: ["benchmark/**/*"],
 		languageOptions: {
 			parserOptions: {
