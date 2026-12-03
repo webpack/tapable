@@ -1,0 +1,197 @@
+// Type tests for `tapable.d.ts`, checked by `npm run lint:types`.
+// Every `@ts-expect-error` must still be an error, and everything else must
+// type-check, so a change to the typings that breaks existing usage, or that
+// stops rejecting wrong usage, fails the lint.
+// Findings of the tapable-20261129-005 scan are referenced by their id.
+
+import tapable, {
+	AsyncParallelBailHook,
+	AsyncParallelHook,
+	AsyncSeriesBailHook,
+	AsyncSeriesHook,
+	AsyncSeriesLoopHook,
+	AsyncSeriesWaterfallHook,
+	type HookInterceptor,
+	HookMap,
+	MultiHook,
+	SyncBailHook,
+	SyncHook,
+	SyncLoopHook,
+	SyncWaterfallHook,
+	type TypedHookMap
+} from "../../tapable";
+
+/** Fails to compile unless `A` and `B` are the same type. */
+type Equal<A, B> =
+	(<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2
+		? true
+		: false;
+const assertType = <T extends true>(): T => true as T;
+
+// --- Common usage keeps working -------------------------------------------
+
+{
+	const hook = new SyncHook<[number, string]>(["a", "b"], "name");
+	hook.tap("A", (a, b) => {
+		assertType<Equal<typeof a, number>>();
+		assertType<Equal<typeof b, string>>();
+	});
+	hook.tap({ name: "B", stage: -1, before: "A" }, () => {});
+	hook.call(1, "x");
+	// @ts-expect-error wrong argument type
+	hook.call("1", "x");
+	// @ts-expect-error tapAsync on a sync hook
+	hook.tapAsync("C", () => {});
+}
+
+{
+	const hook = new AsyncSeriesHook<[string]>(["a"]);
+	hook.tapAsync("A", (a, callback) => callback());
+	hook.tapPromise("B", async () => {});
+	hook.tap("C", () => {});
+	hook.callAsync("x", (err) => {
+		// VAN9OSWX: the callback is called with `null` on success
+		assertType<Equal<typeof err, Error | null>>();
+	});
+	const promise: Promise<void> = hook.promise("x");
+}
+
+{
+	const hook = new SyncWaterfallHook<[number]>(["n"]);
+	hook.tap("A", (n) => n + 1);
+	const result: number = hook.call(1);
+}
+
+{
+	const hook = new AsyncSeriesWaterfallHook<[string, number]>(["s", "n"]);
+	hook.tapPromise("A", async (s) => s);
+	hook.promise("x", 1).then((s: string) => s);
+}
+
+{
+	const hooks = new HookMap((key: string) => new SyncHook<[number]>(["n"]));
+	hooks.for("a").tap("A", (n: number) => {});
+	const maybe: SyncHook<[number]> | undefined = hooks.get("a");
+}
+
+{
+	const typed = null as unknown as TypedHookMap<{
+		a: SyncHook<[number]>;
+		b: AsyncSeriesHook<[string]>;
+	}>;
+	typed.for("a").call(1);
+	typed.for("b").callAsync("x", () => {});
+}
+
+{
+	new SyncHook();
+	new SyncHook<[]>([]);
+	new AsyncParallelHook<[]>();
+	new SyncLoopHook<[]>();
+	new AsyncSeriesBailHook<[number], string>(["n"]);
+}
+
+// --- Bail hooks (80Z0PS4F) -------------------------------------------------
+
+{
+	const hook = new SyncBailHook<[number], string>(["n"]);
+	// Nothing bails when no tap returns a value.
+	assertType<Equal<ReturnType<typeof hook.call>, string | undefined>>();
+	const async = new AsyncParallelBailHook<[number], string>(["n"]);
+	async.callAsync(1, (err, result) => {
+		assertType<Equal<typeof result, string | undefined>>();
+	});
+}
+
+// --- Argument names (DREFCUUB, CodeRabbit #302) ----------------------------
+
+{
+	// @ts-expect-error a hook with arguments needs their names
+	new SyncHook<[number]>();
+	// @ts-expect-error one name per argument
+	new SyncHook<[number, string]>(["a"]);
+	// @ts-expect-error optional arguments need names too
+	new AsyncSeriesHook<[string?]>([]);
+	const hook = new AsyncSeriesHook<[string?]>(["a"]);
+	hook.callAsync(undefined, () => {});
+	// @ts-expect-error DXWJNPQB: the callback goes after the optional argument
+	hook.callAsync(() => {});
+}
+
+// --- `before` (OWD9BL25) ---------------------------------------------------
+
+{
+	const hook = new SyncHook<[]>();
+	hook.tap({ name: "A", before: ["B", "C"] }, () => {});
+	hook.withOptions({ before: ["B"] }).tap("D", () => {});
+}
+
+// --- AsyncSeriesLoopHook (1QPUZYBJ) ----------------------------------------
+
+{
+	const hook = new AsyncSeriesLoopHook<[]>();
+	// A tap restarts the loop by returning something other than undefined.
+	hook.tap("A", () => true);
+	hook.tapPromise("B", async () => true);
+	hook.tapAsync("C", (callback) => callback(null, true));
+}
+
+// --- Variance (Z925O699) ---------------------------------------------------
+
+{
+	// A hook stays assignable to one with wider argument types, as before
+	// 2.3.4. Interceptor `call` and `loop` are methods for this reason.
+	const narrow = new SyncHook<[string]>(["s"]);
+	const wide: SyncHook<[string | number]> = narrow;
+	const interceptor: HookInterceptor<[string], void> = {
+		call(s) {
+			assertType<Equal<typeof s, string>>();
+		},
+		loop(s) {}
+	};
+	narrow.intercept(interceptor);
+	// Register may return nothing to keep the tap.
+	narrow.intercept({ register: () => {} });
+}
+
+// --- withOptions (EBEMD7LO, CodeRabbit #302) -------------------------------
+
+{
+	const hook = new SyncHook<[number]>(["n"]);
+	const view = hook.withOptions({ stage: 1 });
+	view.tap("A", () => {});
+	view.withOptions({}).tap("B", () => {});
+	// @ts-expect-error the wrapper has no taps
+	view.taps;
+	// @ts-expect-error the wrapper has no interceptors
+	view.interceptors;
+	// @ts-expect-error the wrapper can't be called
+	view.call(1);
+}
+
+// --- MultiHook (024AXIO7, CodeRabbit #302) ---------------------------------
+
+{
+	const multi = new MultiHook([new SyncHook<[number]>(["n"])]);
+	multi.tap("A", () => {});
+	// @ts-expect-error tap needs a callback
+	multi.tap("A");
+	multi.intercept({ call: () => {} });
+	const used: boolean = multi.isUsed();
+	multi.hooks[0].call(1);
+	const view = multi.withOptions({ stage: 1 });
+	view.hooks[0].tap("B", () => {});
+	// @ts-expect-error the wrapped hooks can't be called
+	view.hooks[0].call(1);
+}
+
+// --- Exports (PTP9QZXI, 788XYY5W, XCVXZRR2) --------------------------------
+
+{
+	// The default import is the module itself.
+	const hook: SyncHook<[]> = new tapable.SyncHook<[]>();
+	// The hook classes are classes at runtime too.
+	const isHook: boolean = hook instanceof SyncHook;
+	// @ts-expect-error `Hook` is a type, not a value
+	tapable.Hook;
+}

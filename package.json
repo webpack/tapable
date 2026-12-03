@@ -24,7 +24,7 @@
   ],
   "scripts": {
     "lint": "npm run lint:code && npm run lint:types && npm run fmt:check",
-    "lint:types": "tsc --pretty --noEmit",
+    "lint:types": "tsc --pretty --noEmit && tsc --pretty -p test/types",
     "lint:code": "eslint --cache .",
     "fmt": "npm run fmt:base -- --log-level warn --write",
     "fmt:check": "npm run fmt:base -- --check",
