@@ -100,7 +100,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2();
-if (!_promise2 || !_promise2.then)
+if (!_promise2 || typeof _promise2.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
@@ -126,7 +126,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
   var _promise2 = _fn2();
-  if (!_promise2 || !_promise2.then)
+  if (!_promise2 || typeof _promise2.then !== \\"function\\")
     throw new Error(
       \\"Tap function (tapPromise) did not return promise (returned \\" +
         _promise2 +
@@ -163,7 +163,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2();
-if (!_promise2 || !_promise2.then)
+if (!_promise2 || typeof _promise2.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
@@ -189,7 +189,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
   var _promise2 = _fn2();
-  if (!_promise2 || !_promise2.then)
+  if (!_promise2 || typeof _promise2.then !== \\"function\\")
     throw new Error(
       \\"Tap function (tapPromise) did not return promise (returned \\" +
         _promise2 +
@@ -384,7 +384,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || !_promise2.then)
+if (!_promise2 || typeof _promise2.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
@@ -410,7 +410,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
   var _promise2 = _fn2(a, b, c);
-  if (!_promise2 || !_promise2.then)
+  if (!_promise2 || typeof _promise2.then !== \\"function\\")
     throw new Error(
       \\"Tap function (tapPromise) did not return promise (returned \\" +
         _promise2 +
@@ -447,7 +447,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || !_promise2.then)
+if (!_promise2 || typeof _promise2.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
@@ -473,7 +473,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
   var _promise2 = _fn2(a, b, c);
-  if (!_promise2 || !_promise2.then)
+  if (!_promise2 || typeof _promise2.then !== \\"function\\")
     throw new Error(
       \\"Tap function (tapPromise) did not return promise (returned \\" +
         _promise2 +
@@ -576,6 +576,7 @@ _interceptors[0].tap(_tap1);
 _interceptors[1].tap(_tap1);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -610,6 +611,10 @@ try {
   _interceptors[1].tap(_tap1);
 } catch (_interceptorError0) {
   _hasInterceptorError0 = true;
+  if (!_interceptorError0)
+    _interceptorError0 = new Error(
+      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+    );
   onError(_interceptorError0);
 }
 if (!_hasInterceptorError0) {
@@ -645,6 +650,7 @@ _interceptors[0].tap(_tap1);
 _interceptors[1].tap(_tap1);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -679,6 +685,10 @@ try {
   _interceptors[1].tap(_tap1);
 } catch (_interceptorError0) {
   _hasInterceptorError0 = true;
+  if (!_interceptorError0)
+    _interceptorError0 = new Error(
+      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+    );
   onError(_interceptorError0);
 }
 if (!_hasInterceptorError0) {
@@ -714,6 +724,7 @@ _interceptors[0].tap(_tap2);
 _interceptors[1].tap(_tap2);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -722,7 +733,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || !_promise2.then)
+if (!_promise2 || typeof _promise2.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
@@ -751,6 +762,10 @@ try {
   _interceptors[1].tap(_tap2);
 } catch (_interceptorError0) {
   _hasInterceptorError0 = true;
+  if (!_interceptorError0)
+    _interceptorError0 = new Error(
+      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+    );
   onError(_interceptorError0);
 }
 if (!_hasInterceptorError0) {
@@ -759,7 +774,7 @@ if (!_hasInterceptorError0) {
   var _hasError2 = false;
   try {
     var _promise2 = _fn2(a, b, c);
-    if (!_promise2 || !_promise2.then)
+    if (!_promise2 || typeof _promise2.then !== \\"function\\")
       throw new Error(
         \\"Tap function (tapPromise) did not return promise (returned \\" +
           _promise2 +
@@ -799,6 +814,7 @@ _interceptors[0].tap(_tap2);
 _interceptors[1].tap(_tap2);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -807,7 +823,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || !_promise2.then)
+if (!_promise2 || typeof _promise2.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
@@ -836,6 +852,10 @@ try {
   _interceptors[1].tap(_tap2);
 } catch (_interceptorError0) {
   _hasInterceptorError0 = true;
+  if (!_interceptorError0)
+    _interceptorError0 = new Error(
+      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+    );
   onError(_interceptorError0);
 }
 if (!_hasInterceptorError0) {
@@ -844,7 +864,7 @@ if (!_hasInterceptorError0) {
   var _hasError2 = false;
   try {
     var _promise2 = _fn2(a, b, c);
-    if (!_promise2 || !_promise2.then)
+    if (!_promise2 || typeof _promise2.then !== \\"function\\")
       throw new Error(
         \\"Tap function (tapPromise) did not return promise (returned \\" +
           _promise2 +
@@ -884,6 +904,7 @@ _interceptors[0].tap(_tap0);
 _interceptors[1].tap(_tap0);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -911,6 +932,10 @@ try {
   _interceptors[1].tap(_tap0);
 } catch (_interceptorError0) {
   _hasInterceptorError0 = true;
+  if (!_interceptorError0)
+    _interceptorError0 = new Error(
+      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+    );
   onError(_interceptorError0);
 }
 if (!_hasInterceptorError0) {
@@ -939,6 +964,7 @@ _interceptors[0].tap(_tap0);
 _interceptors[1].tap(_tap0);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -966,6 +992,10 @@ try {
   _interceptors[1].tap(_tap0);
 } catch (_interceptorError0) {
   _hasInterceptorError0 = true;
+  if (!_interceptorError0)
+    _interceptorError0 = new Error(
+      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+    );
   onError(_interceptorError0);
 }
 if (!_hasInterceptorError0) {
@@ -998,7 +1028,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || !_promise2.then)
+if (!_promise2 || typeof _promise2.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
@@ -1082,7 +1112,7 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
       var _hasError2 = false;
       try {
         var _promise2 = _fn2(a, b, c);
-        if (!_promise2 || !_promise2.then)
+        if (!_promise2 || typeof _promise2.then !== \\"function\\")
           throw new Error(
             \\"Tap function (tapPromise) did not return promise (returned \\" +
               _promise2 +
@@ -1210,7 +1240,7 @@ if(_counter <= 0) break;
 var _fn2 = _x[2];
 var _hasResult2 = false;
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || !_promise2.then)
+if (!_promise2 || typeof _promise2.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 _promise2.then((function(_result2) {
 _hasResult2 = true;
@@ -1282,7 +1312,7 @@ exports[`HookCodeFactory taps (mixed) callTapsParallel 2`] = `
   var _fn2 = _x[2];
   var _hasResult2 = false;
   var _promise2 = _fn2(a, b, c);
-  if (!_promise2 || !_promise2.then)
+  if (!_promise2 || typeof _promise2.then !== \\"function\\")
     throw new Error(
       \\"Tap function (tapPromise) did not return promise (returned \\" +
         _promise2 +
@@ -1327,7 +1357,7 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || !_promise2.then)
+if (!_promise2 || typeof _promise2.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
@@ -1388,7 +1418,7 @@ exports[`HookCodeFactory taps (mixed) callTapsSeries 2`] = `
   var _hasError2 = false;
   try {
     var _promise2 = _fn2(a, b, c);
-    if (!_promise2 || !_promise2.then)
+    if (!_promise2 || typeof _promise2.then !== \\"function\\")
       throw new Error(
         \\"Tap function (tapPromise) did not return promise (returned \\" +
           _promise2 +
@@ -1502,7 +1532,7 @@ var _hasResult1 = false;
 var _hasError1 = false;
 try {
 var _promise1 = _fn1(a, b, c);
-if (!_promise1 || !_promise1.then)
+if (!_promise1 || typeof _promise1.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise1 + ')');
 } catch(_err) {
 _hasError1 = true;
@@ -1590,7 +1620,7 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
       var _hasError1 = false;
       try {
         var _promise1 = _fn1(a, b, c);
-        if (!_promise1 || !_promise1.then)
+        if (!_promise1 || typeof _promise1.then !== \\"function\\")
           throw new Error(
             \\"Tap function (tapPromise) did not return promise (returned \\" +
               _promise1 +
@@ -1686,7 +1716,7 @@ if(_counter <= 0) break;
 var _fn1 = _x[1];
 var _hasResult1 = false;
 var _promise1 = _fn1(a, b, c);
-if (!_promise1 || !_promise1.then)
+if (!_promise1 || typeof _promise1.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise1 + ')');
 _promise1.then((function(_result1) {
 _hasResult1 = true;
@@ -1753,7 +1783,7 @@ exports[`HookCodeFactory taps (mixed2) callTapsParallel 2`] = `
   var _fn1 = _x[1];
   var _hasResult1 = false;
   var _promise1 = _fn1(a, b, c);
-  if (!_promise1 || !_promise1.then)
+  if (!_promise1 || typeof _promise1.then !== \\"function\\")
     throw new Error(
       \\"Tap function (tapPromise) did not return promise (returned \\" +
         _promise1 +
@@ -1832,7 +1862,7 @@ var _hasResult1 = false;
 var _hasError1 = false;
 try {
 var _promise1 = _fn1(a, b, c);
-if (!_promise1 || !_promise1.then)
+if (!_promise1 || typeof _promise1.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise1 + ')');
 } catch(_err) {
 _hasError1 = true;
@@ -1911,7 +1941,7 @@ function _next0() {
   var _hasError1 = false;
   try {
     var _promise1 = _fn1(a, b, c);
-    if (!_promise1 || !_promise1.then)
+    if (!_promise1 || typeof _promise1.then !== \\"function\\")
       throw new Error(
         \\"Tap function (tapPromise) did not return promise (returned \\" +
           _promise1 +
@@ -2441,7 +2471,7 @@ var _hasResult0 = false;
 var _hasError0 = false;
 try {
 var _promise0 = _fn0(a, b, c);
-if (!_promise0 || !_promise0.then)
+if (!_promise0 || typeof _promise0.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise0 + ')');
 } catch(_err) {
 _hasError0 = true;
@@ -2483,7 +2513,7 @@ exports[`HookCodeFactory taps (single promise) callTapsLooping 2`] = `
     var _hasError0 = false;
     try {
       var _promise0 = _fn0(a, b, c);
-      if (!_promise0 || !_promise0.then)
+      if (!_promise0 || typeof _promise0.then !== \\"function\\")
         throw new Error(
           \\"Tap function (tapPromise) did not return promise (returned \\" +
             _promise0 +
@@ -2533,7 +2563,7 @@ var _hasResult0 = false;
 var _hasError0 = false;
 try {
 var _promise0 = _fn0(a, b, c);
-if (!_promise0 || !_promise0.then)
+if (!_promise0 || typeof _promise0.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise0 + ')');
 } catch(_err) {
 _hasError0 = true;
@@ -2563,7 +2593,7 @@ var _hasResult0 = false;
 var _hasError0 = false;
 try {
   var _promise0 = _fn0(a, b, c);
-  if (!_promise0 || !_promise0.then)
+  if (!_promise0 || typeof _promise0.then !== \\"function\\")
     throw new Error(
       \\"Tap function (tapPromise) did not return promise (returned \\" +
         _promise0 +
@@ -2609,7 +2639,7 @@ var _hasResult0 = false;
 var _hasError0 = false;
 try {
 var _promise0 = _fn0(a, b, c);
-if (!_promise0 || !_promise0.then)
+if (!_promise0 || typeof _promise0.then !== \\"function\\")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise0 + ')');
 } catch(_err) {
 _hasError0 = true;
@@ -2639,7 +2669,7 @@ var _hasResult0 = false;
 var _hasError0 = false;
 try {
   var _promise0 = _fn0(a, b, c);
-  if (!_promise0 || !_promise0.then)
+  if (!_promise0 || typeof _promise0.then !== \\"function\\")
     throw new Error(
       \\"Tap function (tapPromise) did not return promise (returned \\" +
         _promise0 +

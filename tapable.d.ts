@@ -57,7 +57,12 @@ interface HookInterceptor<T, R, AdditionalOptions = UnsetAdditionalOptions> {
 	) => (FullTap & IfSet<AdditionalOptions>) | void;
 }
 
-type ArgumentNames<T extends any[]> = FixedSizeArray<T["length"], string>;
+// Optional arguments need names too: the generated function reads the
+// callback of `callAsync` right after the named arguments.
+type ArgumentNames<T extends any[]> = FixedSizeArray<
+	Required<T>["length"],
+	string
+>;
 // The argument names can only be omitted when the hook takes no arguments
 // (`T` is `[]` or `void`) or is untyped (`T` is not given or `any`).
 // `[any]` is ruled out first, as it would otherwise match `[void]`.
@@ -203,7 +208,13 @@ export class MultiHook<H> {
 	tapPromise(options: string | Tap, fn: Function): void;
 	isUsed(): boolean;
 	intercept(interceptor: HookInterceptor<any, any, any>): void;
-	withOptions(options: TapOptions): MultiHook<H>;
+	// The hooks of the result are the registration-only views that each
+	// hook's `withOptions` returns.
+	withOptions(
+		options: TapOptions
+	): MultiHook<
+		Omit<H, "call" | "callAsync" | "promise" | "taps" | "interceptors">
+	>;
 }
 
 // An export list turns off the implicit export of every declaration in this

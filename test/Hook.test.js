@@ -883,4 +883,92 @@ describe("Hook", () => {
 		hook.call();
 		expect(calls).toEqual(["First", "A", "BeforeB", "B", "C", "Last"]);
 	});
+
+	it("should keep the outer register results when register calls intercept again", () => {
+		const hook = new SyncHook();
+		hook.tap("A", () => {});
+		hook.tap("B", () => {});
+
+		let nested = false;
+		hook.intercept({
+			register: (tap) => {
+				if (!nested) {
+					nested = true;
+					hook.intercept({ register: (tap) => ({ ...tap, inner: true }) });
+				}
+				return { ...tap, outer: true };
+			}
+		});
+
+		expect(hook.taps.map((tap) => tap.name)).toEqual(["A", "B"]);
+		// Every tap keeps the outer result. B was replaced by the nested
+		// interceptor before the outer one saw it, so it has both.
+		expect(hook.taps.map((tap) => Boolean(tap.outer))).toEqual([true, true]);
+		expect(hook.taps[1].inner).toBe(true);
+	});
+
+	it("should compile only once for a reference to call saved before the hook changed", () => {
+		const hook = new SyncHook(["arg"]);
+		const calls = [];
+		hook.tap("A", (arg) => calls.push(`A ${arg}`));
+		hook.call(1);
+		const saved = hook.call.bind(hook);
+		hook.tap("B", (arg) => calls.push(`B ${arg}`));
+
+		const { compile } = hook;
+		let compiled = 0;
+		hook.compile = (options) => {
+			compiled++;
+			return compile.call(hook, options);
+		};
+		saved(2);
+		saved(3);
+		saved(4);
+
+		expect(compiled).toBe(1);
+		expect(calls).toEqual(["A 1", "A 2", "B 2", "A 3", "B 3", "A 4", "B 4"]);
+	});
+
+	it("should report a falsy value thrown by an interceptor as an error", async () => {
+		for (const thrown of [undefined, null, 0, ""]) {
+			const hook = new AsyncSeriesHook(["arg"]);
+			hook.tap("A", () => {});
+			hook.intercept({
+				call: () => {
+					throw thrown;
+				}
+			});
+			const err = await new Promise((resolve) => {
+				hook.callAsync(1, resolve);
+			});
+			expect(err).toBeInstanceOf(Error);
+			expect(err.message).toBe(`Interceptor throws "${thrown}" value`);
+		}
+	});
+
+	it("should report a falsy value thrown by a tap interceptor in AsyncParallelBailHook", async () => {
+		const hook = new AsyncParallelBailHook(["arg"]);
+		hook.tapAsync("A", (arg, callback) => callback());
+		hook.intercept({
+			tap: () => {
+				// eslint-disable-next-line no-throw-literal
+				throw undefined;
+			}
+		});
+		const err = await new Promise((resolve) => {
+			hook.callAsync(1, resolve);
+		});
+		expect(err).toBeInstanceOf(Error);
+	});
+
+	it("should pass a tapPromise result with a non-function then to the callback as an error", async () => {
+		const hook = new AsyncSeriesHook();
+		// eslint-disable-next-line unicorn/no-thenable
+		hook.tapPromise("A", () => ({ then: true }));
+		const err = await new Promise((resolve) => {
+			hook.callAsync(resolve);
+		});
+		expect(err).toBeInstanceOf(Error);
+		expect(err.message).toMatch(/did not return promise/);
+	});
 });
