@@ -494,6 +494,8 @@ Adding an interceptor invalidates the hook's compiled call function — the next
 
 ## Context
 
+> **Deprecated.** Using `context` logs a deprecation warning, and the option will be removed in the next major version. It is not part of the TypeScript typings.
+
 Plugins and interceptors can opt-in to access an optional `context` object, which can be used to pass arbitrary values to subsequent plugins and interceptors.
 
 ```js
@@ -626,7 +628,7 @@ interface HookMap {
 }
 
 interface HookMapInterceptor {
-	factory: (key: any, hook: Hook) => Hook;
+	factory?: (key: any, hook: Hook) => Hook;
 }
 
 interface Tap {
