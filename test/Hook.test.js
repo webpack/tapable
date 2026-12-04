@@ -631,7 +631,7 @@ describe("Hook", () => {
 	});
 
 	describe("instanceof", () => {
-		// The hook factories have a null `prototype`, `Symbol.hasInstance`
+		// A plain hook's prototype is `Hook.prototype`, `Symbol.hasInstance`
 		// makes `instanceof` follow the class hierarchy of `tapable.d.ts`.
 		const syncSubclasses = [SyncBailHook, SyncLoopHook, SyncWaterfallHook];
 		const asyncClasses = [
@@ -690,7 +690,115 @@ describe("Hook", () => {
 
 				expect(new HookClass(["arg"]) instanceof NamedHook).toBe(false);
 				expect({} instanceof NamedHook).toBe(false);
+
+				const hook = new NamedHook(["arg"]);
+				expect(hook instanceof NamedHook).toBe(true);
+				expect(hook instanceof HookClass).toBe(true);
+				expect(hook instanceof HookTest).toBe(true);
+				expect(hook instanceof SyncHook).toBe(
+					HookClass === SyncHook || syncSubclasses.includes(HookClass)
+				);
+				for (const OtherClass of classes) {
+					if (OtherClass === HookClass || OtherClass === SyncHook) continue;
+					expect(hook instanceof OtherClass).toBe(false);
+				}
 			}
+		});
+	});
+
+	describe("subclassing", () => {
+		const classes = [
+			SyncHook,
+			SyncBailHook,
+			SyncLoopHook,
+			SyncWaterfallHook,
+			AsyncParallelHook,
+			AsyncParallelBailHook,
+			AsyncSeriesHook,
+			AsyncSeriesBailHook,
+			AsyncSeriesLoopHook,
+			AsyncSeriesWaterfallHook
+		];
+
+		it("should keep plain hooks on the shared prototype", () => {
+			for (const HookClass of classes) {
+				class NamedHook extends HookClass {}
+				expect(new NamedHook(["arg"]).constructor).toBe(NamedHook);
+				const hook = new HookClass(["arg"]);
+				expect(Object.getPrototypeOf(hook)).toBe(HookTest.prototype);
+				expect(hook.constructor).toBe(HookClass);
+			}
+		});
+
+		it("should give a subclass instance the same own properties as a plain hook", () => {
+			for (const HookClass of classes) {
+				class NamedHook extends HookClass {}
+				expect(Object.keys(new NamedHook(["arg"]))).toEqual(
+					Object.keys(new HookClass(["arg"]))
+				);
+			}
+		});
+
+		it("should use the subclass's methods, also through super", () => {
+			class RecordingHook extends SyncHook {
+				constructor(args, name) {
+					super(args, name);
+					this.recorded = [];
+				}
+
+				tap(options, fn) {
+					this.recorded.push(
+						typeof options === "string" ? options : options.name
+					);
+					super.tap(options, fn);
+				}
+
+				names() {
+					return this.taps.map((tap) => tap.name);
+				}
+			}
+
+			const hook = new RecordingHook(["a"], "recording");
+			const calls = [];
+			hook.tap("A", (a) => calls.push(`A${a}`));
+			hook.withOptions({ stage: -1 }).tap("B", (a) => calls.push(`B${a}`));
+			hook.call(1);
+			expect(hook.name).toBe("recording");
+			expect(hook.recorded).toEqual(["A", "B"]);
+			expect(hook.names()).toEqual(["B", "A"]);
+			expect(calls).toEqual(["B1", "A1"]);
+			expect(() => hook.tapPromise("C", async () => {})).toThrow(
+				"tapPromise is not supported on a SyncHook"
+			);
+		});
+
+		it("should compile and call as the extended hook type", async () => {
+			class Pipeline extends AsyncSeriesWaterfallHook {
+				compile(options) {
+					this.compiled = (this.compiled || 0) + 1;
+					return super.compile(options);
+				}
+			}
+
+			const hook = new Pipeline(["value"]);
+			hook.tapPromise("double", async (value) => value * 2);
+			hook.tap("inc", (value) => value + 1);
+			expect(hook.call).toBeUndefined();
+			expect(await hook.promise(3)).toBe(7);
+			expect(hook.compiled).toBe(1);
+			expect(() => new Pipeline([])).toThrow(
+				"Waterfall hooks must have at least one argument"
+			);
+		});
+
+		it("should let a sync subclass reject async taps like its hook type", () => {
+			class Checked extends SyncBailHook {}
+			expect(() => new Checked().tapAsync("A", () => {})).toThrow(
+				"tapAsync is not supported on a SyncBailHook"
+			);
+			expect(() =>
+				Checked.prototype.tapPromise.call(new Checked(), "A", () => {})
+			).toThrow("tapPromise is not supported on a SyncBailHook");
 		});
 	});
 

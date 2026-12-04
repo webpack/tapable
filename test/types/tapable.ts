@@ -18,6 +18,7 @@ import tapable, {
 	SyncHook,
 	SyncLoopHook,
 	SyncWaterfallHook,
+	type Tap,
 	type TypedHookMap
 } from "../../tapable";
 
@@ -194,4 +195,25 @@ const assertType = <T extends true>(): T => true as T;
 	const isHook: boolean = hook instanceof SyncHook;
 	// @ts-expect-error `Hook` is a type, not a value
 	tapable.Hook;
+}
+
+// --- Subclassing a hook class ----------------------------------------------
+
+{
+	class CountingHook extends SyncHook<[number], void> {
+		count = 0;
+
+		tap(options: string | Tap, fn: (n: number) => void): void {
+			this.count++;
+			super.tap(options, fn);
+		}
+	}
+
+	const hook = new CountingHook(["n"], "counting");
+	hook.tap("A", (n) => {});
+	hook.call(1);
+	const {count} = hook;
+	const isCounting: boolean = hook instanceof CountingHook;
+	// @ts-expect-error the argument is a number
+	hook.call("1");
 }
