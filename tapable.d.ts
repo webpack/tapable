@@ -77,7 +77,8 @@ type ConstructorArguments<T> = unknown extends T
 // What a hook passes to `compile`, which builds its `call`, `callAsync` or
 // `promise` function.
 type CompileOptions<T, R, AdditionalOptions = UnsetAdditionalOptions> = {
-	taps: (FullTap & IfSet<AdditionalOptions>)[];
+	// A tap registered by name alone has none of the additional options.
+	taps: (FullTap & Partial<IfSet<AdditionalOptions>>)[];
 	interceptors: HookInterceptor<T, R, AdditionalOptions>[];
 	args: ArgumentNames<AsArray<T>>;
 	type: "sync" | "async" | "promise";

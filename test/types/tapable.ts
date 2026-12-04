@@ -252,7 +252,9 @@ const assertType = <T extends true>(): T => true as T;
 	// Taps carry the additional options, and `version` is passed too.
 	class LabelHook extends SyncHook<[number], void, { label: string }> {
 		compile(options: CompileOptions<[number], void, { label: string }>) {
-			const labels: string[] = options.taps.map((tap) => tap.label);
+			const labels: string[] = options.taps.map((tap) => tap.label ?? tap.name);
+			// @ts-expect-error a tap registered by name has no label
+			const first: string = options.taps[0].label;
 			const { version }: { version?: number } = options;
 			return super.compile(options);
 		}
