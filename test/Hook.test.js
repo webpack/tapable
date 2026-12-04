@@ -799,6 +799,16 @@ describe("Hook", () => {
 		expect(calls).toEqual(["n", "y", "x"]);
 	});
 
+	it("should let the own before of a tap win when another name in it has no tap", () => {
+		const hook = new SyncHook();
+		const calls = [];
+		hook.tap({ name: "x", before: "n" }, () => calls.push("x"));
+		hook.tap({ name: "y", before: "x" }, () => calls.push("y"));
+		hook.tap({ name: "n", before: ["y", "missing"] }, () => calls.push("n"));
+		hook.call();
+		expect(calls).toEqual(["n", "y", "x"]);
+	});
+
 	it("should treat a NaN stage as the default stage", () => {
 		const hook = new SyncHook();
 
@@ -1047,14 +1057,14 @@ describe("Hook", () => {
 				);
 			}
 			let first = taps.length;
-			let limit = taps.length;
 			if (before) {
 				for (let j = 0; j < taps.length && before.size > 0; j++) {
 					if (before.delete(taps[j].name) && j < first) first = j;
 				}
-				if (before.size > 0) first = 0;
-				else limit = first;
 			}
+			// How far right a name with a tap lets the item go.
+			const limit = first;
+			if (before && before.size > 0) first = 0;
 			let i = taps.length;
 			while (i > 0) {
 				i--;
