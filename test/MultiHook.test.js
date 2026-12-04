@@ -186,29 +186,55 @@ describe("MultiHook", () => {
 		});
 
 		it("should tap no hook when the sync hook comes from another copy of tapable", () => {
-			let other;
-			jest.isolateModules(() => {
-				other = require("../lib/index");
-			});
-			expect(other.MultiHook).not.toBe(MultiHookTest);
+			// Another copy shares only `Symbol.for("tapable.unsupportedTap")` on
+			// its unsupported tap methods and the `hooks` array of its groups.
+			const marked = (message) =>
+				Object.assign(
+					() => {
+						throw new Error(message);
+					},
+					{ [Symbol.for("tapable.unsupportedTap")]: message }
+				);
+			const otherSync = {
+				name: "progress",
+				taps: [],
+				tap(options) {
+					this.taps.push(options);
+				},
+				tapAsync: marked("tapAsync is not supported on a SyncHook"),
+				tapPromise: marked("tapPromise is not supported on a SyncHook")
+			};
+			const otherGroup = {
+				name: "other",
+				hooks: [otherSync],
+				tapAsync(options, fn) {
+					for (const hook of this.hooks) hook.tapAsync(options, fn);
+				},
+				tapPromise(options, fn) {
+					for (const hook of this.hooks) hook.tapPromise(options, fn);
+				}
+			};
 			const async = new AsyncSeriesHook();
-			const otherSync = new other.SyncHook([], "progress");
-			const otherGroup = new other.MultiHook([otherSync], "other");
-			for (const hooks of [
-				[async, otherSync],
-				[async, otherGroup]
-			]) {
-				expect(() =>
-					new MultiHookTest(hooks).tapPromise("A", async () => {})
-				).toThrow("tapPromise is not supported on a SyncHook");
-			}
 			expect(() =>
-				new other.MultiHook([async, new MultiHookTest([otherSync])]).tapAsync(
+				new MultiHookTest([async, otherSync], "outer").tapPromise(
 					"A",
-					() => {}
+					async () => {}
 				)
-			).toThrow("tapAsync is not supported on a SyncHook");
+			).toThrow(
+				'tapPromise is not supported on a SyncHook (hook 1 "progress" of MultiHook "outer"); no hook was tapped'
+			);
+			expect(() =>
+				new MultiHookTest([async, otherGroup], "outer").tapAsync("A", () => {})
+			).toThrow(
+				'tapAsync is not supported on a SyncHook (hook 0 "progress" of MultiHook "other") (hook 1 "other" of MultiHook "outer"); no hook was tapped'
+			);
 			expect(async.taps).toEqual([]);
+
+			// The marks this copy puts on its own sync hooks are the shared ones.
+			const sync = new SyncHook();
+			expect(sync.tapPromise[Symbol.for("tapable.unsupportedTap")]).toBe(
+				"tapPromise is not supported on a SyncHook"
+			);
 		});
 
 		it("should tap no hook when a hook has no such method", () => {
