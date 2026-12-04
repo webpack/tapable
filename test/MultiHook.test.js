@@ -185,6 +185,32 @@ describe("MultiHook", () => {
 			expect(nestedAsync.taps.map((tap) => tap.name)).toEqual(["B"]);
 		});
 
+		it("should tap no hook when the sync hook comes from another copy of tapable", () => {
+			let other;
+			jest.isolateModules(() => {
+				other = require("../lib/index");
+			});
+			expect(other.MultiHook).not.toBe(MultiHookTest);
+			const async = new AsyncSeriesHook();
+			const otherSync = new other.SyncHook([], "progress");
+			const otherGroup = new other.MultiHook([otherSync], "other");
+			for (const hooks of [
+				[async, otherSync],
+				[async, otherGroup]
+			]) {
+				expect(() =>
+					new MultiHookTest(hooks).tapPromise("A", async () => {})
+				).toThrow("tapPromise is not supported on a SyncHook");
+			}
+			expect(() =>
+				new other.MultiHook([async, new MultiHookTest([otherSync])]).tapAsync(
+					"A",
+					() => {}
+				)
+			).toThrow("tapAsync is not supported on a SyncHook");
+			expect(async.taps).toEqual([]);
+		});
+
 		it("should tap no hook when a hook has no such method", () => {
 			const calls = [];
 			const fakeHook = {
