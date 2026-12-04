@@ -237,7 +237,7 @@ The hook type is reflected in its class name. E.g., `AsyncSeriesWaterfallHook` a
 
 ## Hook classes
 
-The table below summarizes the 9 built-in hook classes. For each class:
+The table below summarizes the 10 built-in hook classes. For each class:
 
 - **Tap methods** are the `tapX` variants that may be used to register a handler.
 - **Call methods** are the ways the owner of the hook can trigger it.
@@ -423,6 +423,34 @@ hook.tapPromise("Trim", async (text) => text.trim());
 
 const output = await hook.promise("./input.txt");
 ```
+
+### Extending a hook class
+
+A class can extend any hook class to add methods or wrap the existing ones. Its instances are hooks of that type, and `super` reaches the hook's own methods:
+
+```js
+class RecordingHook extends SyncHook {
+	constructor(args, name) {
+		super(args, name);
+		this.names = [];
+	}
+
+	tap(options, fn) {
+		this.names.push(typeof options === "string" ? options : options.name);
+		super.tap(options, fn);
+	}
+}
+
+const hook = new RecordingHook(["value"]);
+hook.tap("A", (value) => {});
+hook.names; // ["A"]
+hook instanceof RecordingHook; // true
+hook instanceof SyncHook; // true
+```
+
+`call`, `callAsync` and `promise` can't be overridden, because each hook replaces them with the function it compiles; a class that defines one throws when it is instantiated. To change what a call does, override `compile` or add an [interceptor](#interception). A sync hook class that defines `tapAsync` or `tapPromise` is taken to support it, so a [`MultiHook`](#multihook) no longer rejects that method up front.
+
+Every hook a hook class creates shares one object layout, which keeps tapable's own code fast. Instances of a class extending it have the same properties but their own prototype, so only they pay for the difference.
 
 ## Interception
 
