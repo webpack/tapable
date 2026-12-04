@@ -971,4 +971,72 @@ describe("Hook", () => {
 		expect(err).toBeInstanceOf(Error);
 		expect(err.message).toMatch(/did not return promise/);
 	});
+
+	it("should insert taps in the same order as the shift-based insert", () => {
+		// The insert before it was moved to `insertSlow` and `splice`.
+		const referenceInsert = (taps, item) => {
+			const stage = (typeof item.stage === "number" && item.stage) || 0;
+			let before;
+			if (typeof item.before === "string") {
+				before = new Set([item.before.trim()]);
+			} else if (Array.isArray(item.before)) {
+				before = new Set(
+					item.before.map((name) =>
+						typeof name === "string" ? name.trim() : name
+					)
+				);
+			}
+			let first = taps.length;
+			if (before) {
+				for (let j = 0; j < taps.length && before.size > 0; j++) {
+					if (before.delete(taps[j].name) && j < first) first = j;
+				}
+				if (before.size > 0) first = 0;
+			}
+			let i = taps.length;
+			while (i > 0) {
+				i--;
+				const tap = taps[i];
+				taps[i + 1] = tap;
+				if (i >= first) continue;
+				if ((tap.stage || 0) > stage) continue;
+				i++;
+				break;
+			}
+			taps[i] = item;
+		};
+
+		// Deterministic pseudo-random numbers, so a failure can be reproduced.
+		let seed = 1;
+		const random = (max) => {
+			seed = (seed * 16807) % 2147483647;
+			return seed % max;
+		};
+		const tapNames = ["A", "B", "C", "D", "E"];
+		const stages = [undefined, 0, -1, 1, 2, -5, Number.NaN];
+
+		for (let run = 0; run < 200; run++) {
+			const hook = new SyncHook();
+			const expected = [];
+			for (let k = 0; k < 20; k++) {
+				const options = { name: tapNames[random(5)], id: k };
+				const stage = stages[random(stages.length)];
+				if (stage !== undefined) options.stage = stage;
+				const kind = random(4);
+				if (kind === 1) options.before = tapNames[random(5)];
+				if (kind === 2) {
+					options.before = [tapNames[random(5)], ` ${tapNames[random(5)]} `];
+				}
+				if (kind === 3) options.before = "missing";
+				hook.tap(options, () => {});
+				referenceInsert(
+					expected,
+					hook.taps.find((tap) => tap.id === k)
+				);
+			}
+			expect(hook.taps.map((tap) => tap.id)).toEqual(
+				expected.map((tap) => tap.id)
+			);
+		}
+	});
 });
