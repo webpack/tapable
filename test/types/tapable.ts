@@ -11,6 +11,7 @@ import tapable, {
 	AsyncSeriesHook,
 	AsyncSeriesLoopHook,
 	AsyncSeriesWaterfallHook,
+	type CompileOptions,
 	type HookInterceptor,
 	HookMap,
 	MultiHook,
@@ -60,12 +61,24 @@ const assertType = <T extends true>(): T => true as T;
 {
 	const hook = new SyncWaterfallHook<[number]>(["n"]);
 	hook.tap("A", (n) => n + 1);
+	// A tap that returns `undefined` keeps the value.
+	hook.tap("Keep", () => undefined);
+	hook.tap("Log", (n) => {
+		console.log(n);
+	});
+	// @ts-expect-error the value is a number
+	hook.tap("Wrong", () => "1");
 	const result: number = hook.call(1);
 }
 
 {
 	const hook = new AsyncSeriesWaterfallHook<[string, number]>(["s", "n"]);
 	hook.tapPromise("A", async (s) => s);
+	hook.tapPromise("Keep", async () => undefined);
+	hook.tapAsync("KeepAsync", (s, n, callback) => callback());
+	hook.tap("KeepSync", () => undefined);
+	// @ts-expect-error the value is a string
+	hook.tapPromise("Wrong", async () => 1);
 	hook.promise("x", 1).then((s: string) => s);
 }
 
@@ -216,4 +229,35 @@ const assertType = <T extends true>(): T => true as T;
 	const isCounting: boolean = hook instanceof CountingHook;
 	// @ts-expect-error the argument is a number
 	hook.call("1");
+}
+
+{
+	// A class extending a hook can override `compile` and call the original.
+	class TracingHook extends AsyncSeriesHook<[number]> {
+		compiled: string[] = [];
+
+		compile(options: CompileOptions<[number], void>) {
+			this.compiled.push(options.type);
+			return super.compile(options);
+		}
+	}
+
+	const hook = new TracingHook(["n"]);
+	hook.tapPromise("A", async () => {});
+	hook.promise(1);
+	// The registration-only view has no `compile`.
+	// @ts-expect-error not on a view
+	hook.withOptions({ stage: 1 }).compile;
+
+	// Taps carry the additional options, and `version` is passed too.
+	class LabelHook extends SyncHook<[number], void, { label: string }> {
+		compile(options: CompileOptions<[number], void, { label: string }>) {
+			const labels: string[] = options.taps.map((tap) => tap.label ?? tap.name);
+			// @ts-expect-error a tap registered by name has no label
+			const first: string = options.taps[0].label;
+			const { version }: { version?: number } = options;
+			return super.compile(options);
+		}
+	}
+	new LabelHook(["n"]).tap({ name: "A", label: "x" }, () => {});
 }

@@ -74,6 +74,23 @@ type ConstructorArguments<T> = unknown extends T
 			? [args?: ArgumentNames<AsArray<T>>, name?: string]
 			: [args: ArgumentNames<AsArray<T>>, name?: string];
 
+// What a hook passes to `compile`, which builds its `call`, `callAsync` or
+// `promise` function.
+type CompileOptions<T, R, AdditionalOptions = UnsetAdditionalOptions> = {
+	// A tap registered by name alone has none of the additional options.
+	taps: (FullTap & Partial<IfSet<AdditionalOptions>>)[];
+	interceptors: HookInterceptor<T, R, AdditionalOptions>[];
+	args: ArgumentNames<AsArray<T>>;
+	type: "sync" | "async" | "promise";
+	version?: number;
+};
+
+// What `withOptions` returns: only the methods that register taps.
+type HookView<H> = Omit<
+	H,
+	"call" | "callAsync" | "promise" | "taps" | "interceptors" | "compile"
+>;
+
 declare class Hook<T, R, AdditionalOptions = UnsetAdditionalOptions> {
 	constructor(...args: ConstructorArguments<T>);
 	name: string | undefined;
@@ -87,9 +104,9 @@ declare class Hook<T, R, AdditionalOptions = UnsetAdditionalOptions> {
 		options: string | (Tap & IfSet<AdditionalOptions>),
 		fn: (...args: AsArray<T>) => R
 	): void;
-	withOptions(
-		options: TapOptions & IfSet<AdditionalOptions>
-	): Omit<this, "call" | "callAsync" | "promise" | "taps" | "interceptors">;
+	withOptions(options: TapOptions & IfSet<AdditionalOptions>): HookView<this>;
+	// Builds the function a call runs; a class extending a hook can override it.
+	compile(options: CompileOptions<T, R, AdditionalOptions>): Function;
 }
 
 export class SyncHook<
@@ -97,6 +114,8 @@ export class SyncHook<
 	R = void,
 	AdditionalOptions = UnsetAdditionalOptions
 > extends Hook<T, R, AdditionalOptions> {
+	// A `SyncHook` ignores what its taps return, and its `call` returns
+	// `undefined`; `R` matters for the hooks that extend it.
 	call(...args: AsArray<T>): R;
 }
 
@@ -119,6 +138,11 @@ export class SyncWaterfallHook<
 > extends SyncHook<T, R, AdditionalOptions> {
 	// A waterfall hook needs at least one argument.
 	constructor(args: ArgumentNames<AsArray<T>>, name?: string);
+	// A tap that returns `undefined` keeps the value for the next one.
+	tap(
+		options: string | (Tap & IfSet<AdditionalOptions>),
+		fn: (...args: AsArray<T>) => R | undefined
+	): void;
 }
 
 declare class AsyncHook<
@@ -169,9 +193,14 @@ export class AsyncSeriesWaterfallHook<
 	T,
 	R = AsArray<T>[0],
 	AdditionalOptions = UnsetAdditionalOptions
-> extends AsyncHook<T, R, AdditionalOptions> {
+> extends AsyncHook<T, R, AdditionalOptions, R | undefined> {
 	// A waterfall hook needs at least one argument.
 	constructor(args: ArgumentNames<AsArray<T>>, name?: string);
+	// A tap that returns `undefined` keeps the value for the next one.
+	tap(
+		options: string | (Tap & IfSet<AdditionalOptions>),
+		fn: (...args: AsArray<T>) => R | undefined
+	): void;
 }
 
 type HookFactory<H, K = any> = (key: K) => H;
@@ -212,11 +241,7 @@ export class MultiHook<H> {
 	intercept(interceptor: HookInterceptor<any, any, any>): void;
 	// The hooks of the result are the registration-only views that each
 	// hook's `withOptions` returns.
-	withOptions(
-		options: TapOptions
-	): MultiHook<
-		Omit<H, "call" | "callAsync" | "promise" | "taps" | "interceptors">
-	>;
+	withOptions(options: TapOptions): MultiHook<HookView<H>>;
 }
 
 // An export list turns off the implicit export of every declaration in this
@@ -237,6 +262,8 @@ export type {
 	TapOptions,
 	HookInterceptor,
 	ArgumentNames,
+	CompileOptions,
+	HookView,
 	Hook,
 	AsyncHook,
 	HookFactory,

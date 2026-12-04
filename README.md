@@ -494,6 +494,8 @@ Adding an interceptor invalidates the hook's compiled call function — the next
 
 ## Context
 
+> **Deprecated.** The option will be removed in the next major version, and it is not part of the TypeScript typings. A tap with the `context` option logs a deprecation warning, once per process; an interceptor with `context: true` is deprecated too but logs no warning.
+
 Plugins and interceptors can opt-in to access an optional `context` object, which can be used to pass arbitrary values to subsequent plugins and interceptors.
 
 ```js
@@ -626,7 +628,7 @@ interface HookMap {
 }
 
 interface HookMapInterceptor {
-	factory: (key: any, hook: Hook) => Hook;
+	factory?: (key: any, hook: Hook) => Hook;
 }
 
 interface Tap {
