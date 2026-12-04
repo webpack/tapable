@@ -112,6 +112,8 @@ export class SyncHook<
 	R = void,
 	AdditionalOptions = UnsetAdditionalOptions
 > extends Hook<T, R, AdditionalOptions> {
+	// A `SyncHook` ignores what its taps return, and its `call` returns
+	// `undefined`; `R` matters for the hooks that extend it.
 	call(...args: AsArray<T>): R;
 }
 
