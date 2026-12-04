@@ -248,4 +248,14 @@ const assertType = <T extends true>(): T => true as T;
 	// The registration-only view has no `compile`.
 	// @ts-expect-error not on a view
 	hook.withOptions({ stage: 1 }).compile;
+
+	// Taps carry the additional options, and `version` is passed too.
+	class LabelHook extends SyncHook<[number], void, { label: string }> {
+		compile(options: CompileOptions<[number], void, { label: string }>) {
+			const labels: string[] = options.taps.map((tap) => tap.label);
+			const { version }: { version?: number } = options;
+			return super.compile(options);
+		}
+	}
+	new LabelHook(["n"]).tap({ name: "A", label: "x" }, () => {});
 }
