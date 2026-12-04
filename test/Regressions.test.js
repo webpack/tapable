@@ -18,7 +18,10 @@ const tapable = require("../lib/index");
 const {
 	AsyncParallelBailHook,
 	AsyncParallelHook,
+	AsyncSeriesBailHook,
 	AsyncSeriesHook,
+	AsyncSeriesLoopHook,
+	AsyncSeriesWaterfallHook,
 	HookMap,
 	SyncHook,
 	SyncLoopHook,
@@ -388,9 +391,134 @@ describe("scan tapable-20261129-005 regressions", () => {
 		});
 	});
 
-	describe("not fixed yet", () => {
-		it.todo(
-			"FA8QSNNB: AsyncSeries hooks with many taps that call back synchronously don't overflow the stack"
-		);
+	describe("deep series", () => {
+		const TAPS = 20000;
+
+		it("FA8QSNNB: AsyncSeries hooks with many taps that call back synchronously don't overflow the stack", async () => {
+			const hook = new AsyncSeriesHook(["value"]);
+			const count = { calls: 0 };
+			for (let i = 0; i < TAPS; i++) {
+				hook.tapAsync(`t${i}`, (value, callback) => {
+					count.calls++;
+					callback();
+				});
+			}
+			const [err] = await callAsync(hook, 1);
+			expect(err).toBeNull();
+			expect(count.calls).toBe(TAPS);
+			await hook.promise(1);
+			expect(count.calls).toBe(TAPS * 2);
+		});
+
+		it("FA8QSNNB: AsyncSeriesWaterfallHook and AsyncSeriesBailHook don't overflow the stack", async () => {
+			const waterfall = new AsyncSeriesWaterfallHook(["value"]);
+			const bail = new AsyncSeriesBailHook(["value"]);
+			for (let i = 0; i < TAPS; i++) {
+				waterfall.tapAsync(`t${i}`, (value, callback) =>
+					callback(null, value + 1)
+				);
+				bail.tapAsync(`t${i}`, (value, callback) =>
+					callback(null, i === TAPS - 1 ? "last" : undefined)
+				);
+			}
+			expect(await waterfall.promise(0)).toBe(TAPS);
+			expect(await bail.promise(0)).toBe("last");
+		});
+
+		it("FA8QSNNB: AsyncSeriesLoopHook doesn't overflow the stack", async () => {
+			const hook = new AsyncSeriesLoopHook();
+			let loops = 0;
+			for (let i = 0; i < TAPS; i++) {
+				hook.tapAsync(`t${i}`, (callback) => callback());
+			}
+			hook.tapAsync("restart", (callback) =>
+				callback(null, loops++ < 2 ? true : undefined)
+			);
+			await hook.promise();
+			expect(loops).toBe(3);
+		});
+
+		it("FA8QSNNB: an error deep in the series still ends the hook", async () => {
+			const hook = new AsyncSeriesHook();
+			const count = { calls: 0 };
+			for (let i = 0; i < TAPS; i++) {
+				hook.tapAsync(`t${i}`, (callback) => {
+					count.calls++;
+					callback(i === TAPS / 2 ? new Error("deep") : undefined);
+				});
+			}
+			const [err] = await callAsync(hook);
+			expect(err.message).toBe("deep");
+			expect(count.calls).toBe(TAPS / 2 + 1);
+		});
+
+		it("FA8QSNNB: an error thrown by the final callback still reaches the caller", () => {
+			const hook = new AsyncSeriesHook();
+			for (let i = 0; i < TAPS; i++) {
+				hook.tapAsync(`t${i}`, (callback) => callback());
+			}
+			expect(() =>
+				hook.callAsync(() => {
+					throw new Error("final");
+				})
+			).toThrow("final");
+		});
+
+		it("FA8QSNNB: taps that call back synchronously still run in order", () => {
+			const hook = new AsyncSeriesHook();
+			const order = [];
+			for (let i = 0; i < 500; i++) {
+				hook.tapAsync(`t${i}`, (callback) => {
+					order.push(i);
+					callback();
+				});
+			}
+			let done = false;
+			hook.callAsync(() => {
+				done = true;
+			});
+			expect(done).toBe(true);
+			expect(order).toEqual(Array.from({ length: 500 }, (_, i) => i));
+		});
+
+		it("FA8QSNNB: a short series keeps calling the next tap from the callback", () => {
+			// Below the depth limit, nothing is deferred: the next tap still
+			// runs before the code after `callback()`.
+			const hook = new AsyncSeriesHook();
+			const order = [];
+			for (let i = 0; i < 3; i++) {
+				hook.tapAsync(`t${i}`, (callback) => {
+					callback();
+					order.push(`after ${i}`);
+				});
+			}
+			hook.callAsync(() => order.push("done"));
+			expect(order).toEqual(["done", "after 2", "after 1", "after 0"]);
+		});
+
+		it("FA8QSNNB: a series mixing sync and async callbacks completes", async () => {
+			const hook = new AsyncSeriesHook();
+			const count = { calls: 0 };
+			for (let i = 0; i < 5000; i++) {
+				if (i % 1000 === 0) {
+					hook.tapAsync(`t${i}`, (callback) => {
+						count.calls++;
+						setTimeout(callback, 0);
+					});
+				} else if (i % 3 === 0) {
+					hook.tap(`t${i}`, () => {
+						count.calls++;
+					});
+				} else {
+					hook.tapAsync(`t${i}`, (callback) => {
+						count.calls++;
+						callback();
+					});
+				}
+			}
+			const [err] = await callAsync(hook);
+			expect(err).toBeNull();
+			expect(count.calls).toBe(5000);
+		});
 	});
 });
