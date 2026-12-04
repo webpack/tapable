@@ -8,7 +8,10 @@ export default defineConfig([
 	{
 		extends: [config],
 		rules: {
-			"no-new-func": "off"
+			"no-new-func": "off",
+			// Turned on again once the `@typedef {import(...)}` aliases are
+			// replaced with `@import` tags.
+			"webpack/prefer-import-tag": "off"
 		}
 	},
 	{
@@ -37,7 +40,7 @@ export default defineConfig([
 		rules: {
 			"no-new": "off",
 			"no-lone-blocks": "off",
-			"import/extensions": "off",
+			"import-x/extensions": "off",
 			"@typescript-eslint/no-unused-vars": "off",
 			"@typescript-eslint/no-empty-function": "off",
 			"@typescript-eslint/no-unused-expressions": "off"

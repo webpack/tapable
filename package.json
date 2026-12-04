@@ -5,7 +5,7 @@
   "homepage": "https://github.com/webpack/tapable",
   "repository": {
     "type": "git",
-    "url": "http://github.com/webpack/tapable.git"
+    "url": "https://github.com/webpack/tapable.git"
   },
   "funding": {
     "type": "opencollective",
@@ -46,19 +46,19 @@
     }
   },
   "devDependencies": {
-    "@babel/core": "^7.4.4",
-    "@babel/preset-env": "^7.4.4",
-    "@changesets/cli": "^3.0.3",
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
+    "@changesets/cli": "^3.1.0",
     "@changesets/get-github-info": "^1.0.1",
     "@codspeed/core": "^6.1.1",
-    "@stylistic/eslint-plugin": "^5.2.3",
+    "@stylistic/eslint-plugin": "^6.0.1",
     "babel-jest": "^30.3.0",
-    "eslint": "^9.28.0",
-    "eslint-config-webpack": "^4.6.3",
+    "eslint": "^10.16.0",
+    "eslint-config-webpack": "^5.1.1",
     "jest": "^30.3.0",
-    "prettier": "^3.8.3",
+    "prettier": "^3.10.2",
     "prettier-1": "npm:prettier@^1",
-    "tinybench": "^6.0.0",
+    "tinybench": "^6.2.5",
     "typescript": "^6.0.3"
   },
   "engines": {
