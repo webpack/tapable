@@ -80,7 +80,7 @@ jobs:
           architecture: ${{ steps.calculate_architecture.outputs.result }}
           cache: npm
 
-      # Babel 8 needs Node.js 20.19 or newer, Jest 30 needs Node.js 18 or newer:
+      # Babel 8 needs Node.js ^22.18.0 || >=24.11.0, Jest 30 needs Node.js 18 or newer:
       # older Node.js versions run the tests with Babel 7 (and Jest 24).
       - name: Install dependencies
         run: |
@@ -90,11 +90,11 @@ jobs:
 
       - name: Install dependencies
         run: npm install @babel/core@7 @babel/preset-env@7 --save-dev
-        if: matrix.node-version == '18.x'
+        if: matrix.node-version == '18.x' || matrix.node-version == '20.x'
 
       - name: Install dependencies
         run: npm ci
-        if: matrix.node-version != '8.x' && matrix.node-version != '10.x' && matrix.node-version != '12.x' && matrix.node-version != '14.x' && matrix.node-version != '16.x' && matrix.node-version != '18.x'
+        if: matrix.node-version != '8.x' && matrix.node-version != '10.x' && matrix.node-version != '12.x' && matrix.node-version != '14.x' && matrix.node-version != '16.x' && matrix.node-version != '18.x' && matrix.node-version != '20.x'
 
       - name: Run tests with coverage
         run: npm run test -- --ci --coverage
