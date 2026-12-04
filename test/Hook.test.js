@@ -801,6 +801,19 @@ describe("Hook", () => {
 			).toThrow("tapPromise is not supported on a SyncBailHook");
 		});
 
+		it("should still create a plain hook when called without new", () => {
+			// eslint-disable-next-line new-cap
+			const hook = SyncHook(["value"]);
+			const calls = [];
+			hook.tap("A", (value) => calls.push(value));
+			hook.call(1);
+			expect(calls).toEqual([1]);
+			expect(hook).toBeInstanceOf(SyncHook);
+			expect(Object.getPrototypeOf(hook)).toBe(
+				Object.getPrototypeOf(new SyncHook())
+			);
+		});
+
 		it("should run a subclass's getter for a method on the instance", () => {
 			class Getter extends SyncHook {
 				get tap() {
