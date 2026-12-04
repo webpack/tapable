@@ -1,5 +1,5 @@
 /*
-	MIT License http://www.opensource.org/licenses/mit-license.php
+	MIT License https://www.opensource.org/licenses/mit-license.php
 	Author Tobias Koppers @sokra
 */
 "use strict";
@@ -1023,11 +1023,13 @@ describe("Hook", () => {
 				const stage = stages[random(stages.length)];
 				if (stage !== undefined) options.stage = stage;
 				const kind = random(4);
-				if (kind === 1) options.before = tapNames[random(5)];
-				if (kind === 2) {
+				if (kind === 1) {
+					options.before = tapNames[random(5)];
+				} else if (kind === 2) {
 					options.before = [tapNames[random(5)], ` ${tapNames[random(5)]} `];
+				} else if (kind === 3) {
+					options.before = "missing";
 				}
-				if (kind === 3) options.before = "missing";
 				hook.tap(options, () => {});
 				referenceInsert(
 					expected,
