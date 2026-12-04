@@ -2,12 +2,11 @@
 
 exports[`HookCodeFactory callTap (no args, no intercept) async with onResult 1`] = `
 "var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
 _fn1((function(_err1, _result1) {
-if(_hasError1) return;
-_called1 = true;
+if(_state1 === 2) return;
+_state1 = 1;
 if(_err1) {
 onError(_err1);
 } else {
@@ -15,8 +14,8 @@ onResult(_result1);
 }
 }));
 } catch(_err) {
-if(_called1) throw _err;
-_hasError1 = true;
+if(_state1 === 1) throw _err;
+_state1 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(_err);
 }
@@ -25,12 +24,11 @@ onError(_err);
 
 exports[`HookCodeFactory callTap (no args, no intercept) async with onResult 2`] = `
 "var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
   _fn1(function(_err1, _result1) {
-    if (_hasError1) return;
-    _called1 = true;
+    if (_state1 === 2) return;
+    _state1 = 1;
     if (_err1) {
       onError(_err1);
     } else {
@@ -38,8 +36,8 @@ try {
     }
   });
 } catch (_err) {
-  if (_called1) throw _err;
-  _hasError1 = true;
+  if (_state1 === 1) throw _err;
+  _state1 = 2;
   if (!_err)
     _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
   onError(_err);
@@ -49,12 +47,11 @@ try {
 
 exports[`HookCodeFactory callTap (no args, no intercept) async without onResult 1`] = `
 "var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
 _fn1((function(_err1) {
-if(_hasError1) return;
-_called1 = true;
+if(_state1 === 2) return;
+_state1 = 1;
 if(_err1) {
 onError(_err1);
 } else {
@@ -62,8 +59,8 @@ onDone();
 }
 }));
 } catch(_err) {
-if(_called1) throw _err;
-_hasError1 = true;
+if(_state1 === 1) throw _err;
+_state1 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(_err);
 }
@@ -72,12 +69,11 @@ onError(_err);
 
 exports[`HookCodeFactory callTap (no args, no intercept) async without onResult 2`] = `
 "var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
   _fn1(function(_err1) {
-    if (_hasError1) return;
-    _called1 = true;
+    if (_state1 === 2) return;
+    _state1 = 1;
     if (_err1) {
       onError(_err1);
     } else {
@@ -85,8 +81,8 @@ try {
     }
   });
 } catch (_err) {
-  if (_called1) throw _err;
-  _hasError1 = true;
+  if (_state1 === 1) throw _err;
+  _state1 = 2;
   if (!_err)
     _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
   onError(_err);
@@ -286,12 +282,11 @@ if (!_hasError0) {
 
 exports[`HookCodeFactory callTap (with args, no intercept) async with onResult 1`] = `
 "var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
 _fn1(a, b, c, (function(_err1, _result1) {
-if(_hasError1) return;
-_called1 = true;
+if(_state1 === 2) return;
+_state1 = 1;
 if(_err1) {
 onError(_err1);
 } else {
@@ -299,8 +294,8 @@ onResult(_result1);
 }
 }));
 } catch(_err) {
-if(_called1) throw _err;
-_hasError1 = true;
+if(_state1 === 1) throw _err;
+_state1 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(_err);
 }
@@ -309,12 +304,11 @@ onError(_err);
 
 exports[`HookCodeFactory callTap (with args, no intercept) async with onResult 2`] = `
 "var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
   _fn1(a, b, c, function(_err1, _result1) {
-    if (_hasError1) return;
-    _called1 = true;
+    if (_state1 === 2) return;
+    _state1 = 1;
     if (_err1) {
       onError(_err1);
     } else {
@@ -322,8 +316,8 @@ try {
     }
   });
 } catch (_err) {
-  if (_called1) throw _err;
-  _hasError1 = true;
+  if (_state1 === 1) throw _err;
+  _state1 = 2;
   if (!_err)
     _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
   onError(_err);
@@ -333,12 +327,11 @@ try {
 
 exports[`HookCodeFactory callTap (with args, no intercept) async without onResult 1`] = `
 "var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
 _fn1(a, b, c, (function(_err1) {
-if(_hasError1) return;
-_called1 = true;
+if(_state1 === 2) return;
+_state1 = 1;
 if(_err1) {
 onError(_err1);
 } else {
@@ -346,8 +339,8 @@ onDone();
 }
 }));
 } catch(_err) {
-if(_called1) throw _err;
-_hasError1 = true;
+if(_state1 === 1) throw _err;
+_state1 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(_err);
 }
@@ -356,12 +349,11 @@ onError(_err);
 
 exports[`HookCodeFactory callTap (with args, no intercept) async without onResult 2`] = `
 "var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
   _fn1(a, b, c, function(_err1) {
-    if (_hasError1) return;
-    _called1 = true;
+    if (_state1 === 2) return;
+    _state1 = 1;
     if (_err1) {
       onError(_err1);
     } else {
@@ -369,8 +361,8 @@ try {
     }
   });
 } catch (_err) {
-  if (_called1) throw _err;
-  _hasError1 = true;
+  if (_state1 === 1) throw _err;
+  _state1 = 2;
   if (!_err)
     _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
   onError(_err);
@@ -581,12 +573,11 @@ onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
 var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
 _fn1(a, b, c, (function(_err1, _result1) {
-if(_hasError1) return;
-_called1 = true;
+if(_state1 === 2) return;
+_state1 = 1;
 if(_err1) {
 onError(_err1);
 } else {
@@ -594,8 +585,8 @@ onResult(_result1);
 }
 }));
 } catch(_err) {
-if(_called1) throw _err;
-_hasError1 = true;
+if(_state1 === 1) throw _err;
+_state1 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(_err);
 }
@@ -619,12 +610,11 @@ try {
 }
 if (!_hasInterceptorError0) {
   var _fn1 = _x[1];
-  var _called1 = false;
-  var _hasError1 = false;
+  var _state1 = 0;
   try {
     _fn1(a, b, c, function(_err1, _result1) {
-      if (_hasError1) return;
-      _called1 = true;
+      if (_state1 === 2) return;
+      _state1 = 1;
       if (_err1) {
         onError(_err1);
       } else {
@@ -632,8 +622,8 @@ if (!_hasInterceptorError0) {
       }
     });
   } catch (_err) {
-    if (_called1) throw _err;
-    _hasError1 = true;
+    if (_state1 === 1) throw _err;
+    _state1 = 2;
     if (!_err)
       _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
     onError(_err);
@@ -655,12 +645,11 @@ onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
 var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+var _state1 = 0;
 try {
 _fn1(a, b, c, (function(_err1) {
-if(_hasError1) return;
-_called1 = true;
+if(_state1 === 2) return;
+_state1 = 1;
 if(_err1) {
 onError(_err1);
 } else {
@@ -668,8 +657,8 @@ onDone();
 }
 }));
 } catch(_err) {
-if(_called1) throw _err;
-_hasError1 = true;
+if(_state1 === 1) throw _err;
+_state1 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(_err);
 }
@@ -693,12 +682,11 @@ try {
 }
 if (!_hasInterceptorError0) {
   var _fn1 = _x[1];
-  var _called1 = false;
-  var _hasError1 = false;
+  var _state1 = 0;
   try {
     _fn1(a, b, c, function(_err1) {
-      if (_hasError1) return;
-      _called1 = true;
+      if (_state1 === 2) return;
+      _state1 = 1;
       if (_err1) {
         onError(_err1);
       } else {
@@ -706,8 +694,8 @@ if (!_hasInterceptorError0) {
       }
     });
   } catch (_err) {
-    if (_called1) throw _err;
-    _hasError1 = true;
+    if (_state1 === 1) throw _err;
+    _state1 = 2;
     if (!_err)
       _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
     onError(_err);
@@ -1022,12 +1010,34 @@ var _loopAsync = false;
 var _loop;
 do {
 _loop = false;
-var _depth = 0;
-var _deferred;
+var _budget = 100;
+var _deferred = undefined;
+function _resume(_next) {
+if(_deferred !== null) {
+_deferred = _next;
+_budget = 1;
+return;
+}
+_deferred = undefined;
+_budget = 100;
 try {
+_next();
+while(_deferred !== undefined) {
+var _step = _deferred;
+_deferred = undefined;
+_budget = 100;
+_step();
+}
+} finally {
+_deferred = null;
+_budget = 1;
+}
+}
+try {
+var _hasResult2, _state1;
 function _next1() {
 var _fn2 = _x[2];
-var _hasResult2 = false;
+_hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
@@ -1071,12 +1081,11 @@ _loop = true;
 if(_loopAsync) _looper();
 } else {
 var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+_state1 = 0;
 try {
 _fn1(a, b, c, (function(_err1, _result1) {
-if(_hasError1) return;
-_called1 = true;
+if(_state1 === 2) return;
+_state1 = 1;
 if(_err1) {
 onError(1, _err1);
 } else {
@@ -1084,30 +1093,14 @@ if(_result1 !== undefined) {
 _loop = true;
 if(_loopAsync) _looper();
 } else {
-if(_depth < 0) {
-_depth = 0;
-try {
-_next1();
-while(_deferred !== undefined) {
-var _step = _deferred;
-_deferred = undefined;
-_depth = 0;
-_step();
-}
-} finally {
-_depth = -1;
-}
-} else if(_depth++ < 100) {
-_next1();
-} else {
-_deferred = _next1;
-}
+if(--_budget !== 0) _next1();
+else _resume(_next1);
 }
 }
 }));
 } catch(_err) {
-if(_called1) throw _err;
-_hasError1 = true;
+if(_state1 === 1) throw _err;
+_state1 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(1, _err);
 }
@@ -1116,11 +1109,12 @@ onError(1, _err);
 while(_deferred !== undefined) {
 var _step = _deferred;
 _deferred = undefined;
-_depth = 0;
+_budget = 100;
 _step();
 }
 } finally {
-_depth = -1;
+_deferred = null;
+_budget = 1;
 }
 } while(_loop);
 _loopAsync = true;
@@ -1135,12 +1129,34 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
   var _loop;
   do {
     _loop = false;
-    var _depth = 0;
-    var _deferred;
+    var _budget = 100;
+    var _deferred = undefined;
+    function _resume(_next) {
+      if (_deferred !== null) {
+        _deferred = _next;
+        _budget = 1;
+        return;
+      }
+      _deferred = undefined;
+      _budget = 100;
+      try {
+        _next();
+        while (_deferred !== undefined) {
+          var _step = _deferred;
+          _deferred = undefined;
+          _budget = 100;
+          _step();
+        }
+      } finally {
+        _deferred = null;
+        _budget = 1;
+      }
+    }
     try {
+      var _hasResult2, _state1;
       function _next1() {
         var _fn2 = _x[2];
-        var _hasResult2 = false;
+        _hasResult2 = false;
         var _hasError2 = false;
         try {
           var _promise2 = _fn2(a, b, c);
@@ -1198,12 +1214,11 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
           if (_loopAsync) _looper();
         } else {
           var _fn1 = _x[1];
-          var _called1 = false;
-          var _hasError1 = false;
+          _state1 = 0;
           try {
             _fn1(a, b, c, function(_err1, _result1) {
-              if (_hasError1) return;
-              _called1 = true;
+              if (_state1 === 2) return;
+              _state1 = 1;
               if (_err1) {
                 onError(1, _err1);
               } else {
@@ -1211,30 +1226,14 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
                   _loop = true;
                   if (_loopAsync) _looper();
                 } else {
-                  if (_depth < 0) {
-                    _depth = 0;
-                    try {
-                      _next1();
-                      while (_deferred !== undefined) {
-                        var _step = _deferred;
-                        _deferred = undefined;
-                        _depth = 0;
-                        _step();
-                      }
-                    } finally {
-                      _depth = -1;
-                    }
-                  } else if (_depth++ < 100) {
-                    _next1();
-                  } else {
-                    _deferred = _next1;
-                  }
+                  if (--_budget !== 0) _next1();
+                  else _resume(_next1);
                 }
               }
             });
           } catch (_err) {
-            if (_called1) throw _err;
-            _hasError1 = true;
+            if (_state1 === 1) throw _err;
+            _state1 = 2;
             if (!_err)
               _err = new Error(
                 'Tap function (tapAsync) throws \\"' + _err + '\\" value'
@@ -1246,11 +1245,12 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
       while (_deferred !== undefined) {
         var _step = _deferred;
         _deferred = undefined;
-        _depth = 0;
+        _budget = 100;
         _step();
       }
     } finally {
-      _depth = -1;
+      _deferred = null;
+      _budget = 1;
     }
   } while (_loop);
   _loopAsync = true;
@@ -1409,12 +1409,34 @@ exports[`HookCodeFactory taps (mixed) callTapsParallel 2`] = `
 `;
 
 exports[`HookCodeFactory taps (mixed) callTapsSeries 1`] = `
-"var _depth = 0;
-var _deferred;
+"var _budget = 100;
+var _deferred = undefined;
+function _resume(_next) {
+if(_deferred !== null) {
+_deferred = _next;
+_budget = 1;
+return;
+}
+_deferred = undefined;
+_budget = 100;
 try {
+_next();
+while(_deferred !== undefined) {
+var _step = _deferred;
+_deferred = undefined;
+_budget = 100;
+_step();
+}
+} finally {
+_deferred = null;
+_budget = 1;
+}
+}
+try {
+var _hasResult2, _state1;
 function _next1() {
 var _fn2 = _x[2];
-var _hasResult2 = false;
+_hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
@@ -1444,42 +1466,25 @@ var _fn0 = _x[0];
 var _result0 = _fn0(a, b, c);
 onResult(0, _result0, () => {
 var _fn1 = _x[1];
-var _called1 = false;
-var _hasError1 = false;
+_state1 = 0;
 try {
 _fn1(a, b, c, (function(_err1, _result1) {
-if(_hasError1) return;
-_called1 = true;
+if(_state1 === 2) return;
+_state1 = 1;
 if(_err1) {
 onError(1, _err1);
 } else {
 onResult(1, _result1, () => {
-if(_depth < 0) {
-_depth = 0;
-try {
-_next1();
-while(_deferred !== undefined) {
-var _step = _deferred;
-_deferred = undefined;
-_depth = 0;
-_step();
-}
-} finally {
-_depth = -1;
-}
-} else if(_depth++ < 100) {
-_next1();
-} else {
-_deferred = _next1;
-}
+if(--_budget !== 0) _next1();
+else _resume(_next1);
 }, () => {
 onDone();
 });
 }
 }));
 } catch(_err) {
-if(_called1) throw _err;
-_hasError1 = true;
+if(_state1 === 1) throw _err;
+_state1 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(1, _err);
 }
@@ -1489,22 +1494,45 @@ onDone();
 while(_deferred !== undefined) {
 var _step = _deferred;
 _deferred = undefined;
-_depth = 0;
+_budget = 100;
 _step();
 }
 } finally {
-_depth = -1;
+_deferred = null;
+_budget = 1;
 }
 "
 `;
 
 exports[`HookCodeFactory taps (mixed) callTapsSeries 2`] = `
-"var _depth = 0;
-var _deferred;
+"var _budget = 100;
+var _deferred = undefined;
+function _resume(_next) {
+  if (_deferred !== null) {
+    _deferred = _next;
+    _budget = 1;
+    return;
+  }
+  _deferred = undefined;
+  _budget = 100;
+  try {
+    _next();
+    while (_deferred !== undefined) {
+      var _step = _deferred;
+      _deferred = undefined;
+      _budget = 100;
+      _step();
+    }
+  } finally {
+    _deferred = null;
+    _budget = 1;
+  }
+}
 try {
+  var _hasResult2, _state1;
   function _next1() {
     var _fn2 = _x[2];
-    var _hasResult2 = false;
+    _hasResult2 = false;
     var _hasError2 = false;
     try {
       var _promise2 = _fn2(a, b, c);
@@ -1555,12 +1583,11 @@ try {
     _result0,
     () => {
       var _fn1 = _x[1];
-      var _called1 = false;
-      var _hasError1 = false;
+      _state1 = 0;
       try {
         _fn1(a, b, c, function(_err1, _result1) {
-          if (_hasError1) return;
-          _called1 = true;
+          if (_state1 === 2) return;
+          _state1 = 1;
           if (_err1) {
             onError(1, _err1);
           } else {
@@ -1568,24 +1595,8 @@ try {
               1,
               _result1,
               () => {
-                if (_depth < 0) {
-                  _depth = 0;
-                  try {
-                    _next1();
-                    while (_deferred !== undefined) {
-                      var _step = _deferred;
-                      _deferred = undefined;
-                      _depth = 0;
-                      _step();
-                    }
-                  } finally {
-                    _depth = -1;
-                  }
-                } else if (_depth++ < 100) {
-                  _next1();
-                } else {
-                  _deferred = _next1;
-                }
+                if (--_budget !== 0) _next1();
+                else _resume(_next1);
               },
               () => {
                 onDone();
@@ -1594,8 +1605,8 @@ try {
           }
         });
       } catch (_err) {
-        if (_called1) throw _err;
-        _hasError1 = true;
+        if (_state1 === 1) throw _err;
+        _state1 = 2;
         if (!_err)
           _err = new Error(
             'Tap function (tapAsync) throws \\"' + _err + '\\" value'
@@ -1610,11 +1621,12 @@ try {
   while (_deferred !== undefined) {
     var _step = _deferred;
     _deferred = undefined;
-    _depth = 0;
+    _budget = 100;
     _step();
   }
 } finally {
-  _depth = -1;
+  _deferred = null;
+  _budget = 1;
 }
 "
 `;
@@ -1625,9 +1637,31 @@ var _loopAsync = false;
 var _loop;
 do {
 _loop = false;
-var _depth = 0;
-var _deferred;
+var _budget = 100;
+var _deferred = undefined;
+function _resume(_next) {
+if(_deferred !== null) {
+_deferred = _next;
+_budget = 1;
+return;
+}
+_deferred = undefined;
+_budget = 100;
 try {
+_next();
+while(_deferred !== undefined) {
+var _step = _deferred;
+_deferred = undefined;
+_budget = 100;
+_step();
+}
+} finally {
+_deferred = null;
+_budget = 1;
+}
+}
+try {
+var _hasResult1, _state0;
 function _next1() {
 var _fn2 = _x[2];
 var _hasError2 = false;
@@ -1651,7 +1685,7 @@ onDone();
 }
 function _next0() {
 var _fn1 = _x[1];
-var _hasResult1 = false;
+_hasResult1 = false;
 var _hasError1 = false;
 try {
 var _promise1 = _fn1(a, b, c);
@@ -1679,12 +1713,11 @@ onError(1, _err1);
 }
 }
 var _fn0 = _x[0];
-var _called0 = false;
-var _hasError0 = false;
+_state0 = 0;
 try {
 _fn0(a, b, c, (function(_err0, _result0) {
-if(_hasError0) return;
-_called0 = true;
+if(_state0 === 2) return;
+_state0 = 1;
 if(_err0) {
 onError(0, _err0);
 } else {
@@ -1692,41 +1725,26 @@ if(_result0 !== undefined) {
 _loop = true;
 if(_loopAsync) _looper();
 } else {
-if(_depth < 0) {
-_depth = 0;
-try {
-_next0();
-while(_deferred !== undefined) {
-var _step = _deferred;
-_deferred = undefined;
-_depth = 0;
-_step();
-}
-} finally {
-_depth = -1;
-}
-} else if(_depth++ < 100) {
-_next0();
-} else {
-_deferred = _next0;
-}
+if(--_budget !== 0) _next0();
+else _resume(_next0);
 }
 }
 }));
 } catch(_err) {
-if(_called0) throw _err;
-_hasError0 = true;
+if(_state0 === 1) throw _err;
+_state0 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(0, _err);
 }
 while(_deferred !== undefined) {
 var _step = _deferred;
 _deferred = undefined;
-_depth = 0;
+_budget = 100;
 _step();
 }
 } finally {
-_depth = -1;
+_deferred = null;
+_budget = 1;
 }
 } while(_loop);
 _loopAsync = true;
@@ -1741,9 +1759,31 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
   var _loop;
   do {
     _loop = false;
-    var _depth = 0;
-    var _deferred;
+    var _budget = 100;
+    var _deferred = undefined;
+    function _resume(_next) {
+      if (_deferred !== null) {
+        _deferred = _next;
+        _budget = 1;
+        return;
+      }
+      _deferred = undefined;
+      _budget = 100;
+      try {
+        _next();
+        while (_deferred !== undefined) {
+          var _step = _deferred;
+          _deferred = undefined;
+          _budget = 100;
+          _step();
+        }
+      } finally {
+        _deferred = null;
+        _budget = 1;
+      }
+    }
     try {
+      var _hasResult1, _state0;
       function _next1() {
         var _fn2 = _x[2];
         var _hasError2 = false;
@@ -1768,7 +1808,7 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
       }
       function _next0() {
         var _fn1 = _x[1];
-        var _hasResult1 = false;
+        _hasResult1 = false;
         var _hasError1 = false;
         try {
           var _promise1 = _fn1(a, b, c);
@@ -1809,12 +1849,11 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
         }
       }
       var _fn0 = _x[0];
-      var _called0 = false;
-      var _hasError0 = false;
+      _state0 = 0;
       try {
         _fn0(a, b, c, function(_err0, _result0) {
-          if (_hasError0) return;
-          _called0 = true;
+          if (_state0 === 2) return;
+          _state0 = 1;
           if (_err0) {
             onError(0, _err0);
           } else {
@@ -1822,30 +1861,14 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
               _loop = true;
               if (_loopAsync) _looper();
             } else {
-              if (_depth < 0) {
-                _depth = 0;
-                try {
-                  _next0();
-                  while (_deferred !== undefined) {
-                    var _step = _deferred;
-                    _deferred = undefined;
-                    _depth = 0;
-                    _step();
-                  }
-                } finally {
-                  _depth = -1;
-                }
-              } else if (_depth++ < 100) {
-                _next0();
-              } else {
-                _deferred = _next0;
-              }
+              if (--_budget !== 0) _next0();
+              else _resume(_next0);
             }
           }
         });
       } catch (_err) {
-        if (_called0) throw _err;
-        _hasError0 = true;
+        if (_state0 === 1) throw _err;
+        _state0 = 2;
         if (!_err)
           _err = new Error(
             'Tap function (tapAsync) throws \\"' + _err + '\\" value'
@@ -1855,11 +1878,12 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
       while (_deferred !== undefined) {
         var _step = _deferred;
         _deferred = undefined;
-        _depth = 0;
+        _budget = 100;
         _step();
       }
     } finally {
-      _depth = -1;
+      _deferred = null;
+      _budget = 1;
     }
   } while (_loop);
   _loopAsync = true;
@@ -2018,9 +2042,31 @@ exports[`HookCodeFactory taps (mixed2) callTapsParallel 2`] = `
 `;
 
 exports[`HookCodeFactory taps (mixed2) callTapsSeries 1`] = `
-"var _depth = 0;
-var _deferred;
+"var _budget = 100;
+var _deferred = undefined;
+function _resume(_next) {
+if(_deferred !== null) {
+_deferred = _next;
+_budget = 1;
+return;
+}
+_deferred = undefined;
+_budget = 100;
 try {
+_next();
+while(_deferred !== undefined) {
+var _step = _deferred;
+_deferred = undefined;
+_budget = 100;
+_step();
+}
+} finally {
+_deferred = null;
+_budget = 1;
+}
+}
+try {
+var _hasResult1, _state0;
 function _next1() {
 var _fn2 = _x[2];
 var _hasError2 = false;
@@ -2041,7 +2087,7 @@ onDone();
 }
 function _next0() {
 var _fn1 = _x[1];
-var _hasResult1 = false;
+_hasResult1 = false;
 var _hasError1 = false;
 try {
 var _promise1 = _fn1(a, b, c);
@@ -2068,61 +2114,67 @@ onError(1, _err1);
 }
 }
 var _fn0 = _x[0];
-var _called0 = false;
-var _hasError0 = false;
+_state0 = 0;
 try {
 _fn0(a, b, c, (function(_err0, _result0) {
-if(_hasError0) return;
-_called0 = true;
+if(_state0 === 2) return;
+_state0 = 1;
 if(_err0) {
 onError(0, _err0);
 } else {
 onResult(0, _result0, () => {
-if(_depth < 0) {
-_depth = 0;
-try {
-_next0();
-while(_deferred !== undefined) {
-var _step = _deferred;
-_deferred = undefined;
-_depth = 0;
-_step();
-}
-} finally {
-_depth = -1;
-}
-} else if(_depth++ < 100) {
-_next0();
-} else {
-_deferred = _next0;
-}
+if(--_budget !== 0) _next0();
+else _resume(_next0);
 }, () => {
 onDone();
 });
 }
 }));
 } catch(_err) {
-if(_called0) throw _err;
-_hasError0 = true;
+if(_state0 === 1) throw _err;
+_state0 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(0, _err);
 }
 while(_deferred !== undefined) {
 var _step = _deferred;
 _deferred = undefined;
-_depth = 0;
+_budget = 100;
 _step();
 }
 } finally {
-_depth = -1;
+_deferred = null;
+_budget = 1;
 }
 "
 `;
 
 exports[`HookCodeFactory taps (mixed2) callTapsSeries 2`] = `
-"var _depth = 0;
-var _deferred;
+"var _budget = 100;
+var _deferred = undefined;
+function _resume(_next) {
+  if (_deferred !== null) {
+    _deferred = _next;
+    _budget = 1;
+    return;
+  }
+  _deferred = undefined;
+  _budget = 100;
+  try {
+    _next();
+    while (_deferred !== undefined) {
+      var _step = _deferred;
+      _deferred = undefined;
+      _budget = 100;
+      _step();
+    }
+  } finally {
+    _deferred = null;
+    _budget = 1;
+  }
+}
 try {
+  var _hasResult1, _state0;
   function _next1() {
     var _fn2 = _x[2];
     var _hasError2 = false;
@@ -2149,7 +2201,7 @@ try {
   }
   function _next0() {
     var _fn1 = _x[1];
-    var _hasResult1 = false;
+    _hasResult1 = false;
     var _hasError1 = false;
     try {
       var _promise1 = _fn1(a, b, c);
@@ -2194,12 +2246,11 @@ try {
     }
   }
   var _fn0 = _x[0];
-  var _called0 = false;
-  var _hasError0 = false;
+  _state0 = 0;
   try {
     _fn0(a, b, c, function(_err0, _result0) {
-      if (_hasError0) return;
-      _called0 = true;
+      if (_state0 === 2) return;
+      _state0 = 1;
       if (_err0) {
         onError(0, _err0);
       } else {
@@ -2207,24 +2258,8 @@ try {
           0,
           _result0,
           () => {
-            if (_depth < 0) {
-              _depth = 0;
-              try {
-                _next0();
-                while (_deferred !== undefined) {
-                  var _step = _deferred;
-                  _deferred = undefined;
-                  _depth = 0;
-                  _step();
-                }
-              } finally {
-                _depth = -1;
-              }
-            } else if (_depth++ < 100) {
-              _next0();
-            } else {
-              _deferred = _next0;
-            }
+            if (--_budget !== 0) _next0();
+            else _resume(_next0);
           },
           () => {
             onDone();
@@ -2233,8 +2268,8 @@ try {
       }
     });
   } catch (_err) {
-    if (_called0) throw _err;
-    _hasError0 = true;
+    if (_state0 === 1) throw _err;
+    _state0 = 2;
     if (!_err)
       _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
     onError(0, _err);
@@ -2242,11 +2277,12 @@ try {
   while (_deferred !== undefined) {
     var _step = _deferred;
     _deferred = undefined;
-    _depth = 0;
+    _budget = 100;
     _step();
   }
 } finally {
-  _depth = -1;
+  _deferred = null;
+  _budget = 1;
 }
 "
 `;
@@ -2507,13 +2543,13 @@ var _loopAsync = false;
 var _loop;
 do {
 _loop = false;
+var _state0;
 var _fn0 = _x[0];
-var _called0 = false;
-var _hasError0 = false;
+_state0 = 0;
 try {
 _fn0(a, b, c, (function(_err0, _result0) {
-if(_hasError0) return;
-_called0 = true;
+if(_state0 === 2) return;
+_state0 = 1;
 if(_err0) {
 onError(0, _err0);
 } else {
@@ -2528,8 +2564,8 @@ onDone();
 }
 }));
 } catch(_err) {
-if(_called0) throw _err;
-_hasError0 = true;
+if(_state0 === 1) throw _err;
+_state0 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(0, _err);
 }
@@ -2546,13 +2582,13 @@ exports[`HookCodeFactory taps (single async) callTapsLooping 2`] = `
   var _loop;
   do {
     _loop = false;
+    var _state0;
     var _fn0 = _x[0];
-    var _called0 = false;
-    var _hasError0 = false;
+    _state0 = 0;
     try {
       _fn0(a, b, c, function(_err0, _result0) {
-        if (_hasError0) return;
-        _called0 = true;
+        if (_state0 === 2) return;
+        _state0 = 1;
         if (_err0) {
           onError(0, _err0);
         } else {
@@ -2567,8 +2603,8 @@ exports[`HookCodeFactory taps (single async) callTapsLooping 2`] = `
         }
       });
     } catch (_err) {
-      if (_called0) throw _err;
-      _hasError0 = true;
+      if (_state0 === 1) throw _err;
+      _state0 = 2;
       if (!_err)
         _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
       onError(0, _err);
@@ -2581,13 +2617,13 @@ _looper();
 `;
 
 exports[`HookCodeFactory taps (single async) callTapsParallel 1`] = `
-"var _fn0 = _x[0];
-var _called0 = false;
-var _hasError0 = false;
+"var _state0;
+var _fn0 = _x[0];
+_state0 = 0;
 try {
 _fn0(a, b, c, (function(_err0, _result0) {
-if(_hasError0) return;
-_called0 = true;
+if(_state0 === 2) return;
+_state0 = 1;
 if(_err0) {
 onError(0, _err0);
 } else {
@@ -2599,8 +2635,8 @@ onDone();
 }
 }));
 } catch(_err) {
-if(_called0) throw _err;
-_hasError0 = true;
+if(_state0 === 1) throw _err;
+_state0 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(0, _err);
 }
@@ -2608,13 +2644,13 @@ onError(0, _err);
 `;
 
 exports[`HookCodeFactory taps (single async) callTapsParallel 2`] = `
-"var _fn0 = _x[0];
-var _called0 = false;
-var _hasError0 = false;
+"var _state0;
+var _fn0 = _x[0];
+_state0 = 0;
 try {
   _fn0(a, b, c, function(_err0, _result0) {
-    if (_hasError0) return;
-    _called0 = true;
+    if (_state0 === 2) return;
+    _state0 = 1;
     if (_err0) {
       onError(0, _err0);
     } else {
@@ -2631,8 +2667,8 @@ try {
     }
   });
 } catch (_err) {
-  if (_called0) throw _err;
-  _hasError0 = true;
+  if (_state0 === 1) throw _err;
+  _state0 = 2;
   if (!_err)
     _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
   onError(0, _err);
@@ -2641,13 +2677,13 @@ try {
 `;
 
 exports[`HookCodeFactory taps (single async) callTapsSeries 1`] = `
-"var _fn0 = _x[0];
-var _called0 = false;
-var _hasError0 = false;
+"var _state0;
+var _fn0 = _x[0];
+_state0 = 0;
 try {
 _fn0(a, b, c, (function(_err0, _result0) {
-if(_hasError0) return;
-_called0 = true;
+if(_state0 === 2) return;
+_state0 = 1;
 if(_err0) {
 onError(0, _err0);
 } else {
@@ -2659,8 +2695,8 @@ onDone();
 }
 }));
 } catch(_err) {
-if(_called0) throw _err;
-_hasError0 = true;
+if(_state0 === 1) throw _err;
+_state0 = 2;
 if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
 onError(0, _err);
 }
@@ -2668,13 +2704,13 @@ onError(0, _err);
 `;
 
 exports[`HookCodeFactory taps (single async) callTapsSeries 2`] = `
-"var _fn0 = _x[0];
-var _called0 = false;
-var _hasError0 = false;
+"var _state0;
+var _fn0 = _x[0];
+_state0 = 0;
 try {
   _fn0(a, b, c, function(_err0, _result0) {
-    if (_hasError0) return;
-    _called0 = true;
+    if (_state0 === 2) return;
+    _state0 = 1;
     if (_err0) {
       onError(0, _err0);
     } else {
@@ -2691,8 +2727,8 @@ try {
     }
   });
 } catch (_err) {
-  if (_called0) throw _err;
-  _hasError0 = true;
+  if (_state0 === 1) throw _err;
+  _state0 = 2;
   if (!_err)
     _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
   onError(0, _err);
@@ -2706,8 +2742,9 @@ var _loopAsync = false;
 var _loop;
 do {
 _loop = false;
+var _hasResult0;
 var _fn0 = _x[0];
-var _hasResult0 = false;
+_hasResult0 = false;
 var _hasError0 = false;
 try {
 var _promise0 = _fn0(a, b, c);
@@ -2748,8 +2785,9 @@ exports[`HookCodeFactory taps (single promise) callTapsLooping 2`] = `
   var _loop;
   do {
     _loop = false;
+    var _hasResult0;
     var _fn0 = _x[0];
-    var _hasResult0 = false;
+    _hasResult0 = false;
     var _hasError0 = false;
     try {
       var _promise0 = _fn0(a, b, c);
@@ -2798,8 +2836,9 @@ _looper();
 `;
 
 exports[`HookCodeFactory taps (single promise) callTapsParallel 1`] = `
-"var _fn0 = _x[0];
-var _hasResult0 = false;
+"var _hasResult0;
+var _fn0 = _x[0];
+_hasResult0 = false;
 var _hasError0 = false;
 try {
 var _promise0 = _fn0(a, b, c);
@@ -2828,8 +2867,9 @@ onError(0, _err0);
 `;
 
 exports[`HookCodeFactory taps (single promise) callTapsParallel 2`] = `
-"var _fn0 = _x[0];
-var _hasResult0 = false;
+"var _hasResult0;
+var _fn0 = _x[0];
+_hasResult0 = false;
 var _hasError0 = false;
 try {
   var _promise0 = _fn0(a, b, c);
@@ -2874,8 +2914,9 @@ if (!_hasError0) {
 `;
 
 exports[`HookCodeFactory taps (single promise) callTapsSeries 1`] = `
-"var _fn0 = _x[0];
-var _hasResult0 = false;
+"var _hasResult0;
+var _fn0 = _x[0];
+_hasResult0 = false;
 var _hasError0 = false;
 try {
 var _promise0 = _fn0(a, b, c);
@@ -2904,8 +2945,9 @@ onError(0, _err0);
 `;
 
 exports[`HookCodeFactory taps (single promise) callTapsSeries 2`] = `
-"var _fn0 = _x[0];
-var _hasResult0 = false;
+"var _hasResult0;
+var _fn0 = _x[0];
+_hasResult0 = false;
 var _hasError0 = false;
 try {
   var _promise0 = _fn0(a, b, c);
