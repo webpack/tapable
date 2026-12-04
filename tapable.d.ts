@@ -204,6 +204,8 @@ export class MultiHook<H> {
 	hooks: H[];
 	name: string | undefined;
 	tap(options: string | Tap, fn: Function): void;
+	// `tapAsync` and `tapPromise` throw, tapping no hook, unless every hook
+	// takes them: a sync hook takes only `tap`.
 	tapAsync(options: string | Tap, fn: Function): void;
 	tapPromise(options: string | Tap, fn: Function): void;
 	isUsed(): boolean;
