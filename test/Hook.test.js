@@ -736,7 +736,77 @@ describe("Hook", () => {
 
 		calls.length = 0;
 		hook.call();
-		expect(calls).toEqual(["C", "B", "A", "D", "E"]);
+		// C goes to the front, as `Y` has no tap, but stays behind B, whose
+		// `before` names C.
+		expect(calls).toEqual(["B", "C", "A", "D", "E"]);
+	});
+
+	it("should keep taps in front of a later tap named in their before (#168)", () => {
+		const hook = new SyncHook();
+		const calls = [];
+		hook.tap({ name: "a", before: "b" }, () => calls.push("a"));
+		hook.tap({ name: "b", before: "c" }, () => calls.push("b"));
+		hook.tap("c", () => calls.push("c"));
+		hook.call();
+		expect(calls).toEqual(["a", "b", "c"]);
+	});
+
+	it("should keep a chain of before options registered in order (#168)", () => {
+		const hook = new SyncHook();
+		const calls = [];
+		hook.tap("x", () => calls.push("x"));
+		hook.tap({ name: "a", before: ["b"] }, () => calls.push("a"));
+		hook.tap({ name: "b", before: " c " }, () => calls.push("b"));
+		hook.tap({ name: "c", before: "d" }, () => calls.push("c"));
+		hook.tap("d", () => calls.push("d"));
+		hook.call();
+		expect(calls).toEqual(["a", "b", "c", "x", "d"]);
+	});
+
+	it("should keep a tap with a before naming no tap at the front (webpack/webpack#20693)", () => {
+		// HotModuleReplacementPlugin taps `before: "NodeStuffPlugin"`, which
+		// doesn't tap the same hook, and relies on running first.
+		const hook = new SyncHook();
+		const calls = [];
+		hook.tap("Other", () => calls.push("Other"));
+		hook.tap(
+			{ name: "HotModuleReplacementPlugin", before: "NodeStuffPlugin" },
+			() => calls.push("HMR")
+		);
+		hook.tap("Later", () => calls.push("Later"));
+		hook.call();
+		expect(calls).toEqual(["HMR", "Other", "Later"]);
+	});
+
+	it("should keep a tap behind a tap naming it in before even with a lower stage (#168)", () => {
+		const hook = new SyncHook();
+		const calls = [];
+		hook.tap({ name: "a", before: "b" }, () => calls.push("a"));
+		hook.tap({ name: "b", stage: -10 }, () => calls.push("b"));
+		hook.tap({ name: "c", stage: -20 }, () => calls.push("c"));
+		hook.call();
+		expect(calls).toEqual(["c", "a", "b"]);
+	});
+
+	it("should let the own before of a tap win when both before options can't hold", () => {
+		const hook = new SyncHook();
+		const calls = [];
+		hook.tap({ name: "x", before: "n" }, () => calls.push("x"));
+		hook.tap({ name: "y", before: "x" }, () => calls.push("y"));
+		// x wants to run before n, n wants to run before y, y before x.
+		hook.tap({ name: "n", before: "y" }, () => calls.push("n"));
+		hook.call();
+		expect(calls).toEqual(["n", "y", "x"]);
+	});
+
+	it("should let the own before of a tap win when another name in it has no tap", () => {
+		const hook = new SyncHook();
+		const calls = [];
+		hook.tap({ name: "x", before: "n" }, () => calls.push("x"));
+		hook.tap({ name: "y", before: "x" }, () => calls.push("y"));
+		hook.tap({ name: "n", before: ["y", "missing"] }, () => calls.push("n"));
+		hook.call();
+		expect(calls).toEqual(["n", "y", "x"]);
 	});
 
 	it("should treat a NaN stage as the default stage", () => {
@@ -991,8 +1061,10 @@ describe("Hook", () => {
 				for (let j = 0; j < taps.length && before.size > 0; j++) {
 					if (before.delete(taps[j].name) && j < first) first = j;
 				}
-				if (before.size > 0) first = 0;
 			}
+			// How far right a name with a tap lets the item go.
+			const limit = first;
+			if (before && before.size > 0) first = 0;
 			let i = taps.length;
 			while (i > 0) {
 				i--;
@@ -1003,7 +1075,19 @@ describe("Hook", () => {
 				i++;
 				break;
 			}
-			taps[i] = item;
+			// Taps whose `before` names the item stay in front of it, unless
+			// the item's own `before` names a tap in front of them.
+			const namesItem = (tap) =>
+				(Array.isArray(tap.before) ? tap.before : [tap.before]).some(
+					(name) => typeof name === "string" && name.trim() === item.name
+				);
+			taps.splice(i, 1);
+			let last = -1;
+			for (let j = 0; j < taps.length; j++) {
+				if (namesItem(taps[j])) last = j;
+			}
+			if (last >= i) i = Math.min(last + 1, limit);
+			taps.splice(i, 0, item);
 		};
 
 		// Deterministic pseudo-random numbers, so a failure can be reproduced.
