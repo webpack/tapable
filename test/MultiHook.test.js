@@ -161,6 +161,30 @@ describe("MultiHook", () => {
 			expect(series.taps.map((tap) => tap.stage)).toEqual([1, 1]);
 		});
 
+		it("should tap no hook when a nested MultiHook holds a sync hook", () => {
+			const async = new AsyncSeriesHook();
+			const sync = new SyncHook([], "progress");
+			const inner = new MultiHookTest([sync], "inner");
+			const multi = new MultiHookTest([async, inner], "outer");
+			for (const method of ["tapAsync", "tapPromise"]) {
+				expect(() => multi[method]("A", () => {})).toThrow(
+					`${method} is not supported on a SyncHook (hook 0 "progress" of MultiHook "inner") (hook 1 "inner" of MultiHook "outer"); no hook was tapped`
+				);
+				expect(() => multi.withOptions({})[method]("A", () => {})).toThrow(
+					`${method} is not supported on a SyncHook`
+				);
+			}
+			expect(async.taps).toEqual([]);
+
+			const nestedAsync = new AsyncSeriesHook();
+			new MultiHookTest([async, new MultiHookTest([nestedAsync])]).tapPromise(
+				"B",
+				async () => {}
+			);
+			expect(async.taps.map((tap) => tap.name)).toEqual(["B"]);
+			expect(nestedAsync.taps.map((tap) => tap.name)).toEqual(["B"]);
+		});
+
 		it("should tap no hook when a hook has no such method", () => {
 			const calls = [];
 			const fakeHook = {
