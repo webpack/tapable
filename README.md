@@ -678,7 +678,7 @@ The `MultiHook` has no state of its own: the tap above ends up inside `accelerat
 
 ### Forwarding async taps
 
-`tapAsync` / `tapPromise` forward to every wrapped hook — it is the plugin's job to make sure they are all compatible. Registering a `tapPromise` on a `MultiHook` that wraps a `SyncHook` will throw at registration time for that hook.
+`tapAsync` / `tapPromise` forward to every wrapped hook when all of them are async:
 
 ```js
 const build = new AsyncSeriesHook(["stats"]);
@@ -686,6 +686,25 @@ const rebuild = new AsyncSeriesHook(["stats"]);
 const anyBuild = new MultiHook([build, rebuild]);
 
 anyBuild.tapPromise("Report", async (stats) => report.send(stats));
+```
+
+### Mixing sync and async hooks
+
+A `MultiHook` may wrap sync and async hooks together. It takes the taps that every wrapped hook can take:
+
+- `tap`, `intercept`, `isUsed` and `withOptions` work on any mix, since async hooks accept sync taps too.
+- `tapAsync` and `tapPromise` need every wrapped hook to be async: whoever calls a sync hook cannot wait for an async tap. If one of the hooks cannot take the tap, the `MultiHook` throws before it taps any of them, so no hook is left with half of the registration.
+
+```js
+const compile = new SyncHook(["name"], "compile");
+const emit = new AsyncSeriesHook(["name"], "emit");
+const anyStep = new MultiHook([compile, emit], "anyStep");
+
+anyStep.tap("Log", (name) => console.log(name)); // taps both hooks
+
+anyStep.tapPromise("Upload", async (name) => upload(name));
+// Error: tapPromise is not supported on a SyncHook
+//   (hook 0 "compile" of MultiHook "anyStep"); no hook was tapped
 ```
 
 ### Shared interceptors and options

@@ -4,7 +4,13 @@
 */
 "use strict";
 
+const AsyncParallelHook = require("../lib/AsyncParallelHook");
+const AsyncSeriesHook = require("../lib/AsyncSeriesHook");
 const MultiHookTest = require("../lib/MultiHook");
+const SyncBailHook = require("../lib/SyncBailHook");
+const SyncHook = require("../lib/SyncHook");
+const SyncLoopHook = require("../lib/SyncLoopHook");
+const SyncWaterfallHook = require("../lib/SyncWaterfallHook");
 
 describe("MultiHook", () => {
 	const redirectedMethods = ["tap", "tapAsync", "tapPromise"];
@@ -70,5 +76,101 @@ describe("MultiHook", () => {
 		expect(new MultiHookTest([fakeHook1, fakeHook2]).isUsed()).toBe(true);
 		expect(new MultiHookTest([fakeHook2, fakeHook1]).isUsed()).toBe(true);
 		expect(new MultiHookTest([fakeHook2, fakeHook2]).isUsed()).toBe(false);
+	});
+
+	describe("with sync and async hooks", () => {
+		it("should tap and call every hook with tap", async () => {
+			const sync = new SyncHook(["a"]);
+			const async = new AsyncSeriesHook(["a"]);
+			const calls = [];
+			new MultiHookTest([sync, async]).tap("A", (a) => {
+				calls.push(a);
+			});
+			sync.call(1);
+			await async.promise(2);
+			expect(calls).toEqual([1, 2]);
+		});
+
+		it("should forward intercept to every hook", () => {
+			const sync = new SyncHook();
+			const async = new AsyncParallelHook();
+			const interceptor = { call: () => {} };
+			new MultiHookTest([sync, async]).intercept(interceptor);
+			expect(sync.interceptors).toHaveLength(1);
+			expect(async.interceptors).toHaveLength(1);
+		});
+
+		for (const SyncType of [
+			SyncHook,
+			SyncBailHook,
+			SyncLoopHook,
+			SyncWaterfallHook
+		]) {
+			for (const method of ["tapAsync", "tapPromise"]) {
+				it(`should tap no hook when ${method} meets a ${SyncType.name}`, () => {
+					// The sync hook comes last, so a hook before it would be
+					// tapped if the check ran while tapping.
+					const async = new AsyncSeriesHook(["a"], "build");
+					const sync = new SyncType(["a"], "progress");
+					const registered = [];
+					async.intercept({ register: (tap) => registered.push(tap.name) });
+					const multi = new MultiHookTest([async, sync], "anyBuild");
+					expect(() => multi[method]("A", () => {})).toThrow(
+						`${method} is not supported on a ${SyncType.name} (hook 1 "progress" of MultiHook "anyBuild"); no hook was tapped`
+					);
+					expect(async.taps).toEqual([]);
+					expect(sync.taps).toEqual([]);
+					expect(registered).toEqual([]);
+				});
+			}
+		}
+
+		it("should tap no hook through withOptions either", () => {
+			const async = new AsyncSeriesHook();
+			const sync = new SyncHook();
+			const late = new MultiHookTest([async, sync]).withOptions({ stage: 10 });
+			expect(() => late.tapPromise("A", async () => {})).toThrow(
+				"tapPromise is not supported on a SyncHook (hook 1 of MultiHook); no hook was tapped"
+			);
+			expect(() => late.withOptions({}).tapAsync("A", () => {})).toThrow(
+				"tapAsync is not supported on a SyncHook"
+			);
+			expect(async.taps).toEqual([]);
+			late.tap("B", () => {});
+			expect(async.taps.map((tap) => tap.stage)).toEqual([10]);
+			expect(sync.taps.map((tap) => tap.stage)).toEqual([10]);
+		});
+
+		it("should still tapPromise and tapAsync when every hook is async", async () => {
+			const series = new AsyncSeriesHook(["a"]);
+			const parallel = new AsyncParallelHook(["a"]);
+			const multi = new MultiHookTest([series, parallel]).withOptions({
+				stage: 1
+			});
+			const calls = [];
+			multi.tapPromise("P", async (a) => {
+				calls.push(`P${a}`);
+			});
+			multi.tapAsync("C", (a, callback) => {
+				calls.push(`C${a}`);
+				callback();
+			});
+			await series.promise(1);
+			await parallel.promise(2);
+			expect(calls).toEqual(["P1", "C1", "P2", "C2"]);
+			expect(series.taps.map((tap) => tap.stage)).toEqual([1, 1]);
+		});
+
+		it("should tap no hook when a hook has no such method", () => {
+			const calls = [];
+			const fakeHook = {
+				tapPromise: (options) => calls.push(options)
+			};
+			const multi = new MultiHookTest([fakeHook, { tap: () => {} }]);
+			expect(() => multi.tapPromise("A", async () => {})).toThrow(
+				"tapPromise is not a function (hook 1 of MultiHook); no hook was tapped"
+			);
+			expect(calls).toEqual([]);
+		});
 	});
 });
