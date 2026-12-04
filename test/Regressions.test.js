@@ -171,6 +171,54 @@ describe("scan tapable-20261129-005 regressions", () => {
 			});
 			expect(hook.taps.map((tap) => Boolean(tap.outer))).toEqual([true, true]);
 		});
+
+		it("CodeRabbit #302: a nested intercept through another hook keeps the outer register results", () => {
+			const hook = new SyncHook();
+			const other = new SyncHook();
+			hook.tap("A", () => {});
+			hook.tap("B", () => {});
+			other.tap("C", () => {});
+			let nested = false;
+			hook.intercept({
+				register: (tap) => {
+					if (!nested) {
+						nested = true;
+						other.intercept({
+							register: (otherTap) => {
+								hook.intercept({
+									register: (inner) => ({ ...inner, inner: true })
+								});
+								return otherTap;
+							}
+						});
+					}
+					return { ...tap, outer: true };
+				}
+			});
+			// The outer result for A replaces the one of the nested interceptor,
+			// B is registered with the nested one already.
+			expect(hook.taps.map((tap) => [tap.name, tap.outer, tap.inner])).toEqual([
+				["A", true, undefined],
+				["B", true, true]
+			]);
+		});
+
+		it("HGNK0CS2: calls saved after each recompilation run the current taps", () => {
+			const hook = new SyncHook();
+			const calls = [];
+			hook.tap("A", () => calls.push("A"));
+			hook.tap("B", () => calls.push("B"));
+			hook.call();
+			const first = hook.call.bind(hook);
+			hook.tap("C", () => calls.push("C"));
+			hook.call();
+			const second = hook.call.bind(hook);
+			hook.tap("D", () => calls.push("D"));
+			calls.length = 0;
+			first();
+			second();
+			expect(calls).toEqual(["A", "B", "C", "D", "A", "B", "C", "D"]);
+		});
 	});
 
 	describe("HookMap", () => {
