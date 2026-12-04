@@ -8,9 +8,14 @@ export default defineConfig([
 	{
 		extends: [config],
 		rules: {
-			"no-new-func": "off",
-			// Turned on again once the `@typedef {import(...)}` aliases are
-			// replaced with `@import` tags.
+			"no-new-func": "off"
+		}
+	},
+	{
+		// The entry point re-exports the public types, which only `@typedef`
+		// can do.
+		files: ["lib/index.js"],
+		rules: {
 			"webpack/prefer-import-tag": "off"
 		}
 	},
