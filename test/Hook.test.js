@@ -800,6 +800,41 @@ describe("Hook", () => {
 				Checked.prototype.tapPromise.call(new Checked(), "A", () => {})
 			).toThrow("tapPromise is not supported on a SyncBailHook");
 		});
+
+		it("should run a subclass's getter for a method on the instance", () => {
+			class Getter extends SyncHook {
+				get tap() {
+					const tap = super.tap;
+					return (options, fn) => {
+						this.tapped = options;
+						tap.call(this, options, fn);
+					};
+				}
+			}
+			const hook = new Getter(["value"]);
+			const calls = [];
+			hook.tap("A", (value) => calls.push(value));
+			hook.call(1);
+			expect(hook.tapped).toBe("A");
+			expect(calls).toEqual([1]);
+		});
+
+		it("should reject a subclass overriding a compiled call method", () => {
+			class CallOverride extends SyncHook {
+				call() {}
+			}
+			class PromiseOverride extends AsyncSeriesHook {
+				promise() {
+					return Promise.resolve();
+				}
+			}
+			expect(() => new CallOverride()).toThrow(
+				"CallOverride cannot override call, which SyncHook replaces with its compiled function"
+			);
+			expect(() => new PromiseOverride()).toThrow(
+				"PromiseOverride cannot override promise, which AsyncSeriesHook replaces with its compiled function"
+			);
+		});
 	});
 
 	it("should not ignore invalid before values", () => {

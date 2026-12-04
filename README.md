@@ -448,6 +448,8 @@ hook instanceof RecordingHook; // true
 hook instanceof SyncHook; // true
 ```
 
+`call`, `callAsync` and `promise` can't be overridden, because each hook replaces them with the function it compiles; a class that defines one throws when it is instantiated. To change what a call does, override `compile` or add an [interceptor](#interception). A sync hook class that defines `tapAsync` or `tapPromise` is taken to support it, so a [`MultiHook`](#multihook) no longer rejects that method up front.
+
 Every hook a hook class creates shares one object layout, which keeps tapable's own code fast. Instances of a class extending it have the same properties but their own prototype, so only they pay for the difference.
 
 ## Interception
