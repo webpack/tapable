@@ -1,5 +1,11 @@
 # tapable
 
+## 2.3.6
+
+### Patch Changes
+
+- Typings: a bail or waterfall hook whose result is `void` takes taps that return a value again, as in 2.3.4. (by [@alexander-akait](https://github.com/alexander-akait) in [#316](https://github.com/webpack/tapable/pull/316))
+
 ## 2.3.5
 
 ### Patch Changes
