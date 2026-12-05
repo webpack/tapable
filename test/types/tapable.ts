@@ -117,6 +117,27 @@ const assertType = <T extends true>(): T => true as T;
 	});
 }
 
+// --- A `void` result stays `void` -----------------------------------------
+
+{
+	// A hook that ignores what its taps return takes a tap returning a value,
+	// as a function type returning `void` does.
+	const bail = new SyncBailHook<[number], void>(["n"]);
+	bail.tap("A", () => true);
+	assertType<Equal<ReturnType<typeof bail.call>, void>>();
+	const maybe = new SyncBailHook<[number], boolean | void>(["n"]);
+	maybe.tap("A", () => true);
+	assertType<Equal<ReturnType<typeof maybe.call>, boolean | void>>();
+	const asyncBail = new AsyncSeriesBailHook<[number], void>(["n"]);
+	asyncBail.tap("A", () => true);
+	const waterfall = new SyncWaterfallHook<[number], void>(["n"]);
+	waterfall.tap("A", () => true);
+	// A result that does not allow `undefined` still gains it.
+	const strict = new SyncBailHook<[number], string>(["n"]);
+	// @ts-expect-error a tap cannot return a number
+	strict.tap("A", () => 1);
+}
+
 // --- Argument names (DREFCUUB, CodeRabbit #302) ----------------------------
 
 {

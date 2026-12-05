@@ -74,6 +74,11 @@ type ConstructorArguments<T> = unknown extends T
 			? [args?: ArgumentNames<AsArray<T>>, name?: string]
 			: [args: ArgumentNames<AsArray<T>>, name?: string];
 
+// `R`, or `R | undefined` when `R` does not already allow `undefined`. A
+// `void` result stays `void`, so a tap returning a value still fits a hook
+// that ignores it.
+type OrUndefined<R> = undefined extends R ? R : R | undefined;
+
 // What a hook passes to `compile`, which builds its `call`, `callAsync` or
 // `promise` function.
 type CompileOptions<T, R, AdditionalOptions = UnsetAdditionalOptions> = {
@@ -123,7 +128,7 @@ export class SyncBailHook<
 	T,
 	R,
 	AdditionalOptions = UnsetAdditionalOptions
-> extends SyncHook<T, R | undefined, AdditionalOptions> {
+> extends SyncHook<T, OrUndefined<R>, AdditionalOptions> {
 	// `result` is only called with the value a tap bailed with, never `undefined`
 	intercept(interceptor: HookInterceptor<T, R, AdditionalOptions>): void;
 }
@@ -141,7 +146,7 @@ export class SyncWaterfallHook<
 	// A tap that returns `undefined` keeps the value for the next one.
 	tap(
 		options: string | (Tap & IfSet<AdditionalOptions>),
-		fn: (...args: AsArray<T>) => R | undefined
+		fn: (...args: AsArray<T>) => OrUndefined<R>
 	): void;
 }
 
@@ -169,7 +174,7 @@ export class AsyncParallelBailHook<
 	T,
 	R,
 	AdditionalOptions = UnsetAdditionalOptions
-> extends AsyncHook<T, R | undefined, AdditionalOptions> {
+> extends AsyncHook<T, OrUndefined<R>, AdditionalOptions> {
 	// `result` is only called with the value a tap bailed with, never `undefined`
 	intercept(interceptor: HookInterceptor<T, R, AdditionalOptions>): void;
 }
@@ -181,7 +186,7 @@ export class AsyncSeriesBailHook<
 	T,
 	R,
 	AdditionalOptions = UnsetAdditionalOptions
-> extends AsyncHook<T, R | undefined, AdditionalOptions> {
+> extends AsyncHook<T, OrUndefined<R>, AdditionalOptions> {
 	// `result` is only called with the value a tap bailed with, never `undefined`
 	intercept(interceptor: HookInterceptor<T, R, AdditionalOptions>): void;
 }
@@ -193,13 +198,13 @@ export class AsyncSeriesWaterfallHook<
 	T,
 	R = AsArray<T>[0],
 	AdditionalOptions = UnsetAdditionalOptions
-> extends AsyncHook<T, R, AdditionalOptions, R | undefined> {
+> extends AsyncHook<T, R, AdditionalOptions, OrUndefined<R>> {
 	// A waterfall hook needs at least one argument.
 	constructor(args: ArgumentNames<AsArray<T>>, name?: string);
 	// A tap that returns `undefined` keeps the value for the next one.
 	tap(
 		options: string | (Tap & IfSet<AdditionalOptions>),
-		fn: (...args: AsArray<T>) => R | undefined
+		fn: (...args: AsArray<T>) => OrUndefined<R>
 	): void;
 }
 
