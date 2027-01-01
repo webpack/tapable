@@ -1,7 +1,5 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
-
-exports[`HookCodeFactory callTap (no args, no intercept) async with onResult 1`] = `
-"var _fn1 = _x[1];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > async with onResult 1`] = `
+var _fn1 = _x[1];
 var _state1 = 0;
 try {
 _fn1((function(_err1, _result1) {
@@ -16,14 +14,14 @@ onResult(_result1);
 } catch(_err) {
 if(_state1 === 1) throw _err;
 _state1 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(_err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) async with onResult 2`] = `
-"var _fn1 = _x[1];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > async with onResult 2`] = `
+var _fn1 = _x[1];
 var _state1 = 0;
 try {
   _fn1(function(_err1, _result1) {
@@ -39,14 +37,14 @@ try {
   if (_state1 === 1) throw _err;
   _state1 = 2;
   if (!_err)
-    _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
   onError(_err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) async without onResult 1`] = `
-"var _fn1 = _x[1];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > async without onResult 1`] = `
+var _fn1 = _x[1];
 var _state1 = 0;
 try {
 _fn1((function(_err1) {
@@ -61,14 +59,14 @@ onDone();
 } catch(_err) {
 if(_state1 === 1) throw _err;
 _state1 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(_err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) async without onResult 2`] = `
-"var _fn1 = _x[1];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > async without onResult 2`] = `
+var _fn1 = _x[1];
 var _state1 = 0;
 try {
   _fn1(function(_err1) {
@@ -84,23 +82,23 @@ try {
   if (_state1 === 1) throw _err;
   _state1 = 2;
   if (!_err)
-    _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
   onError(_err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) promise with onResult 1`] = `
-"var _fn2 = _x[2];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > promise with onResult 1`] = `
+var _fn2 = _x[2];
 var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2();
-if (!_promise2 || typeof _promise2.then !== \\"function\\")
+if (!_promise2 || typeof _promise2.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError2) {
@@ -109,29 +107,29 @@ _hasResult2 = true;
 onResult(_result2);
 }), function(_err2) {
 if(_hasResult2) throw _err2;
-if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects \\"' + _err2 + '\\" value');
+if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects "' + _err2 + '" value');
 onError(_err2);
 });
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) promise with onResult 2`] = `
-"var _fn2 = _x[2];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > promise with onResult 2`] = `
+var _fn2 = _x[2];
 var _hasResult2 = false;
 var _hasError2 = false;
 try {
   var _promise2 = _fn2();
-  if (!_promise2 || typeof _promise2.then !== \\"function\\")
+  if (!_promise2 || typeof _promise2.then !== "function")
     throw new Error(
-      \\"Tap function (tapPromise) did not return promise (returned \\" +
+      "Tap function (tapPromise) did not return promise (returned " +
         _promise2 +
-        \\")\\"
+        ")"
     );
 } catch (_err) {
   _hasError2 = true;
   if (!_err)
-    _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
   onError(_err);
 }
 if (!_hasError2) {
@@ -144,26 +142,26 @@ if (!_hasError2) {
       if (_hasResult2) throw _err2;
       if (!_err2)
         _err2 = new Error(
-          'Tap function (tapPromise) rejects \\"' + _err2 + '\\" value'
+          'Tap function (tapPromise) rejects "' + _err2 + '" value'
         );
       onError(_err2);
     }
   );
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) promise without onResult 1`] = `
-"var _fn2 = _x[2];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > promise without onResult 1`] = `
+var _fn2 = _x[2];
 var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2();
-if (!_promise2 || typeof _promise2.then !== \\"function\\")
+if (!_promise2 || typeof _promise2.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError2) {
@@ -172,29 +170,29 @@ _hasResult2 = true;
 onDone();
 }), function(_err2) {
 if(_hasResult2) throw _err2;
-if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects \\"' + _err2 + '\\" value');
+if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects "' + _err2 + '" value');
 onError(_err2);
 });
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) promise without onResult 2`] = `
-"var _fn2 = _x[2];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > promise without onResult 2`] = `
+var _fn2 = _x[2];
 var _hasResult2 = false;
 var _hasError2 = false;
 try {
   var _promise2 = _fn2();
-  if (!_promise2 || typeof _promise2.then !== \\"function\\")
+  if (!_promise2 || typeof _promise2.then !== "function")
     throw new Error(
-      \\"Tap function (tapPromise) did not return promise (returned \\" +
+      "Tap function (tapPromise) did not return promise (returned " +
         _promise2 +
-        \\")\\"
+        ")"
     );
 } catch (_err) {
   _hasError2 = true;
   if (!_err)
-    _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
   onError(_err);
 }
 if (!_hasError2) {
@@ -207,81 +205,81 @@ if (!_hasError2) {
       if (_hasResult2) throw _err2;
       if (!_err2)
         _err2 = new Error(
-          'Tap function (tapPromise) rejects \\"' + _err2 + '\\" value'
+          'Tap function (tapPromise) rejects "' + _err2 + '" value'
         );
       onError(_err2);
     }
   );
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) sync with onResult 1`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > sync with onResult 1`] = `
+var _fn0 = _x[0];
 var _hasError0 = false;
 try {
 var _result0 = _fn0();
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError0) {
 onResult(_result0);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) sync with onResult 2`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > sync with onResult 2`] = `
+var _fn0 = _x[0];
 var _hasError0 = false;
 try {
   var _result0 = _fn0();
 } catch (_err) {
   _hasError0 = true;
-  if (!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+  if (!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
   onError(_err);
 }
 if (!_hasError0) {
   onResult(_result0);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) sync without onResult 1`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > sync without onResult 1`] = `
+var _fn0 = _x[0];
 var _hasError0 = false;
 try {
 _fn0();
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError0) {
 onDone();
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (no args, no intercept) sync without onResult 2`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > callTap > (no args, no intercept) > sync without onResult 2`] = `
+var _fn0 = _x[0];
 var _hasError0 = false;
 try {
   _fn0();
 } catch (_err) {
   _hasError0 = true;
-  if (!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+  if (!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
   onError(_err);
 }
 if (!_hasError0) {
   onDone();
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) async with onResult 1`] = `
-"var _fn1 = _x[1];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > async with onResult 1`] = `
+var _fn1 = _x[1];
 var _state1 = 0;
 try {
 _fn1(a, b, c, (function(_err1, _result1) {
@@ -296,14 +294,14 @@ onResult(_result1);
 } catch(_err) {
 if(_state1 === 1) throw _err;
 _state1 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(_err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) async with onResult 2`] = `
-"var _fn1 = _x[1];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > async with onResult 2`] = `
+var _fn1 = _x[1];
 var _state1 = 0;
 try {
   _fn1(a, b, c, function(_err1, _result1) {
@@ -319,14 +317,14 @@ try {
   if (_state1 === 1) throw _err;
   _state1 = 2;
   if (!_err)
-    _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
   onError(_err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) async without onResult 1`] = `
-"var _fn1 = _x[1];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > async without onResult 1`] = `
+var _fn1 = _x[1];
 var _state1 = 0;
 try {
 _fn1(a, b, c, (function(_err1) {
@@ -341,14 +339,14 @@ onDone();
 } catch(_err) {
 if(_state1 === 1) throw _err;
 _state1 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(_err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) async without onResult 2`] = `
-"var _fn1 = _x[1];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > async without onResult 2`] = `
+var _fn1 = _x[1];
 var _state1 = 0;
 try {
   _fn1(a, b, c, function(_err1) {
@@ -364,23 +362,23 @@ try {
   if (_state1 === 1) throw _err;
   _state1 = 2;
   if (!_err)
-    _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
   onError(_err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) promise with onResult 1`] = `
-"var _fn2 = _x[2];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > promise with onResult 1`] = `
+var _fn2 = _x[2];
 var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || typeof _promise2.then !== \\"function\\")
+if (!_promise2 || typeof _promise2.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError2) {
@@ -389,29 +387,29 @@ _hasResult2 = true;
 onResult(_result2);
 }), function(_err2) {
 if(_hasResult2) throw _err2;
-if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects \\"' + _err2 + '\\" value');
+if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects "' + _err2 + '" value');
 onError(_err2);
 });
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) promise with onResult 2`] = `
-"var _fn2 = _x[2];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > promise with onResult 2`] = `
+var _fn2 = _x[2];
 var _hasResult2 = false;
 var _hasError2 = false;
 try {
   var _promise2 = _fn2(a, b, c);
-  if (!_promise2 || typeof _promise2.then !== \\"function\\")
+  if (!_promise2 || typeof _promise2.then !== "function")
     throw new Error(
-      \\"Tap function (tapPromise) did not return promise (returned \\" +
+      "Tap function (tapPromise) did not return promise (returned " +
         _promise2 +
-        \\")\\"
+        ")"
     );
 } catch (_err) {
   _hasError2 = true;
   if (!_err)
-    _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
   onError(_err);
 }
 if (!_hasError2) {
@@ -424,26 +422,26 @@ if (!_hasError2) {
       if (_hasResult2) throw _err2;
       if (!_err2)
         _err2 = new Error(
-          'Tap function (tapPromise) rejects \\"' + _err2 + '\\" value'
+          'Tap function (tapPromise) rejects "' + _err2 + '" value'
         );
       onError(_err2);
     }
   );
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) promise without onResult 1`] = `
-"var _fn2 = _x[2];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > promise without onResult 1`] = `
+var _fn2 = _x[2];
 var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || typeof _promise2.then !== \\"function\\")
+if (!_promise2 || typeof _promise2.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError2) {
@@ -452,29 +450,29 @@ _hasResult2 = true;
 onDone();
 }), function(_err2) {
 if(_hasResult2) throw _err2;
-if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects \\"' + _err2 + '\\" value');
+if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects "' + _err2 + '" value');
 onError(_err2);
 });
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) promise without onResult 2`] = `
-"var _fn2 = _x[2];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > promise without onResult 2`] = `
+var _fn2 = _x[2];
 var _hasResult2 = false;
 var _hasError2 = false;
 try {
   var _promise2 = _fn2(a, b, c);
-  if (!_promise2 || typeof _promise2.then !== \\"function\\")
+  if (!_promise2 || typeof _promise2.then !== "function")
     throw new Error(
-      \\"Tap function (tapPromise) did not return promise (returned \\" +
+      "Tap function (tapPromise) did not return promise (returned " +
         _promise2 +
-        \\")\\"
+        ")"
     );
 } catch (_err) {
   _hasError2 = true;
   if (!_err)
-    _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
   onError(_err);
 }
 if (!_hasError2) {
@@ -487,88 +485,88 @@ if (!_hasError2) {
       if (_hasResult2) throw _err2;
       if (!_err2)
         _err2 = new Error(
-          'Tap function (tapPromise) rejects \\"' + _err2 + '\\" value'
+          'Tap function (tapPromise) rejects "' + _err2 + '" value'
         );
       onError(_err2);
     }
   );
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) sync with onResult 1`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > sync with onResult 1`] = `
+var _fn0 = _x[0];
 var _hasError0 = false;
 try {
 var _result0 = _fn0(a, b, c);
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError0) {
 onResult(_result0);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) sync with onResult 2`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > sync with onResult 2`] = `
+var _fn0 = _x[0];
 var _hasError0 = false;
 try {
   var _result0 = _fn0(a, b, c);
 } catch (_err) {
   _hasError0 = true;
-  if (!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+  if (!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
   onError(_err);
 }
 if (!_hasError0) {
   onResult(_result0);
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) sync without onResult 1`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > sync without onResult 1`] = `
+var _fn0 = _x[0];
 var _hasError0 = false;
 try {
 _fn0(a, b, c);
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError0) {
 onDone();
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, no intercept) sync without onResult 2`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > callTap > (with args, no intercept) > sync without onResult 2`] = `
+var _fn0 = _x[0];
 var _hasError0 = false;
 try {
   _fn0(a, b, c);
 } catch (_err) {
   _hasError0 = true;
-  if (!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+  if (!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
   onError(_err);
 }
 if (!_hasError0) {
   onDone();
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) async with onResult 1`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > async with onResult 1`] = `
+var _hasInterceptorError0 = false;
 try {
 var _tap1 = _taps[1];
 _interceptors[0].tap(_tap1);
 _interceptors[1].tap(_tap1);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
-if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws "' + _interceptorError0 + '" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -587,15 +585,15 @@ onResult(_result1);
 } catch(_err) {
 if(_state1 === 1) throw _err;
 _state1 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(_err);
 }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) async with onResult 2`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > async with onResult 2`] = `
+var _hasInterceptorError0 = false;
 try {
   var _tap1 = _taps[1];
   _interceptors[0].tap(_tap1);
@@ -604,7 +602,7 @@ try {
   _hasInterceptorError0 = true;
   if (!_interceptorError0)
     _interceptorError0 = new Error(
-      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+      'Interceptor throws "' + _interceptorError0 + '" value'
     );
   onError(_interceptorError0);
 }
@@ -625,22 +623,22 @@ if (!_hasInterceptorError0) {
     if (_state1 === 1) throw _err;
     _state1 = 2;
     if (!_err)
-      _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+      _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
     onError(_err);
   }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) async without onResult 1`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > async without onResult 1`] = `
+var _hasInterceptorError0 = false;
 try {
 var _tap1 = _taps[1];
 _interceptors[0].tap(_tap1);
 _interceptors[1].tap(_tap1);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
-if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws "' + _interceptorError0 + '" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -659,15 +657,15 @@ onDone();
 } catch(_err) {
 if(_state1 === 1) throw _err;
 _state1 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(_err);
 }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) async without onResult 2`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > async without onResult 2`] = `
+var _hasInterceptorError0 = false;
 try {
   var _tap1 = _taps[1];
   _interceptors[0].tap(_tap1);
@@ -676,7 +674,7 @@ try {
   _hasInterceptorError0 = true;
   if (!_interceptorError0)
     _interceptorError0 = new Error(
-      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+      'Interceptor throws "' + _interceptorError0 + '" value'
     );
   onError(_interceptorError0);
 }
@@ -697,22 +695,22 @@ if (!_hasInterceptorError0) {
     if (_state1 === 1) throw _err;
     _state1 = 2;
     if (!_err)
-      _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+      _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
     onError(_err);
   }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) promise with onResult 1`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > promise with onResult 1`] = `
+var _hasInterceptorError0 = false;
 try {
 var _tap2 = _taps[2];
 _interceptors[0].tap(_tap2);
 _interceptors[1].tap(_tap2);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
-if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws "' + _interceptorError0 + '" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -721,11 +719,11 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || typeof _promise2.then !== \\"function\\")
+if (!_promise2 || typeof _promise2.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError2) {
@@ -734,16 +732,16 @@ _hasResult2 = true;
 onResult(_result2);
 }), function(_err2) {
 if(_hasResult2) throw _err2;
-if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects \\"' + _err2 + '\\" value');
+if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects "' + _err2 + '" value');
 onError(_err2);
 });
 }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) promise with onResult 2`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > promise with onResult 2`] = `
+var _hasInterceptorError0 = false;
 try {
   var _tap2 = _taps[2];
   _interceptors[0].tap(_tap2);
@@ -752,7 +750,7 @@ try {
   _hasInterceptorError0 = true;
   if (!_interceptorError0)
     _interceptorError0 = new Error(
-      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+      'Interceptor throws "' + _interceptorError0 + '" value'
     );
   onError(_interceptorError0);
 }
@@ -762,16 +760,16 @@ if (!_hasInterceptorError0) {
   var _hasError2 = false;
   try {
     var _promise2 = _fn2(a, b, c);
-    if (!_promise2 || typeof _promise2.then !== \\"function\\")
+    if (!_promise2 || typeof _promise2.then !== "function")
       throw new Error(
-        \\"Tap function (tapPromise) did not return promise (returned \\" +
+        "Tap function (tapPromise) did not return promise (returned " +
           _promise2 +
-          \\")\\"
+          ")"
       );
   } catch (_err) {
     _hasError2 = true;
     if (!_err)
-      _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+      _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
     onError(_err);
   }
   if (!_hasError2) {
@@ -784,25 +782,25 @@ if (!_hasInterceptorError0) {
         if (_hasResult2) throw _err2;
         if (!_err2)
           _err2 = new Error(
-            'Tap function (tapPromise) rejects \\"' + _err2 + '\\" value'
+            'Tap function (tapPromise) rejects "' + _err2 + '" value'
           );
         onError(_err2);
       }
     );
   }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) promise without onResult 1`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > promise without onResult 1`] = `
+var _hasInterceptorError0 = false;
 try {
 var _tap2 = _taps[2];
 _interceptors[0].tap(_tap2);
 _interceptors[1].tap(_tap2);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
-if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws "' + _interceptorError0 + '" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -811,11 +809,11 @@ var _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || typeof _promise2.then !== \\"function\\")
+if (!_promise2 || typeof _promise2.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError2) {
@@ -824,16 +822,16 @@ _hasResult2 = true;
 onDone();
 }), function(_err2) {
 if(_hasResult2) throw _err2;
-if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects \\"' + _err2 + '\\" value');
+if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects "' + _err2 + '" value');
 onError(_err2);
 });
 }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) promise without onResult 2`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > promise without onResult 2`] = `
+var _hasInterceptorError0 = false;
 try {
   var _tap2 = _taps[2];
   _interceptors[0].tap(_tap2);
@@ -842,7 +840,7 @@ try {
   _hasInterceptorError0 = true;
   if (!_interceptorError0)
     _interceptorError0 = new Error(
-      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+      'Interceptor throws "' + _interceptorError0 + '" value'
     );
   onError(_interceptorError0);
 }
@@ -852,16 +850,16 @@ if (!_hasInterceptorError0) {
   var _hasError2 = false;
   try {
     var _promise2 = _fn2(a, b, c);
-    if (!_promise2 || typeof _promise2.then !== \\"function\\")
+    if (!_promise2 || typeof _promise2.then !== "function")
       throw new Error(
-        \\"Tap function (tapPromise) did not return promise (returned \\" +
+        "Tap function (tapPromise) did not return promise (returned " +
           _promise2 +
-          \\")\\"
+          ")"
       );
   } catch (_err) {
     _hasError2 = true;
     if (!_err)
-      _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+      _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
     onError(_err);
   }
   if (!_hasError2) {
@@ -874,25 +872,25 @@ if (!_hasInterceptorError0) {
         if (_hasResult2) throw _err2;
         if (!_err2)
           _err2 = new Error(
-            'Tap function (tapPromise) rejects \\"' + _err2 + '\\" value'
+            'Tap function (tapPromise) rejects "' + _err2 + '" value'
           );
         onError(_err2);
       }
     );
   }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) sync with onResult 1`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > sync with onResult 1`] = `
+var _hasInterceptorError0 = false;
 try {
 var _tap0 = _taps[0];
 _interceptors[0].tap(_tap0);
 _interceptors[1].tap(_tap0);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
-if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws "' + _interceptorError0 + '" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -902,18 +900,18 @@ try {
 var _result0 = _fn0(a, b, c);
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError0) {
 onResult(_result0);
 }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) sync with onResult 2`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > sync with onResult 2`] = `
+var _hasInterceptorError0 = false;
 try {
   var _tap0 = _taps[0];
   _interceptors[0].tap(_tap0);
@@ -922,7 +920,7 @@ try {
   _hasInterceptorError0 = true;
   if (!_interceptorError0)
     _interceptorError0 = new Error(
-      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+      'Interceptor throws "' + _interceptorError0 + '" value'
     );
   onError(_interceptorError0);
 }
@@ -934,25 +932,25 @@ if (!_hasInterceptorError0) {
   } catch (_err) {
     _hasError0 = true;
     if (!_err)
-      _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+      _err = new Error('Tap function (tap) throws "' + _err + '" value');
     onError(_err);
   }
   if (!_hasError0) {
     onResult(_result0);
   }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) sync without onResult 1`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > sync without onResult 1`] = `
+var _hasInterceptorError0 = false;
 try {
 var _tap0 = _taps[0];
 _interceptors[0].tap(_tap0);
 _interceptors[1].tap(_tap0);
 } catch(_interceptorError0) {
 _hasInterceptorError0 = true;
-if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws \\"' + _interceptorError0 + '\\" value');
+if(!_interceptorError0) _interceptorError0 = new Error('Interceptor throws "' + _interceptorError0 + '" value');
 onError(_interceptorError0);
 }
 if(!_hasInterceptorError0) {
@@ -962,18 +960,18 @@ try {
 _fn0(a, b, c);
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
 onError(_err);
 }
 if(!_hasError0) {
 onDone();
 }
 }
-"
+
 `;
 
-exports[`HookCodeFactory callTap (with args, with intercept) sync without onResult 2`] = `
-"var _hasInterceptorError0 = false;
+exports[`HookCodeFactory > callTap > (with args, with intercept) > sync without onResult 2`] = `
+var _hasInterceptorError0 = false;
 try {
   var _tap0 = _taps[0];
   _interceptors[0].tap(_tap0);
@@ -982,7 +980,7 @@ try {
   _hasInterceptorError0 = true;
   if (!_interceptorError0)
     _interceptorError0 = new Error(
-      'Interceptor throws \\"' + _interceptorError0 + '\\" value'
+      'Interceptor throws "' + _interceptorError0 + '" value'
     );
   onError(_interceptorError0);
 }
@@ -994,18 +992,18 @@ if (!_hasInterceptorError0) {
   } catch (_err) {
     _hasError0 = true;
     if (!_err)
-      _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+      _err = new Error('Tap function (tap) throws "' + _err + '" value');
     onError(_err);
   }
   if (!_hasError0) {
     onDone();
   }
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed) callTapsLooping 1`] = `
-"var _looper = (function() {
+exports[`HookCodeFactory > taps > (mixed) > callTapsLooping 1`] = `
+var _looper = (function() {
 var _loopAsync = false;
 var _loop;
 do {
@@ -1041,11 +1039,11 @@ _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || typeof _promise2.then !== \\"function\\")
+if (!_promise2 || typeof _promise2.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(2, _err);
 }
 if(!_hasError2) {
@@ -1061,7 +1059,7 @@ onDone();
 }
 }), function(_err2) {
 if(_hasResult2) throw _err2;
-if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects \\"' + _err2 + '\\" value');
+if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects "' + _err2 + '" value');
 onError(2, _err2);
 });
 }
@@ -1072,7 +1070,7 @@ try {
 var _result0 = _fn0(a, b, c);
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
 onError(0, _err);
 }
 if(!_hasError0) {
@@ -1101,7 +1099,7 @@ else _resume(_next1);
 } catch(_err) {
 if(_state1 === 1) throw _err;
 _state1 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(1, _err);
 }
 }
@@ -1120,11 +1118,11 @@ _budget = 1;
 _loopAsync = true;
 });
 _looper();
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
-"var _looper = function() {
+exports[`HookCodeFactory > taps > (mixed) > callTapsLooping 2`] = `
+var _looper = function() {
   var _loopAsync = false;
   var _loop;
   do {
@@ -1160,17 +1158,17 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
         var _hasError2 = false;
         try {
           var _promise2 = _fn2(a, b, c);
-          if (!_promise2 || typeof _promise2.then !== \\"function\\")
+          if (!_promise2 || typeof _promise2.then !== "function")
             throw new Error(
-              \\"Tap function (tapPromise) did not return promise (returned \\" +
+              "Tap function (tapPromise) did not return promise (returned " +
                 _promise2 +
-                \\")\\"
+                ")"
             );
         } catch (_err) {
           _hasError2 = true;
           if (!_err)
             _err = new Error(
-              'Tap function (tapPromise) throws \\"' + _err + '\\" value'
+              'Tap function (tapPromise) throws "' + _err + '" value'
             );
           onError(2, _err);
         }
@@ -1191,7 +1189,7 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
               if (_hasResult2) throw _err2;
               if (!_err2)
                 _err2 = new Error(
-                  'Tap function (tapPromise) rejects \\"' + _err2 + '\\" value'
+                  'Tap function (tapPromise) rejects "' + _err2 + '" value'
                 );
               onError(2, _err2);
             }
@@ -1205,7 +1203,7 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
       } catch (_err) {
         _hasError0 = true;
         if (!_err)
-          _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+          _err = new Error('Tap function (tap) throws "' + _err + '" value');
         onError(0, _err);
       }
       if (!_hasError0) {
@@ -1236,7 +1234,7 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
             _state1 = 2;
             if (!_err)
               _err = new Error(
-                'Tap function (tapAsync) throws \\"' + _err + '\\" value'
+                'Tap function (tapAsync) throws "' + _err + '" value'
               );
             onError(1, _err);
           }
@@ -1256,11 +1254,11 @@ exports[`HookCodeFactory taps (mixed) callTapsLooping 2`] = `
   _loopAsync = true;
 };
 _looper();
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed) callTapsParallel 1`] = `
-"do {
+exports[`HookCodeFactory > taps > (mixed) > callTapsParallel 1`] = `
+do {
 var _counter = 3;
 var _done = (function() {
 onDone();
@@ -1298,7 +1296,7 @@ if(_counter <= 0) break;
 var _fn2 = _x[2];
 var _hasResult2 = false;
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || typeof _promise2.then !== \\"function\\")
+if (!_promise2 || typeof _promise2.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 _promise2.then((function(_result2) {
 _hasResult2 = true;
@@ -1312,17 +1310,17 @@ _done();
 }
 }), function(_err2) {
 if(_hasResult2) throw _err2;
-if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects \\"' + _err2 + '\\" value');
+if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects "' + _err2 + '" value');
 if(_counter > 0) {
 onError(2, _err2);
 }
 });
 } while(false);
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed) callTapsParallel 2`] = `
-"do {
+exports[`HookCodeFactory > taps > (mixed) > callTapsParallel 2`] = `
+do {
   var _counter = 3;
   var _done = function() {
     onDone();
@@ -1370,11 +1368,11 @@ exports[`HookCodeFactory taps (mixed) callTapsParallel 2`] = `
   var _fn2 = _x[2];
   var _hasResult2 = false;
   var _promise2 = _fn2(a, b, c);
-  if (!_promise2 || typeof _promise2.then !== \\"function\\")
+  if (!_promise2 || typeof _promise2.then !== "function")
     throw new Error(
-      \\"Tap function (tapPromise) did not return promise (returned \\" +
+      "Tap function (tapPromise) did not return promise (returned " +
         _promise2 +
-        \\")\\"
+        ")"
     );
   _promise2.then(
     function(_result2) {
@@ -1397,7 +1395,7 @@ exports[`HookCodeFactory taps (mixed) callTapsParallel 2`] = `
       if (_hasResult2) throw _err2;
       if (!_err2)
         _err2 = new Error(
-          'Tap function (tapPromise) rejects \\"' + _err2 + '\\" value'
+          'Tap function (tapPromise) rejects "' + _err2 + '" value'
         );
       if (_counter > 0) {
         onError(2, _err2);
@@ -1405,11 +1403,11 @@ exports[`HookCodeFactory taps (mixed) callTapsParallel 2`] = `
     }
   );
 } while (false);
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed) callTapsSeries 1`] = `
-"var _budget = 100;
+exports[`HookCodeFactory > taps > (mixed) > callTapsSeries 1`] = `
+var _budget = 100;
 var _deferred = undefined;
 function _resume(_next) {
 if(_deferred !== null) {
@@ -1440,11 +1438,11 @@ _hasResult2 = false;
 var _hasError2 = false;
 try {
 var _promise2 = _fn2(a, b, c);
-if (!_promise2 || typeof _promise2.then !== \\"function\\")
+if (!_promise2 || typeof _promise2.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise2 + ')');
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(2, _err);
 }
 if(!_hasError2) {
@@ -1457,7 +1455,7 @@ onDone();
 });
 }), function(_err2) {
 if(_hasResult2) throw _err2;
-if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects \\"' + _err2 + '\\" value');
+if(!_err2) _err2 = new Error('Tap function (tapPromise) rejects "' + _err2 + '" value');
 onError(2, _err2);
 });
 }
@@ -1485,7 +1483,7 @@ onDone();
 } catch(_err) {
 if(_state1 === 1) throw _err;
 _state1 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(1, _err);
 }
 }, () => {
@@ -1501,11 +1499,11 @@ _step();
 _deferred = null;
 _budget = 1;
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed) callTapsSeries 2`] = `
-"var _budget = 100;
+exports[`HookCodeFactory > taps > (mixed) > callTapsSeries 2`] = `
+var _budget = 100;
 var _deferred = undefined;
 function _resume(_next) {
   if (_deferred !== null) {
@@ -1536,17 +1534,17 @@ try {
     var _hasError2 = false;
     try {
       var _promise2 = _fn2(a, b, c);
-      if (!_promise2 || typeof _promise2.then !== \\"function\\")
+      if (!_promise2 || typeof _promise2.then !== "function")
         throw new Error(
-          \\"Tap function (tapPromise) did not return promise (returned \\" +
+          "Tap function (tapPromise) did not return promise (returned " +
             _promise2 +
-            \\")\\"
+            ")"
         );
     } catch (_err) {
       _hasError2 = true;
       if (!_err)
         _err = new Error(
-          'Tap function (tapPromise) throws \\"' + _err + '\\" value'
+          'Tap function (tapPromise) throws "' + _err + '" value'
         );
       onError(2, _err);
     }
@@ -1569,7 +1567,7 @@ try {
           if (_hasResult2) throw _err2;
           if (!_err2)
             _err2 = new Error(
-              'Tap function (tapPromise) rejects \\"' + _err2 + '\\" value'
+              'Tap function (tapPromise) rejects "' + _err2 + '" value'
             );
           onError(2, _err2);
         }
@@ -1609,7 +1607,7 @@ try {
         _state1 = 2;
         if (!_err)
           _err = new Error(
-            'Tap function (tapAsync) throws \\"' + _err + '\\" value'
+            'Tap function (tapAsync) throws "' + _err + '" value'
           );
         onError(1, _err);
       }
@@ -1628,11 +1626,11 @@ try {
   _deferred = null;
   _budget = 1;
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed2) callTapsLooping 1`] = `
-"var _looper = (function() {
+exports[`HookCodeFactory > taps > (mixed2) > callTapsLooping 1`] = `
+var _looper = (function() {
 var _loopAsync = false;
 var _loop;
 do {
@@ -1669,7 +1667,7 @@ try {
 var _result2 = _fn2(a, b, c);
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
 onError(2, _err);
 }
 if(!_hasError2) {
@@ -1689,11 +1687,11 @@ _hasResult1 = false;
 var _hasError1 = false;
 try {
 var _promise1 = _fn1(a, b, c);
-if (!_promise1 || typeof _promise1.then !== \\"function\\")
+if (!_promise1 || typeof _promise1.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise1 + ')');
 } catch(_err) {
 _hasError1 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(1, _err);
 }
 if(!_hasError1) {
@@ -1707,7 +1705,7 @@ _next1();
 }
 }), function(_err1) {
 if(_hasResult1) throw _err1;
-if(!_err1) _err1 = new Error('Tap function (tapPromise) rejects \\"' + _err1 + '\\" value');
+if(!_err1) _err1 = new Error('Tap function (tapPromise) rejects "' + _err1 + '" value');
 onError(1, _err1);
 });
 }
@@ -1733,7 +1731,7 @@ else _resume(_next0);
 } catch(_err) {
 if(_state0 === 1) throw _err;
 _state0 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(0, _err);
 }
 while(_deferred !== undefined) {
@@ -1750,11 +1748,11 @@ _budget = 1;
 _loopAsync = true;
 });
 _looper();
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
-"var _looper = function() {
+exports[`HookCodeFactory > taps > (mixed2) > callTapsLooping 2`] = `
+var _looper = function() {
   var _loopAsync = false;
   var _loop;
   do {
@@ -1792,7 +1790,7 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
         } catch (_err) {
           _hasError2 = true;
           if (!_err)
-            _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+            _err = new Error('Tap function (tap) throws "' + _err + '" value');
           onError(2, _err);
         }
         if (!_hasError2) {
@@ -1812,17 +1810,17 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
         var _hasError1 = false;
         try {
           var _promise1 = _fn1(a, b, c);
-          if (!_promise1 || typeof _promise1.then !== \\"function\\")
+          if (!_promise1 || typeof _promise1.then !== "function")
             throw new Error(
-              \\"Tap function (tapPromise) did not return promise (returned \\" +
+              "Tap function (tapPromise) did not return promise (returned " +
                 _promise1 +
-                \\")\\"
+                ")"
             );
         } catch (_err) {
           _hasError1 = true;
           if (!_err)
             _err = new Error(
-              'Tap function (tapPromise) throws \\"' + _err + '\\" value'
+              'Tap function (tapPromise) throws "' + _err + '" value'
             );
           onError(1, _err);
         }
@@ -1841,7 +1839,7 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
               if (_hasResult1) throw _err1;
               if (!_err1)
                 _err1 = new Error(
-                  'Tap function (tapPromise) rejects \\"' + _err1 + '\\" value'
+                  'Tap function (tapPromise) rejects "' + _err1 + '" value'
                 );
               onError(1, _err1);
             }
@@ -1871,7 +1869,7 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
         _state0 = 2;
         if (!_err)
           _err = new Error(
-            'Tap function (tapAsync) throws \\"' + _err + '\\" value'
+            'Tap function (tapAsync) throws "' + _err + '" value'
           );
         onError(0, _err);
       }
@@ -1889,11 +1887,11 @@ exports[`HookCodeFactory taps (mixed2) callTapsLooping 2`] = `
   _loopAsync = true;
 };
 _looper();
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed2) callTapsParallel 1`] = `
-"do {
+exports[`HookCodeFactory > taps > (mixed2) > callTapsParallel 1`] = `
+do {
 var _counter = 3;
 var _done = (function() {
 onDone();
@@ -1920,7 +1918,7 @@ if(_counter <= 0) break;
 var _fn1 = _x[1];
 var _hasResult1 = false;
 var _promise1 = _fn1(a, b, c);
-if (!_promise1 || typeof _promise1.then !== \\"function\\")
+if (!_promise1 || typeof _promise1.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise1 + ')');
 _promise1.then((function(_result1) {
 _hasResult1 = true;
@@ -1934,7 +1932,7 @@ _done();
 }
 }), function(_err1) {
 if(_hasResult1) throw _err1;
-if(!_err1) _err1 = new Error('Tap function (tapPromise) rejects \\"' + _err1 + '\\" value');
+if(!_err1) _err1 = new Error('Tap function (tapPromise) rejects "' + _err1 + '" value');
 if(_counter > 0) {
 onError(1, _err1);
 }
@@ -1951,11 +1949,11 @@ _done();
 });
 }
 } while(false);
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed2) callTapsParallel 2`] = `
-"do {
+exports[`HookCodeFactory > taps > (mixed2) > callTapsParallel 2`] = `
+do {
   var _counter = 3;
   var _done = function() {
     onDone();
@@ -1987,11 +1985,11 @@ exports[`HookCodeFactory taps (mixed2) callTapsParallel 2`] = `
   var _fn1 = _x[1];
   var _hasResult1 = false;
   var _promise1 = _fn1(a, b, c);
-  if (!_promise1 || typeof _promise1.then !== \\"function\\")
+  if (!_promise1 || typeof _promise1.then !== "function")
     throw new Error(
-      \\"Tap function (tapPromise) did not return promise (returned \\" +
+      "Tap function (tapPromise) did not return promise (returned " +
         _promise1 +
-        \\")\\"
+        ")"
     );
   _promise1.then(
     function(_result1) {
@@ -2014,7 +2012,7 @@ exports[`HookCodeFactory taps (mixed2) callTapsParallel 2`] = `
       if (_hasResult1) throw _err1;
       if (!_err1)
         _err1 = new Error(
-          'Tap function (tapPromise) rejects \\"' + _err1 + '\\" value'
+          'Tap function (tapPromise) rejects "' + _err1 + '" value'
         );
       if (_counter > 0) {
         onError(1, _err1);
@@ -2038,11 +2036,11 @@ exports[`HookCodeFactory taps (mixed2) callTapsParallel 2`] = `
     );
   }
 } while (false);
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed2) callTapsSeries 1`] = `
-"var _budget = 100;
+exports[`HookCodeFactory > taps > (mixed2) > callTapsSeries 1`] = `
+var _budget = 100;
 var _deferred = undefined;
 function _resume(_next) {
 if(_deferred !== null) {
@@ -2074,7 +2072,7 @@ try {
 var _result2 = _fn2(a, b, c);
 } catch(_err) {
 _hasError2 = true;
-if(!_err) _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tap) throws "' + _err + '" value');
 onError(2, _err);
 }
 if(!_hasError2) {
@@ -2091,11 +2089,11 @@ _hasResult1 = false;
 var _hasError1 = false;
 try {
 var _promise1 = _fn1(a, b, c);
-if (!_promise1 || typeof _promise1.then !== \\"function\\")
+if (!_promise1 || typeof _promise1.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise1 + ')');
 } catch(_err) {
 _hasError1 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(1, _err);
 }
 if(!_hasError1) {
@@ -2108,7 +2106,7 @@ onDone();
 });
 }), function(_err1) {
 if(_hasResult1) throw _err1;
-if(!_err1) _err1 = new Error('Tap function (tapPromise) rejects \\"' + _err1 + '\\" value');
+if(!_err1) _err1 = new Error('Tap function (tapPromise) rejects "' + _err1 + '" value');
 onError(1, _err1);
 });
 }
@@ -2133,7 +2131,7 @@ onDone();
 } catch(_err) {
 if(_state0 === 1) throw _err;
 _state0 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(0, _err);
 }
 while(_deferred !== undefined) {
@@ -2146,11 +2144,11 @@ _step();
 _deferred = null;
 _budget = 1;
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (mixed2) callTapsSeries 2`] = `
-"var _budget = 100;
+exports[`HookCodeFactory > taps > (mixed2) > callTapsSeries 2`] = `
+var _budget = 100;
 var _deferred = undefined;
 function _resume(_next) {
   if (_deferred !== null) {
@@ -2183,7 +2181,7 @@ try {
     } catch (_err) {
       _hasError2 = true;
       if (!_err)
-        _err = new Error('Tap function (tap) throws \\"' + _err + '\\" value');
+        _err = new Error('Tap function (tap) throws "' + _err + '" value');
       onError(2, _err);
     }
     if (!_hasError2) {
@@ -2205,17 +2203,17 @@ try {
     var _hasError1 = false;
     try {
       var _promise1 = _fn1(a, b, c);
-      if (!_promise1 || typeof _promise1.then !== \\"function\\")
+      if (!_promise1 || typeof _promise1.then !== "function")
         throw new Error(
-          \\"Tap function (tapPromise) did not return promise (returned \\" +
+          "Tap function (tapPromise) did not return promise (returned " +
             _promise1 +
-            \\")\\"
+            ")"
         );
     } catch (_err) {
       _hasError1 = true;
       if (!_err)
         _err = new Error(
-          'Tap function (tapPromise) throws \\"' + _err + '\\" value'
+          'Tap function (tapPromise) throws "' + _err + '" value'
         );
       onError(1, _err);
     }
@@ -2238,7 +2236,7 @@ try {
           if (_hasResult1) throw _err1;
           if (!_err1)
             _err1 = new Error(
-              'Tap function (tapPromise) rejects \\"' + _err1 + '\\" value'
+              'Tap function (tapPromise) rejects "' + _err1 + '" value'
             );
           onError(1, _err1);
         }
@@ -2271,7 +2269,7 @@ try {
     if (_state0 === 1) throw _err;
     _state0 = 2;
     if (!_err)
-      _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+      _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
     onError(0, _err);
   }
   while (_deferred !== undefined) {
@@ -2284,11 +2282,11 @@ try {
   _deferred = null;
   _budget = 1;
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (multiple sync) callTapsLooping 1`] = `
-"var _loop;
+exports[`HookCodeFactory > taps > (multiple sync) > callTapsLooping 1`] = `
+var _loop;
 do {
 _loop = false;
 var _fn0 = _x[0];
@@ -2313,11 +2311,11 @@ onDone();
 }
 }
 } while(_loop);
-"
+
 `;
 
-exports[`HookCodeFactory taps (multiple sync) callTapsLooping 2`] = `
-"var _loop;
+exports[`HookCodeFactory > taps > (multiple sync) > callTapsLooping 2`] = `
+var _loop;
 do {
   _loop = false;
   var _fn0 = _x[0];
@@ -2342,11 +2340,11 @@ do {
     }
   }
 } while (_loop);
-"
+
 `;
 
-exports[`HookCodeFactory taps (multiple sync) callTapsParallel 1`] = `
-"do {
+exports[`HookCodeFactory > taps > (multiple sync) > callTapsParallel 1`] = `
+do {
 var _counter = 3;
 var _done = (function() {
 onDone();
@@ -2385,11 +2383,11 @@ _done();
 });
 }
 } while(false);
-"
+
 `;
 
-exports[`HookCodeFactory taps (multiple sync) callTapsParallel 2`] = `
-"do {
+exports[`HookCodeFactory > taps > (multiple sync) > callTapsParallel 2`] = `
+do {
   var _counter = 3;
   var _done = function() {
     onDone();
@@ -2443,11 +2441,11 @@ exports[`HookCodeFactory taps (multiple sync) callTapsParallel 2`] = `
     );
   }
 } while (false);
-"
+
 `;
 
-exports[`HookCodeFactory taps (multiple sync) callTapsSeries 1`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > taps > (multiple sync) > callTapsSeries 1`] = `
+var _fn0 = _x[0];
 var _result0 = _fn0(a, b, c);
 onResult(0, _result0, () => {
 var _fn1 = _x[1];
@@ -2466,11 +2464,11 @@ onDone();
 }, () => {
 onDone();
 });
-"
+
 `;
 
-exports[`HookCodeFactory taps (multiple sync) callTapsSeries 2`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > taps > (multiple sync) > callTapsSeries 2`] = `
+var _fn0 = _x[0];
 var _result0 = _fn0(a, b, c);
 onResult(
   0,
@@ -2504,41 +2502,41 @@ onResult(
     onDone();
   }
 );
-"
+
 `;
 
-exports[`HookCodeFactory taps (none) callTapsLooping 1`] = `
-"onDone();
-"
+exports[`HookCodeFactory > taps > (none) > callTapsLooping 1`] = `
+onDone();
+
 `;
 
-exports[`HookCodeFactory taps (none) callTapsLooping 2`] = `
-"onDone();
-"
+exports[`HookCodeFactory > taps > (none) > callTapsLooping 2`] = `
+onDone();
+
 `;
 
-exports[`HookCodeFactory taps (none) callTapsParallel 1`] = `
-"onDone();
-"
+exports[`HookCodeFactory > taps > (none) > callTapsParallel 1`] = `
+onDone();
+
 `;
 
-exports[`HookCodeFactory taps (none) callTapsParallel 2`] = `
-"onDone();
-"
+exports[`HookCodeFactory > taps > (none) > callTapsParallel 2`] = `
+onDone();
+
 `;
 
-exports[`HookCodeFactory taps (none) callTapsSeries 1`] = `
-"onDone();
-"
+exports[`HookCodeFactory > taps > (none) > callTapsSeries 1`] = `
+onDone();
+
 `;
 
-exports[`HookCodeFactory taps (none) callTapsSeries 2`] = `
-"onDone();
-"
+exports[`HookCodeFactory > taps > (none) > callTapsSeries 2`] = `
+onDone();
+
 `;
 
-exports[`HookCodeFactory taps (single async) callTapsLooping 1`] = `
-"var _looper = (function() {
+exports[`HookCodeFactory > taps > (single async) > callTapsLooping 1`] = `
+var _looper = (function() {
 var _loopAsync = false;
 var _loop;
 do {
@@ -2566,18 +2564,18 @@ onDone();
 } catch(_err) {
 if(_state0 === 1) throw _err;
 _state0 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(0, _err);
 }
 } while(_loop);
 _loopAsync = true;
 });
 _looper();
-"
+
 `;
 
-exports[`HookCodeFactory taps (single async) callTapsLooping 2`] = `
-"var _looper = function() {
+exports[`HookCodeFactory > taps > (single async) > callTapsLooping 2`] = `
+var _looper = function() {
   var _loopAsync = false;
   var _loop;
   do {
@@ -2606,18 +2604,18 @@ exports[`HookCodeFactory taps (single async) callTapsLooping 2`] = `
       if (_state0 === 1) throw _err;
       _state0 = 2;
       if (!_err)
-        _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+        _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
       onError(0, _err);
     }
   } while (_loop);
   _loopAsync = true;
 };
 _looper();
-"
+
 `;
 
-exports[`HookCodeFactory taps (single async) callTapsParallel 1`] = `
-"var _state0;
+exports[`HookCodeFactory > taps > (single async) > callTapsParallel 1`] = `
+var _state0;
 var _fn0 = _x[0];
 _state0 = 0;
 try {
@@ -2637,14 +2635,14 @@ onDone();
 } catch(_err) {
 if(_state0 === 1) throw _err;
 _state0 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(0, _err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (single async) callTapsParallel 2`] = `
-"var _state0;
+exports[`HookCodeFactory > taps > (single async) > callTapsParallel 2`] = `
+var _state0;
 var _fn0 = _x[0];
 _state0 = 0;
 try {
@@ -2670,14 +2668,14 @@ try {
   if (_state0 === 1) throw _err;
   _state0 = 2;
   if (!_err)
-    _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
   onError(0, _err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (single async) callTapsSeries 1`] = `
-"var _state0;
+exports[`HookCodeFactory > taps > (single async) > callTapsSeries 1`] = `
+var _state0;
 var _fn0 = _x[0];
 _state0 = 0;
 try {
@@ -2697,14 +2695,14 @@ onDone();
 } catch(_err) {
 if(_state0 === 1) throw _err;
 _state0 = 2;
-if(!_err) _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
 onError(0, _err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (single async) callTapsSeries 2`] = `
-"var _state0;
+exports[`HookCodeFactory > taps > (single async) > callTapsSeries 2`] = `
+var _state0;
 var _fn0 = _x[0];
 _state0 = 0;
 try {
@@ -2730,14 +2728,14 @@ try {
   if (_state0 === 1) throw _err;
   _state0 = 2;
   if (!_err)
-    _err = new Error('Tap function (tapAsync) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapAsync) throws "' + _err + '" value');
   onError(0, _err);
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (single promise) callTapsLooping 1`] = `
-"var _looper = (function() {
+exports[`HookCodeFactory > taps > (single promise) > callTapsLooping 1`] = `
+var _looper = (function() {
 var _loopAsync = false;
 var _loop;
 do {
@@ -2748,11 +2746,11 @@ _hasResult0 = false;
 var _hasError0 = false;
 try {
 var _promise0 = _fn0(a, b, c);
-if (!_promise0 || typeof _promise0.then !== \\"function\\")
+if (!_promise0 || typeof _promise0.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise0 + ')');
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(0, _err);
 }
 if(!_hasError0) {
@@ -2768,7 +2766,7 @@ onDone();
 }
 }), function(_err0) {
 if(_hasResult0) throw _err0;
-if(!_err0) _err0 = new Error('Tap function (tapPromise) rejects \\"' + _err0 + '\\" value');
+if(!_err0) _err0 = new Error('Tap function (tapPromise) rejects "' + _err0 + '" value');
 onError(0, _err0);
 });
 }
@@ -2776,11 +2774,11 @@ onError(0, _err0);
 _loopAsync = true;
 });
 _looper();
-"
+
 `;
 
-exports[`HookCodeFactory taps (single promise) callTapsLooping 2`] = `
-"var _looper = function() {
+exports[`HookCodeFactory > taps > (single promise) > callTapsLooping 2`] = `
+var _looper = function() {
   var _loopAsync = false;
   var _loop;
   do {
@@ -2791,17 +2789,17 @@ exports[`HookCodeFactory taps (single promise) callTapsLooping 2`] = `
     var _hasError0 = false;
     try {
       var _promise0 = _fn0(a, b, c);
-      if (!_promise0 || typeof _promise0.then !== \\"function\\")
+      if (!_promise0 || typeof _promise0.then !== "function")
         throw new Error(
-          \\"Tap function (tapPromise) did not return promise (returned \\" +
+          "Tap function (tapPromise) did not return promise (returned " +
             _promise0 +
-            \\")\\"
+            ")"
         );
     } catch (_err) {
       _hasError0 = true;
       if (!_err)
         _err = new Error(
-          'Tap function (tapPromise) throws \\"' + _err + '\\" value'
+          'Tap function (tapPromise) throws "' + _err + '" value'
         );
       onError(0, _err);
     }
@@ -2822,7 +2820,7 @@ exports[`HookCodeFactory taps (single promise) callTapsLooping 2`] = `
           if (_hasResult0) throw _err0;
           if (!_err0)
             _err0 = new Error(
-              'Tap function (tapPromise) rejects \\"' + _err0 + '\\" value'
+              'Tap function (tapPromise) rejects "' + _err0 + '" value'
             );
           onError(0, _err0);
         }
@@ -2832,21 +2830,21 @@ exports[`HookCodeFactory taps (single promise) callTapsLooping 2`] = `
   _loopAsync = true;
 };
 _looper();
-"
+
 `;
 
-exports[`HookCodeFactory taps (single promise) callTapsParallel 1`] = `
-"var _hasResult0;
+exports[`HookCodeFactory > taps > (single promise) > callTapsParallel 1`] = `
+var _hasResult0;
 var _fn0 = _x[0];
 _hasResult0 = false;
 var _hasError0 = false;
 try {
 var _promise0 = _fn0(a, b, c);
-if (!_promise0 || typeof _promise0.then !== \\"function\\")
+if (!_promise0 || typeof _promise0.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise0 + ')');
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(0, _err);
 }
 if(!_hasError0) {
@@ -2859,30 +2857,30 @@ onDone();
 });
 }), function(_err0) {
 if(_hasResult0) throw _err0;
-if(!_err0) _err0 = new Error('Tap function (tapPromise) rejects \\"' + _err0 + '\\" value');
+if(!_err0) _err0 = new Error('Tap function (tapPromise) rejects "' + _err0 + '" value');
 onError(0, _err0);
 });
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (single promise) callTapsParallel 2`] = `
-"var _hasResult0;
+exports[`HookCodeFactory > taps > (single promise) > callTapsParallel 2`] = `
+var _hasResult0;
 var _fn0 = _x[0];
 _hasResult0 = false;
 var _hasError0 = false;
 try {
   var _promise0 = _fn0(a, b, c);
-  if (!_promise0 || typeof _promise0.then !== \\"function\\")
+  if (!_promise0 || typeof _promise0.then !== "function")
     throw new Error(
-      \\"Tap function (tapPromise) did not return promise (returned \\" +
+      "Tap function (tapPromise) did not return promise (returned " +
         _promise0 +
-        \\")\\"
+        ")"
     );
 } catch (_err) {
   _hasError0 = true;
   if (!_err)
-    _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
   onError(0, _err);
 }
 if (!_hasError0) {
@@ -2904,27 +2902,27 @@ if (!_hasError0) {
       if (_hasResult0) throw _err0;
       if (!_err0)
         _err0 = new Error(
-          'Tap function (tapPromise) rejects \\"' + _err0 + '\\" value'
+          'Tap function (tapPromise) rejects "' + _err0 + '" value'
         );
       onError(0, _err0);
     }
   );
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (single promise) callTapsSeries 1`] = `
-"var _hasResult0;
+exports[`HookCodeFactory > taps > (single promise) > callTapsSeries 1`] = `
+var _hasResult0;
 var _fn0 = _x[0];
 _hasResult0 = false;
 var _hasError0 = false;
 try {
 var _promise0 = _fn0(a, b, c);
-if (!_promise0 || typeof _promise0.then !== \\"function\\")
+if (!_promise0 || typeof _promise0.then !== "function")
   throw new Error('Tap function (tapPromise) did not return promise (returned ' + _promise0 + ')');
 } catch(_err) {
 _hasError0 = true;
-if(!_err) _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+if(!_err) _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
 onError(0, _err);
 }
 if(!_hasError0) {
@@ -2937,30 +2935,30 @@ onDone();
 });
 }), function(_err0) {
 if(_hasResult0) throw _err0;
-if(!_err0) _err0 = new Error('Tap function (tapPromise) rejects \\"' + _err0 + '\\" value');
+if(!_err0) _err0 = new Error('Tap function (tapPromise) rejects "' + _err0 + '" value');
 onError(0, _err0);
 });
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (single promise) callTapsSeries 2`] = `
-"var _hasResult0;
+exports[`HookCodeFactory > taps > (single promise) > callTapsSeries 2`] = `
+var _hasResult0;
 var _fn0 = _x[0];
 _hasResult0 = false;
 var _hasError0 = false;
 try {
   var _promise0 = _fn0(a, b, c);
-  if (!_promise0 || typeof _promise0.then !== \\"function\\")
+  if (!_promise0 || typeof _promise0.then !== "function")
     throw new Error(
-      \\"Tap function (tapPromise) did not return promise (returned \\" +
+      "Tap function (tapPromise) did not return promise (returned " +
         _promise0 +
-        \\")\\"
+        ")"
     );
 } catch (_err) {
   _hasError0 = true;
   if (!_err)
-    _err = new Error('Tap function (tapPromise) throws \\"' + _err + '\\" value');
+    _err = new Error('Tap function (tapPromise) throws "' + _err + '" value');
   onError(0, _err);
 }
 if (!_hasError0) {
@@ -2982,17 +2980,17 @@ if (!_hasError0) {
       if (_hasResult0) throw _err0;
       if (!_err0)
         _err0 = new Error(
-          'Tap function (tapPromise) rejects \\"' + _err0 + '\\" value'
+          'Tap function (tapPromise) rejects "' + _err0 + '" value'
         );
       onError(0, _err0);
     }
   );
 }
-"
+
 `;
 
-exports[`HookCodeFactory taps (single sync) callTapsLooping 1`] = `
-"var _loop;
+exports[`HookCodeFactory > taps > (single sync) > callTapsLooping 1`] = `
+var _loop;
 do {
 _loop = false;
 var _fn0 = _x[0];
@@ -3005,11 +3003,11 @@ onDone();
 }
 }
 } while(_loop);
-"
+
 `;
 
-exports[`HookCodeFactory taps (single sync) callTapsLooping 2`] = `
-"var _loop;
+exports[`HookCodeFactory > taps > (single sync) > callTapsLooping 2`] = `
+var _loop;
 do {
   _loop = false;
   var _fn0 = _x[0];
@@ -3022,22 +3020,22 @@ do {
     }
   }
 } while (_loop);
-"
+
 `;
 
-exports[`HookCodeFactory taps (single sync) callTapsParallel 1`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > taps > (single sync) > callTapsParallel 1`] = `
+var _fn0 = _x[0];
 var _result0 = _fn0(a, b, c);
 onResult(0, _result0, () => {
 onDone();
 }, () => {
 onDone();
 });
-"
+
 `;
 
-exports[`HookCodeFactory taps (single sync) callTapsParallel 2`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > taps > (single sync) > callTapsParallel 2`] = `
+var _fn0 = _x[0];
 var _result0 = _fn0(a, b, c);
 onResult(
   0,
@@ -3049,22 +3047,22 @@ onResult(
     onDone();
   }
 );
-"
+
 `;
 
-exports[`HookCodeFactory taps (single sync) callTapsSeries 1`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > taps > (single sync) > callTapsSeries 1`] = `
+var _fn0 = _x[0];
 var _result0 = _fn0(a, b, c);
 onResult(0, _result0, () => {
 onDone();
 }, () => {
 onDone();
 });
-"
+
 `;
 
-exports[`HookCodeFactory taps (single sync) callTapsSeries 2`] = `
-"var _fn0 = _x[0];
+exports[`HookCodeFactory > taps > (single sync) > callTapsSeries 2`] = `
+var _fn0 = _x[0];
 var _result0 = _fn0(a, b, c);
 onResult(
   0,
@@ -3076,5 +3074,5 @@ onResult(
     onDone();
   }
 );
-"
+
 `;

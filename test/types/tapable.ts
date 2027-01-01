@@ -246,7 +246,7 @@ const assertType = <T extends true>(): T => true as T;
 	const hook = new CountingHook(["n"], "counting");
 	hook.tap("A", (n) => {});
 	hook.call(1);
-	const {count} = hook;
+	const { count } = hook;
 	const isCounting: boolean = hook instanceof CountingHook;
 	// @ts-expect-error the argument is a number
 	hook.call("1");

@@ -3,14 +3,16 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it } = require("node:test");
 const tapable = require("../lib");
 
 describe("index", () => {
 	it("should expose the exports as the default export", () => {
-		expect(tapable.__esModule).toBe(true);
-		expect(tapable.default).toBe(tapable);
-		expect(Object.keys(tapable)).not.toContain("default");
-		expect(() => JSON.stringify(tapable)).not.toThrow();
+		assert.strictEqual(tapable.__esModule, true);
+		assert.strictEqual(tapable.default, tapable);
+		assert.ok(!Object.keys(tapable).includes("default"));
+		assert.doesNotThrow(() => JSON.stringify(tapable));
 	});
 
 	it("should support a default import transpiled to CommonJS", () => {
@@ -22,6 +24,6 @@ describe("index", () => {
 		const calls = [];
 		hook.tap("Greeter", (name) => calls.push(name));
 		hook.call("world");
-		expect(calls).toEqual(["world"]);
+		assert.deepStrictEqual(calls, ["world"]);
 	});
 });

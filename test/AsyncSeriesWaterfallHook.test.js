@@ -4,30 +4,33 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it } = require("node:test");
 const AsyncSeriesWaterfallHook = require("../lib/AsyncSeriesWaterfallHook");
-const HookTester = require("./HookTester.test");
+const HookTester = require("./helpers/HookTester");
+const snapshot = require("./helpers/snapshot");
 
 describe("AsyncSeriesWaterfallHook", () => {
-	it("should have to correct behavior", async () => {
+	it("should have to correct behavior", async (t) => {
 		const tester = new HookTester((args) => new AsyncSeriesWaterfallHook(args));
 
 		const result = await tester.run();
 
-		expect(result).toMatchSnapshot();
+		snapshot(t, result);
 	});
 
 	it("should work with undefined", async () => {
 		const hook = new AsyncSeriesWaterfallHook(["x"]);
 		hook.tap("number", () => 42);
 		hook.tap("undefined", () => undefined);
-		return expect(hook.promise()).resolves.toBe(42);
+		assert.strictEqual(await hook.promise(), 42);
 	});
 
 	it("should work with void", async () => {
 		const hook = new AsyncSeriesWaterfallHook(["x"]);
 		hook.tap("number", () => 42);
 		hook.tap("undefined", () => {});
-		return expect(hook.promise()).resolves.toBe(42);
+		assert.strictEqual(await hook.promise(), 42);
 	});
 
 	it("should work with undefined and number again", async () => {
@@ -35,20 +38,20 @@ describe("AsyncSeriesWaterfallHook", () => {
 		hook.tap("number", () => 42);
 		hook.tap("undefined", () => {});
 		hook.tap("number-again", () => 43);
-		return expect(hook.promise()).resolves.toBe(43);
+		assert.strictEqual(await hook.promise(), 43);
 	});
 
 	it("should work with null", async () => {
 		const hook = new AsyncSeriesWaterfallHook(["x"]);
 		hook.tap("number", () => 42);
 		hook.tap("undefined", () => null);
-		return expect(hook.promise()).resolves.toBeNull();
+		assert.strictEqual(await hook.promise(), null);
 	});
 
 	it("should work with different types", async () => {
 		const hook = new AsyncSeriesWaterfallHook(["x"]);
 		hook.tap("number", () => 42);
 		hook.tap("string", () => "string");
-		return expect(hook.promise()).resolves.toBe("string");
+		assert.strictEqual(await hook.promise(), "string");
 	});
 });

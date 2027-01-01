@@ -4,14 +4,14 @@
 */
 "use strict";
 
-/* eslint-disable jest/prefer-lowercase-title -- tests are named by finding id */
-
 // One test per finding of the tapable-20261129-005 scan (and the CodeRabbit
 // review of its fixes), named by the finding id, so that a fix can't be lost
 // without a test naming it failing. The typings findings are covered by
 // `test/types/tapable.ts`, which `npm run lint:types` checks.
 
+const assert = require("assert");
 const fs = require("fs");
+const { describe, it } = require("node:test");
 const path = require("path");
 const tapable = require("../lib/index");
 
@@ -44,7 +44,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 			hook.tap({ name: "A", stage: 5 }, () => {});
 			hook.tap({ name: "N", stage: Number.NaN }, () => {});
 			hook.tap({ name: "B", stage: 1 }, () => {});
-			expect(names(hook)).toEqual(["N", "B", "A"]);
+			assert.deepStrictEqual(names(hook), ["N", "B", "A"]);
 		});
 
 		it("SWPLDAL3: names in before are trimmed like tap names", () => {
@@ -52,7 +52,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 			hook.tap("A", () => {});
 			hook.tap("B", () => {});
 			hook.tap({ name: "X", before: " B " }, () => {});
-			expect(names(hook)).toEqual(["A", "X", "B"]);
+			assert.deepStrictEqual(names(hook), ["A", "X", "B"]);
 		});
 
 		it("ZC3BDDOH: before precedes every tap with that name", () => {
@@ -61,22 +61,22 @@ describe("scan tapable-20261129-005 regressions", () => {
 			hook.tap("M", () => {});
 			hook.tap("A", () => {});
 			hook.tap({ name: "X", before: "A" }, () => {});
-			expect(names(hook)).toEqual(["X", "A", "M", "A"]);
+			assert.deepStrictEqual(names(hook), ["X", "A", "M", "A"]);
 		});
 
 		it("BQ3RTCB9: frozen tap options with keys besides name are accepted", () => {
 			const hook = new SyncHook();
 			const options = Object.freeze({ name: " F ", stage: 1 });
 			hook.tap(options, () => {});
-			expect(hook.taps[0].name).toBe("F");
-			expect(options.name).toBe(" F ");
+			assert.strictEqual(hook.taps[0].name, "F");
+			assert.strictEqual(options.name, " F ");
 		});
 
 		it("KLD9TXRV: symbol-keyed tap options are kept", () => {
 			const hook = new SyncHook();
 			const key = Symbol("key");
 			hook.tap({ name: "S", [key]: 1 }, () => {});
-			expect(hook.taps[0][key]).toBe(1);
+			assert.strictEqual(hook.taps[0][key], 1);
 		});
 
 		it("OJBX1UNV: taps inserted at decreasing stages stay ordered", () => {
@@ -85,7 +85,10 @@ describe("scan tapable-20261129-005 regressions", () => {
 				hook.tap({ name: `t${i}`, stage: -i }, () => {});
 			}
 			const stages = hook.taps.map((tap) => tap.stage);
-			expect(stages).toEqual([...stages].sort((a, b) => a - b));
+			assert.deepStrictEqual(
+				stages,
+				[...stages].sort((a, b) => a - b)
+			);
 		});
 	});
 
@@ -102,8 +105,8 @@ describe("scan tapable-20261129-005 regressions", () => {
 			};
 			hook.intercept(interceptor);
 			hook.tap("B", () => {});
-			expect(thisValues).toHaveLength(2);
-			expect(thisValues[0]).toBe(thisValues[1]);
+			assert.strictEqual(thisValues.length, 2);
+			assert.strictEqual(thisValues[0], thisValues[1]);
 		});
 
 		it("JB4E85PC: register that taps the same hook drops and duplicates nothing", () => {
@@ -120,7 +123,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 					return tap;
 				}
 			});
-			expect(names(hook)).toEqual(["X", "A", "B"]);
+			assert.deepStrictEqual(names(hook), ["X", "A", "B"]);
 		});
 
 		it("FLGC5OUG: register returning undefined keeps the existing taps", () => {
@@ -128,7 +131,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 			hook.tap("A", () => {});
 			hook.tap("B", () => {});
 			hook.intercept({ register: () => undefined });
-			expect(names(hook)).toEqual(["A", "B"]);
+			assert.deepStrictEqual(names(hook), ["A", "B"]);
 		});
 
 		it("1IZBS5VD: an interceptor added in register sees the tap being registered", () => {
@@ -150,7 +153,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 				}
 			});
 			hook.tap("A", () => {});
-			expect(seen).toContain("A");
+			assert.ok(seen.includes("A"));
 		});
 
 		it("CodeRabbit #302: a nested intercept keeps the outer register results", () => {
@@ -169,7 +172,10 @@ describe("scan tapable-20261129-005 regressions", () => {
 					return { ...tap, outer: true };
 				}
 			});
-			expect(hook.taps.map((tap) => Boolean(tap.outer))).toEqual([true, true]);
+			assert.deepStrictEqual(
+				hook.taps.map((tap) => Boolean(tap.outer)),
+				[true, true]
+			);
 		});
 
 		it("CodeRabbit #302: a nested intercept through another hook keeps the outer register results", () => {
@@ -197,10 +203,13 @@ describe("scan tapable-20261129-005 regressions", () => {
 			});
 			// The outer result for A replaces the one of the nested interceptor,
 			// B is registered with the nested one already.
-			expect(hook.taps.map((tap) => [tap.name, tap.outer, tap.inner])).toEqual([
-				["A", true, undefined],
-				["B", true, true]
-			]);
+			assert.deepStrictEqual(
+				hook.taps.map((tap) => [tap.name, tap.outer, tap.inner]),
+				[
+					["A", true, undefined],
+					["B", true, true]
+				]
+			);
 		});
 
 		it("HGNK0CS2: calls saved after each recompilation run the current taps", () => {
@@ -217,7 +226,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 			calls.length = 0;
 			first();
 			second();
-			expect(calls).toEqual(["A", "B", "C", "D", "A", "B", "C", "D"]);
+			assert.deepStrictEqual(calls, ["A", "B", "C", "D", "A", "B", "C", "D"]);
 		});
 	});
 
@@ -232,15 +241,16 @@ describe("scan tapable-20261129-005 regressions", () => {
 				return new SyncHook();
 			});
 			map.for("k").tap("outer", () => {});
-			expect(names(map.for("k"))).toEqual(
-				expect.arrayContaining(["inner", "outer"])
-			);
+			assert.deepStrictEqual([...names(map.for("k"))].sort(), [
+				"inner",
+				"outer"
+			]);
 		});
 
 		it("YB2N8QI0: an interceptor with an undefined factory is skipped", () => {
 			const map = new HookMap(() => new SyncHook());
 			map.intercept({ factory: undefined });
-			expect(map.for("a")).toBeInstanceOf(SyncHook);
+			assert.ok(map.for("a") instanceof SyncHook);
 		});
 	});
 
@@ -253,7 +263,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 			const saved = hook.call.bind(hook);
 			hook.tap("B", () => calls.push("B"));
 			saved();
-			expect(calls).toEqual(["A", "A", "B"]);
+			assert.deepStrictEqual(calls, ["A", "A", "B"]);
 		});
 
 		it("14Z5OYXU: tap interceptors get the tap that runs when taps are inserted mid-call", () => {
@@ -265,7 +275,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 			});
 			hook.tap("B", () => {});
 			hook.call();
-			expect(seen).toEqual(["A", "B"]);
+			assert.deepStrictEqual(seen, ["A", "B"]);
 		});
 	});
 
@@ -280,8 +290,8 @@ describe("scan tapable-20261129-005 regressions", () => {
 				}
 			});
 			const [err] = await callAsync(hook);
-			expect(err).toBeInstanceOf(Error);
-			expect(err.message).toBe("interceptor");
+			assert.ok(err instanceof Error);
+			assert.strictEqual(err.message, "interceptor");
 		});
 
 		it("5YS1090Y: interceptor and callback get the same Error for a falsy rejection", async () => {
@@ -295,8 +305,8 @@ describe("scan tapable-20261129-005 regressions", () => {
 				}
 			});
 			const [err] = await callAsync(hook);
-			expect(err).toBeInstanceOf(Error);
-			expect(intercepted).toBe(err);
+			assert.ok(err instanceof Error);
+			assert.strictEqual(intercepted, err);
 		});
 
 		it("Z67B8EWG: the error interceptor is called when a tap throws in call()", () => {
@@ -311,8 +321,11 @@ describe("scan tapable-20261129-005 regressions", () => {
 			hook.tap("A", () => {
 				throw error;
 			});
-			expect(() => hook.call()).toThrow(error);
-			expect(intercepted).toBe(error);
+			assert.throws(
+				() => hook.call(),
+				(err) => err === error
+			);
+			assert.strictEqual(intercepted, error);
 		});
 
 		it("2U9O9BWC: callAsync reports an error when a sync tap throws a falsy value", async () => {
@@ -322,7 +335,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 				throw undefined;
 			});
 			const [err] = await callAsync(hook);
-			expect(err).toBeInstanceOf(Error);
+			assert.ok(err instanceof Error);
 		});
 
 		it("GR7XOCAN: a sync throw in tapAsync is passed to the callback", async () => {
@@ -331,15 +344,15 @@ describe("scan tapable-20261129-005 regressions", () => {
 				throw new Error("sync");
 			});
 			const [err] = await callAsync(hook);
-			expect(err).toBeInstanceOf(Error);
-			expect(err.message).toBe("sync");
+			assert.ok(err instanceof Error);
+			assert.strictEqual(err.message, "sync");
 		});
 
 		it("VAN9OSWX: the callAsync callback gets null as error on success", async () => {
 			const hook = new AsyncSeriesHook();
 			hook.tap("A", () => {});
 			const [err] = await callAsync(hook);
-			expect(err).toBeNull();
+			assert.strictEqual(err, null);
 		});
 
 		it("CodeRabbit #302: a falsy value thrown by an interceptor is reported as an Error", async () => {
@@ -352,7 +365,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 				}
 			});
 			const [err] = await callAsync(hook);
-			expect(err).toBeInstanceOf(Error);
+			assert.ok(err instanceof Error);
 		});
 
 		it("CodeRabbit #302: a tapPromise result with a non-function then is an error", async () => {
@@ -360,7 +373,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 			// eslint-disable-next-line unicorn/no-thenable
 			hook.tapPromise("A", () => ({ then: true }));
 			const [err] = await callAsync(hook);
-			expect(err).toBeInstanceOf(Error);
+			assert.ok(err instanceof Error);
 		});
 	});
 
@@ -376,7 +389,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 			});
 			hook.tap("A", () => (count++ < 1 ? true : undefined));
 			hook.call();
-			expect(results).toBeGreaterThan(0);
+			assert.ok(results > 0);
 		});
 
 		it("ZMX8WT14: the README says waterfall hooks call result instead of done", () => {
@@ -388,8 +401,8 @@ describe("scan tapable-20261129-005 regressions", () => {
 			});
 			hook.tap("A", (value) => value);
 			hook.call(1);
-			expect(calls).toEqual(["result"]);
-			expect(readme).toMatch(/Waterfall hooks always call `result` instead/);
+			assert.deepStrictEqual(calls, ["result"]);
+			assert.ok(/Waterfall hooks always call `result` instead/.test(readme));
 		});
 	});
 
@@ -409,7 +422,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 			await new Promise((resolve) => {
 				setTimeout(resolve, 10);
 			});
-			expect(calls).toBe(1);
+			assert.strictEqual(calls, 1);
 		});
 
 		it("AFQYM375: AsyncParallelBailHook still bails with the first result in order", async () => {
@@ -420,22 +433,22 @@ describe("scan tapable-20261129-005 regressions", () => {
 				);
 			}
 			const [err, result] = await callAsync(hook);
-			expect(err).toBeNull();
-			expect(result).toBe(50);
+			assert.strictEqual(err, null);
+			assert.strictEqual(result, 50);
 		});
 
 		it("71TFZCRC: the README says taps not started yet are not started after an error", () => {
-			expect(readme).toMatch(/taps that have not been started yet/);
+			assert.ok(/taps that have not been started yet/.test(readme));
 		});
 	});
 
 	describe("exports", () => {
 		it("XCVXZRR2: instanceof works for the hook classes", () => {
-			expect(new SyncHook() instanceof SyncHook).toBe(true);
+			assert.strictEqual(new SyncHook() instanceof SyncHook, true);
 		});
 
 		it("PTP9QZXI: the default export is the module itself", () => {
-			expect(tapable.default).toBe(tapable);
+			assert.strictEqual(tapable.default, tapable);
 		});
 	});
 
@@ -452,10 +465,10 @@ describe("scan tapable-20261129-005 regressions", () => {
 				});
 			}
 			const [err] = await callAsync(hook, 1);
-			expect(err).toBeNull();
-			expect(count.calls).toBe(TAPS);
+			assert.strictEqual(err, null);
+			assert.strictEqual(count.calls, TAPS);
 			await hook.promise(1);
-			expect(count.calls).toBe(TAPS * 2);
+			assert.strictEqual(count.calls, TAPS * 2);
 		});
 
 		it("FA8QSNNB: AsyncSeriesWaterfallHook and AsyncSeriesBailHook don't overflow the stack", async () => {
@@ -469,8 +482,8 @@ describe("scan tapable-20261129-005 regressions", () => {
 					callback(null, i === TAPS - 1 ? "last" : undefined)
 				);
 			}
-			expect(await waterfall.promise(0)).toBe(TAPS);
-			expect(await bail.promise(0)).toBe("last");
+			assert.strictEqual(await waterfall.promise(0), TAPS);
+			assert.strictEqual(await bail.promise(0), "last");
 		});
 
 		it("FA8QSNNB: AsyncSeriesLoopHook doesn't overflow the stack", async () => {
@@ -483,7 +496,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 				callback(null, loops++ < 2 ? true : undefined)
 			);
 			await hook.promise();
-			expect(loops).toBe(3);
+			assert.strictEqual(loops, 3);
 		});
 
 		it("FA8QSNNB: an error deep in the series still ends the hook", async () => {
@@ -496,8 +509,8 @@ describe("scan tapable-20261129-005 regressions", () => {
 				});
 			}
 			const [err] = await callAsync(hook);
-			expect(err.message).toBe("deep");
-			expect(count.calls).toBe(TAPS / 2 + 1);
+			assert.strictEqual(err.message, "deep");
+			assert.strictEqual(count.calls, TAPS / 2 + 1);
 		});
 
 		it("FA8QSNNB: an error thrown by the final callback still reaches the caller", () => {
@@ -505,11 +518,13 @@ describe("scan tapable-20261129-005 regressions", () => {
 			for (let i = 0; i < TAPS; i++) {
 				hook.tapAsync(`t${i}`, (callback) => callback());
 			}
-			expect(() =>
-				hook.callAsync(() => {
-					throw new Error("final");
-				})
-			).toThrow("final");
+			assert.throws(
+				() =>
+					hook.callAsync(() => {
+						throw new Error("final");
+					}),
+				/final/
+			);
 		});
 
 		it("FA8QSNNB: taps that call back synchronously still run in order", () => {
@@ -525,8 +540,11 @@ describe("scan tapable-20261129-005 regressions", () => {
 			hook.callAsync(() => {
 				done = true;
 			});
-			expect(done).toBe(true);
-			expect(order).toEqual(Array.from({ length: 500 }, (_, i) => i));
+			assert.strictEqual(done, true);
+			assert.deepStrictEqual(
+				order,
+				Array.from({ length: 500 }, (_, i) => i)
+			);
 		});
 
 		it("FA8QSNNB: a short series keeps calling the next tap from the callback", () => {
@@ -541,7 +559,7 @@ describe("scan tapable-20261129-005 regressions", () => {
 				});
 			}
 			hook.callAsync(() => order.push("done"));
-			expect(order).toEqual(["done", "after 2", "after 1", "after 0"]);
+			assert.deepStrictEqual(order, ["done", "after 2", "after 1", "after 0"]);
 		});
 
 		it("FA8QSNNB: a series mixing sync and async callbacks completes", async () => {
@@ -565,8 +583,8 @@ describe("scan tapable-20261129-005 regressions", () => {
 				}
 			}
 			const [err] = await callAsync(hook);
-			expect(err).toBeNull();
-			expect(count.calls).toBe(5000);
+			assert.strictEqual(err, null);
+			assert.strictEqual(count.calls, 5000);
 		});
 	});
 });

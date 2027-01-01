@@ -1,0 +1,86 @@
+exports[`SyncLoopHook > should have to correct behavior 1`] = `
+{
+  "sync": {
+    "callNone": {
+      "type": "no result"
+    },
+    "callNoneWithArg": {
+      "type": "no result"
+    },
+    "callSingleSyncCalled": 42,
+    "callSingleSync": {
+      "type": "no result"
+    },
+    "callMultipleSyncCalled1": 83,
+    "callMultipleSyncCalled2": 42,
+    "callMultipleSync": {
+      "type": "no result"
+    },
+    "callInterceptedSyncCalledCall": 1,
+    "callInterceptedSyncCalledLoop": 83,
+    "callInterceptedSyncCalledTap": 125,
+    "callInterceptedSyncCalled1": 83,
+    "callInterceptedSyncCalled2": 42,
+    "callInterceptedSync": {
+      "type": "no result"
+    },
+    "callAsyncNone": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncNoneWithArg": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncSingleSyncCalled": 42,
+    "callAsyncSingleSync": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultipleSyncCalled1": 83,
+    "callAsyncMultipleSyncCalled2": 42,
+    "callAsyncMultipleSync": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncInterceptedSyncCalledCall": 1,
+    "callAsyncInterceptedSyncCalledLoop": 83,
+    "callAsyncInterceptedSyncCalledTap": 125,
+    "callAsyncInterceptedSyncCalled1": 83,
+    "callAsyncInterceptedSyncCalled2": 42,
+    "callAsyncInterceptedSync": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "promiseNone": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseNoneWithArg": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseSingleSyncCalled": 42,
+    "promiseSingleSync": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultipleSyncCalled1": 83,
+    "promiseMultipleSyncCalled2": 42,
+    "promiseMultipleSync": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseInterceptedSyncCalledCall": 1,
+    "promiseInterceptedSyncCalledLoop": 83,
+    "promiseInterceptedSyncCalledTap": 125,
+    "promiseInterceptedSyncCalled1": 83,
+    "promiseInterceptedSyncCalled2": 42,
+    "promiseInterceptedSync": {
+      "type": "promise",
+      "value": "[undefined]"
+    }
+  },
+  "async": {}
+}
+`;

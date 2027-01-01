@@ -4,11 +4,6 @@
 */
 "use strict";
 
-describe("HookTester", () => {
-	// eslint-disable-next-line jest/expect-expect
-	it("should run", () => {});
-});
-
 process.on("unhandledRejection", (err) => console.error(err.stack));
 
 class HookTesterTest {
@@ -1338,5 +1333,4 @@ class HookTesterTest {
 	}
 }
 
-// eslint-disable-next-line jest/no-export
 module.exports = HookTesterTest;

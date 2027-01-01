@@ -4,7 +4,10 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it, mock } = require("node:test");
 const SyncHookTest = require("../lib/SyncHook");
+const { getCalls, getLastCall } = require("./helpers/mocks");
 
 describe("SyncHook", () => {
 	it("should allow to create sync hooks", async () => {
@@ -19,24 +22,24 @@ describe("SyncHook", () => {
 			h0.callAsync(resolve);
 		});
 
-		const mock0 = jest.fn();
+		const mock0 = mock.fn();
 		h0.tap("A", mock0);
 
 		h0.call();
 
-		expect(mock0).toHaveBeenLastCalledWith();
+		assert.deepStrictEqual(getLastCall(mock0), []);
 
-		const mock1 = jest.fn();
+		const mock1 = mock.fn();
 		h0.tap("B", mock1);
 
 		h0.call();
 
-		expect(mock1).toHaveBeenLastCalledWith();
+		assert.deepStrictEqual(getLastCall(mock1), []);
 
-		const mock2 = jest.fn();
-		const mock3 = jest.fn();
-		const mock4 = jest.fn();
-		const mock5 = jest.fn();
+		const mock2 = mock.fn();
+		const mock3 = mock.fn();
+		const mock4 = mock.fn();
+		const mock5 = mock.fn();
 
 		h1.tap("C", mock2);
 		h2.tap("D", mock3);
@@ -47,10 +50,10 @@ describe("SyncHook", () => {
 		h2.call("1", 2);
 		h3.call("1", 2, 3);
 
-		expect(mock2).toHaveBeenLastCalledWith("1");
-		expect(mock3).toHaveBeenLastCalledWith("1", 2);
-		expect(mock4).toHaveBeenLastCalledWith("1", 2, 3);
-		expect(mock5).toHaveBeenLastCalledWith("1", 2, 3);
+		assert.deepStrictEqual(getLastCall(mock2), ["1"]);
+		assert.deepStrictEqual(getLastCall(mock3), ["1", 2]);
+		assert.deepStrictEqual(getLastCall(mock4), ["1", 2, 3]);
+		assert.deepStrictEqual(getLastCall(mock5), ["1", 2, 3]);
 
 		await new Promise((resolve) => {
 			h1.callAsync("a", resolve);
@@ -60,43 +63,43 @@ describe("SyncHook", () => {
 			h3.callAsync("a", "b", "c", resolve);
 		});
 
-		expect(mock2).toHaveBeenLastCalledWith("a");
-		expect(mock3).toHaveBeenLastCalledWith("a", "b");
-		expect(mock4).toHaveBeenLastCalledWith("a", "b", "c");
-		expect(mock5).toHaveBeenLastCalledWith("a", "b", "c");
+		assert.deepStrictEqual(getLastCall(mock2), ["a"]);
+		assert.deepStrictEqual(getLastCall(mock3), ["a", "b"]);
+		assert.deepStrictEqual(getLastCall(mock4), ["a", "b", "c"]);
+		assert.deepStrictEqual(getLastCall(mock5), ["a", "b", "c"]);
 
 		await h3.promise("x", "y");
 
-		expect(mock4).toHaveBeenLastCalledWith("x", "y", undefined);
-		expect(mock5).toHaveBeenLastCalledWith("x", "y", undefined);
+		assert.deepStrictEqual(getLastCall(mock4), ["x", "y", undefined]);
+		assert.deepStrictEqual(getLastCall(mock5), ["x", "y", undefined]);
 	});
 
 	it("should sync execute hooks", () => {
 		const h1 = new SyncHookTest(["a"]);
-		const mockCall1 = jest.fn();
-		const mockCall2 = jest.fn(() => "B");
-		const mockCall3 = jest.fn(() => "C");
+		const mockCall1 = mock.fn();
+		const mockCall2 = mock.fn(() => "B");
+		const mockCall3 = mock.fn(() => "C");
 		h1.tap("A", mockCall1);
 		h1.tap("B", mockCall2);
 		h1.tap("C", mockCall3);
-		expect(h1.call()).toBeUndefined();
-		expect(mockCall1).toHaveBeenCalledTimes(1);
-		expect(mockCall2).toHaveBeenCalledTimes(1);
-		expect(mockCall3).toHaveBeenCalledTimes(1);
+		assert.strictEqual(h1.call(), undefined);
+		assert.strictEqual(mockCall1.mock.callCount(), 1);
+		assert.strictEqual(mockCall2.mock.callCount(), 1);
+		assert.strictEqual(mockCall3.mock.callCount(), 1);
 	});
 
 	it("should allow to intercept calls", () => {
 		const hook = new SyncHookTest(["arg1", "arg2"]);
 
-		const mockCall = jest.fn();
-		const mock0 = jest.fn();
-		const mockRegister = jest.fn((_x) => ({
+		const mockCall = mock.fn();
+		const mock0 = mock.fn();
+		const mockRegister = mock.fn((_x) => ({
 			name: "huh",
 			type: "sync",
 			fn: mock0
 		}));
 
-		const mock1 = jest.fn();
+		const mock1 = mock.fn();
 		hook.tap("Test1", mock1);
 
 		hook.intercept({
@@ -104,29 +107,31 @@ describe("SyncHook", () => {
 			register: mockRegister
 		});
 
-		const mock2 = jest.fn();
+		const mock2 = mock.fn();
 		hook.tap("Test2", mock2);
 
 		hook.call(1, 2);
 
-		expect(mockCall).toHaveBeenLastCalledWith(1, 2);
-		expect(mockRegister).toHaveBeenLastCalledWith({
-			type: "sync",
-			name: "Test2",
-			fn: mock2
-		});
-		expect(mock1).not.toHaveBeenLastCalledWith(1, 2);
-		expect(mock2).not.toHaveBeenLastCalledWith(1, 2);
-		expect(mock0).toHaveBeenLastCalledWith(1, 2);
+		assert.deepStrictEqual(getLastCall(mockCall), [1, 2]);
+		assert.deepStrictEqual(getLastCall(mockRegister), [
+			{
+				type: "sync",
+				name: "Test2",
+				fn: mock2
+			}
+		]);
+		assert.notDeepStrictEqual(getLastCall(mock1), [1, 2]);
+		assert.notDeepStrictEqual(getLastCall(mock2), [1, 2]);
+		assert.deepStrictEqual(getLastCall(mock0), [1, 2]);
 	});
 
 	it("should call the error interceptor when a tap throws in call()", () => {
 		const hook = new SyncHookTest(["arg1"]);
 		const error = new Error("boom");
 
-		const mockError = jest.fn();
-		const mockDone = jest.fn();
-		const mock2 = jest.fn();
+		const mockError = mock.fn();
+		const mockDone = mock.fn();
+		const mock2 = mock.fn();
 
 		hook.intercept({
 			error: mockError,
@@ -138,18 +143,21 @@ describe("SyncHook", () => {
 		});
 		hook.tap("Test2", mock2);
 
-		expect(() => hook.call(1)).toThrow(error);
+		assert.throws(
+			() => hook.call(1),
+			(err) => err === error
+		);
 
-		expect(mockError).toHaveBeenCalledTimes(1);
-		expect(mockError).toHaveBeenLastCalledWith(error);
-		expect(mockDone).not.toHaveBeenCalled();
-		expect(mock2).not.toHaveBeenCalled();
+		assert.strictEqual(mockError.mock.callCount(), 1);
+		assert.deepStrictEqual(getLastCall(mockError), [error]);
+		assert.strictEqual(mockDone.mock.callCount(), 0);
+		assert.strictEqual(mock2.mock.callCount(), 0);
 	});
 
 	it("should report an error thrown by an interceptor", async () => {
 		const hook = new SyncHookTest([]);
-		const mockTap = jest.fn();
-		const mockCallback = jest.fn();
+		const mockTap = mock.fn();
+		const mockCallback = mock.fn();
 		hook.intercept({
 			call: () => {
 				throw new Error("interceptor error");
@@ -157,44 +165,50 @@ describe("SyncHook", () => {
 		});
 		hook.tap("Test", mockTap);
 
-		expect(() => hook.call()).toThrow("interceptor error");
+		assert.throws(() => hook.call(), /interceptor error/);
 		hook.callAsync(mockCallback);
-		expect(mockCallback).toHaveBeenCalledTimes(1);
-		expect(mockCallback.mock.calls[0][0].message).toBe("interceptor error");
-		await expect(hook.promise()).rejects.toThrow("interceptor error");
-		expect(mockTap).not.toHaveBeenCalled();
+		assert.strictEqual(mockCallback.mock.callCount(), 1);
+		assert.strictEqual(
+			getCalls(mockCallback)[0][0].message,
+			"interceptor error"
+		);
+		await assert.rejects(() => hook.promise(), /interceptor error/);
+		assert.strictEqual(mockTap.mock.callCount(), 0);
 	});
 
 	it("should throw error on tapAsync", () => {
 		const hook = new SyncHookTest(["arg1", "arg2"]);
-		expect(() => hook.tapAsync()).toThrow(/tapAsync/);
+		assert.throws(() => hook.tapAsync(), /tapAsync/);
 	});
 
 	it("should throw error on tapPromise", () => {
 		const hook = new SyncHookTest(["arg1", "arg2"]);
-		expect(() => hook.tapPromise()).toThrow(/tapPromise/);
+		assert.throws(() => hook.tapPromise(), /tapPromise/);
 	});
 
 	it("should report an error in callAsync when a tap throws a falsy value", () => {
 		for (const value of [null, undefined, 0, false, ""]) {
 			const hook = new SyncHookTest();
-			const mock = jest.fn();
-			const error = jest.fn();
-			const callback = jest.fn();
+			const mockFn = mock.fn();
+			const error = mock.fn();
+			const callback = mock.fn();
 			hook.intercept({ error });
 			hook.tap("A", () => {
 				throw value;
 			});
-			hook.tap("B", mock);
+			hook.tap("B", mockFn);
 
 			hook.callAsync(callback);
 
-			expect(mock).not.toHaveBeenCalled();
-			expect(callback).toHaveBeenCalledTimes(1);
-			const [[err]] = callback.mock.calls;
-			expect(err).toBeInstanceOf(Error);
-			expect(err.message).toBe(`Tap function (tap) throws "${value}" value`);
-			expect(error).toHaveBeenCalledWith(err);
+			assert.strictEqual(mockFn.mock.callCount(), 0);
+			assert.strictEqual(callback.mock.callCount(), 1);
+			const [[err]] = getCalls(callback);
+			assert.ok(err instanceof Error);
+			assert.strictEqual(
+				err.message,
+				`Tap function (tap) throws "${value}" value`
+			);
+			assert.deepStrictEqual(getLastCall(error), [err]);
 		}
 	});
 });

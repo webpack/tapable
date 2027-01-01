@@ -1,0 +1,256 @@
+exports[`SyncBailHook > should have to correct behavior 1`] = `
+{
+  "sync": {
+    "callNone": {
+      "type": "no result"
+    },
+    "callNoneWithArg": {
+      "type": "no result"
+    },
+    "callSingleSyncCalled": true,
+    "callSingleSync": {
+      "type": "return",
+      "value": 42
+    },
+    "callSingleSyncWithArgCalled": 42,
+    "callSingleSyncWithArg": {
+      "type": "return",
+      "value": 42
+    },
+    "callMultipleSyncCalled1": true,
+    "callMultipleSync": {
+      "type": "return",
+      "value": 42
+    },
+    "callMultipleSyncWithArgCalled1": 42,
+    "callMultipleSyncWithArg": {
+      "type": "return",
+      "value": 84
+    },
+    "callMultipleSyncWithArgNoReturnCalled1": 42,
+    "callMultipleSyncWithArgNoReturnCalled2": 42,
+    "callMultipleSyncWithArgNoReturn": {
+      "type": "no result"
+    },
+    "callMultipleSyncWithArgFirstReturnCalled1": 42,
+    "callMultipleSyncWithArgFirstReturn": {
+      "type": "return",
+      "value": 84
+    },
+    "callMultipleSyncWithArgLastReturnCalled1": 42,
+    "callMultipleSyncWithArgLastReturnCalled2": 42,
+    "callMultipleSyncWithArgLastReturn": {
+      "type": "return",
+      "value": 85
+    },
+    "callMultipleSyncWithArgsCalled1": [
+      42,
+      43,
+      44
+    ],
+    "callMultipleSyncWithArgs": {
+      "type": "return",
+      "value": 129
+    },
+    "callMultipleSyncErrorCalled1": true,
+    "callMultipleSyncErrorCalled2": true,
+    "callMultipleSyncError": {
+      "error": "Error in sync2"
+    },
+    "callInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "callInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "callInterceptedTap1": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "callInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "callIntercepted": {
+      "type": "return",
+      "value": 6
+    },
+    "callAsyncNone": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncNoneWithArg": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncSingleSyncCalled": true,
+    "callAsyncSingleSync": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncSingleSyncWithArgCalled": 42,
+    "callAsyncSingleSyncWithArg": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleSyncCalled1": true,
+    "callAsyncMultipleSync": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleSyncWithArgCalled1": 42,
+    "callAsyncMultipleSyncWithArg": {
+      "type": "async",
+      "value": 84
+    },
+    "callAsyncMultipleSyncWithArgNoReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgNoReturnCalled2": 42,
+    "callAsyncMultipleSyncWithArgNoReturn": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultipleSyncWithArgFirstReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgFirstReturn": {
+      "type": "async",
+      "value": 84
+    },
+    "callAsyncMultipleSyncWithArgLastReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgLastReturnCalled2": 42,
+    "callAsyncMultipleSyncWithArgLastReturn": {
+      "type": "async",
+      "value": 85
+    },
+    "callAsyncMultipleSyncWithArgsCalled1": [
+      42,
+      43,
+      44
+    ],
+    "callAsyncMultipleSyncWithArgs": {
+      "type": "async",
+      "value": 129
+    },
+    "callAsyncMultipleSyncErrorCalled1": true,
+    "callAsyncMultipleSyncErrorCalled2": true,
+    "callAsyncMultipleSyncError": {
+      "type": "async",
+      "error": "Error in sync2"
+    },
+    "callAsyncInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncInterceptedTap1": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "callAsyncInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "callAsyncIntercepted": {
+      "type": "async",
+      "value": 6
+    },
+    "promiseNone": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseNoneWithArg": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseSingleSyncCalled": true,
+    "promiseSingleSync": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseSingleSyncWithArgCalled": 42,
+    "promiseSingleSyncWithArg": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleSyncCalled1": true,
+    "promiseMultipleSync": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleSyncWithArgCalled1": 42,
+    "promiseMultipleSyncWithArg": {
+      "type": "promise",
+      "value": 84
+    },
+    "promiseMultipleSyncWithArgNoReturnCalled1": 42,
+    "promiseMultipleSyncWithArgNoReturnCalled2": 42,
+    "promiseMultipleSyncWithArgNoReturn": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultipleSyncWithArgFirstReturnCalled1": 42,
+    "promiseMultipleSyncWithArgFirstReturn": {
+      "type": "promise",
+      "value": 84
+    },
+    "promiseMultipleSyncWithArgLastReturnCalled1": 42,
+    "promiseMultipleSyncWithArgLastReturnCalled2": 42,
+    "promiseMultipleSyncWithArgLastReturn": {
+      "type": "promise",
+      "value": 85
+    },
+    "promiseMultipleSyncWithArgsCalled1": [
+      42,
+      43,
+      44
+    ],
+    "promiseMultipleSyncWithArgs": {
+      "type": "promise",
+      "value": 129
+    },
+    "promiseMultipleSyncErrorCalled1": true,
+    "promiseMultipleSyncErrorCalled2": true,
+    "promiseMultipleSyncError": {
+      "type": "promise",
+      "error": "Error in sync2"
+    },
+    "promiseInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "promiseInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "promiseInterceptedTap1": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "promiseInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "promiseIntercepted": {
+      "type": "promise",
+      "value": 6
+    }
+  },
+  "async": {},
+  "intercept": {}
+}
+`;

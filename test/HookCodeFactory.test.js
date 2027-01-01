@@ -4,7 +4,9 @@
 */
 "use strict";
 
+const { beforeEach, describe, it } = require("node:test");
 const HookCodeFactoryTest = require("../lib/HookCodeFactory");
+const snapshot = require("./helpers/snapshot");
 
 const expectNoSyntaxError = (code) => {
 	// eslint-disable-next-line no-new
@@ -84,63 +86,63 @@ describe("HookCodeFactory", () => {
 					factory.init(factoryConfigurations[configurationName]);
 				});
 
-				it("sync without onResult", () => {
+				it("sync without onResult", (t) => {
 					const code = factory.callTap(0, {
 						onError: (err) => `onError(${err});\n`,
 						onDone: () => "onDone();\n"
 					});
-					expect(code).toMatchSnapshot();
-					expect(pretty(code)).toMatchSnapshot();
+					snapshot(t, code);
+					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
-				it("sync with onResult", () => {
+				it("sync with onResult", (t) => {
 					const code = factory.callTap(0, {
 						onError: (err) => `onError(${err});\n`,
 						onResult: (result) => `onResult(${result});\n`
 					});
-					expect(code).toMatchSnapshot();
-					expect(pretty(code)).toMatchSnapshot();
+					snapshot(t, code);
+					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
-				it("async without onResult", () => {
+				it("async without onResult", (t) => {
 					const code = factory.callTap(1, {
 						onError: (err) => `onError(${err});\n`,
 						onDone: () => "onDone();\n"
 					});
-					expect(code).toMatchSnapshot();
-					expect(pretty(code)).toMatchSnapshot();
+					snapshot(t, code);
+					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
-				it("async with onResult", () => {
+				it("async with onResult", (t) => {
 					const code = factory.callTap(1, {
 						onError: (err) => `onError(${err});\n`,
 						onResult: (result) => `onResult(${result});\n`
 					});
-					expect(code).toMatchSnapshot();
-					expect(pretty(code)).toMatchSnapshot();
+					snapshot(t, code);
+					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
-				it("promise without onResult", () => {
+				it("promise without onResult", (t) => {
 					const code = factory.callTap(2, {
 						onError: (err) => `onError(${err});\n`,
 						onDone: () => "onDone();\n"
 					});
-					expect(code).toMatchSnapshot();
-					expect(pretty(code)).toMatchSnapshot();
+					snapshot(t, code);
+					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
-				it("promise with onResult", () => {
+				it("promise with onResult", (t) => {
 					const code = factory.callTap(2, {
 						onError: (err) => `onError(${err});\n`,
 						onResult: (result) => `onResult(${result});\n`
 					});
-					expect(code).toMatchSnapshot();
-					expect(pretty(code)).toMatchSnapshot();
+					snapshot(t, code);
+					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 			});
@@ -237,7 +239,7 @@ describe("HookCodeFactory", () => {
 					factory.init(factoryConfigurations[configurationName]);
 				});
 
-				it("callTapsSeries", () => {
+				it("callTapsSeries", (t) => {
 					const code = factory.callTapsSeries({
 						onError: (i, err) => `onError(${i}, ${err});\n`,
 						onResult: (i, result, next, doneBreak) =>
@@ -245,12 +247,12 @@ describe("HookCodeFactory", () => {
 						onDone: () => "onDone();\n",
 						rethrowIfPossible: true
 					});
-					expect(code).toMatchSnapshot();
-					expect(pretty(code)).toMatchSnapshot();
+					snapshot(t, code);
+					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
-				it("callTapsParallel", () => {
+				it("callTapsParallel", (t) => {
 					const code = factory.callTapsParallel({
 						onError: (i, err) => `onError(${i}, ${err});\n`,
 						onResult: (i, result, done, doneBreak) =>
@@ -258,19 +260,19 @@ describe("HookCodeFactory", () => {
 						onDone: () => "onDone();\n",
 						rethrowIfPossible: true
 					});
-					expect(code).toMatchSnapshot();
-					expect(pretty(code)).toMatchSnapshot();
+					snapshot(t, code);
+					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
-				it("callTapsLooping", () => {
+				it("callTapsLooping", (t) => {
 					const code = factory.callTapsLooping({
 						onError: (i, err) => `onError(${i}, ${err});\n`,
 						onDone: () => "onDone();\n",
 						rethrowIfPossible: true
 					});
-					expect(code).toMatchSnapshot();
-					expect(pretty(code)).toMatchSnapshot();
+					snapshot(t, code);
+					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 			});

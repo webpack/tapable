@@ -1,0 +1,796 @@
+exports[`AsyncParallelBailHook > should have to correct behavior 1`] = `
+{
+  "sync": {
+    "callAsyncNone": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncNoneWithArg": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncSingleSyncCalled": true,
+    "callAsyncSingleSync": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncSingleSyncWithArgCalled": 42,
+    "callAsyncSingleSyncWithArg": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleSyncCalled1": true,
+    "callAsyncMultipleSync": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleSyncWithArgCalled1": 42,
+    "callAsyncMultipleSyncWithArg": {
+      "type": "async",
+      "value": 84
+    },
+    "callAsyncMultipleSyncWithArgNoReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgNoReturnCalled2": 42,
+    "callAsyncMultipleSyncWithArgNoReturn": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultipleSyncWithArgFirstReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgFirstReturn": {
+      "type": "async",
+      "value": 84
+    },
+    "callAsyncMultipleSyncWithArgLastReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgLastReturnCalled2": 42,
+    "callAsyncMultipleSyncWithArgLastReturn": {
+      "type": "async",
+      "value": 85
+    },
+    "callAsyncMultipleSyncWithArgsCalled1": [
+      42,
+      43,
+      44
+    ],
+    "callAsyncMultipleSyncWithArgs": {
+      "type": "async",
+      "value": 129
+    },
+    "callAsyncMultipleSyncErrorCalled1": true,
+    "callAsyncMultipleSyncErrorCalled2": true,
+    "callAsyncMultipleSyncError": {
+      "type": "async",
+      "error": "Error in sync2"
+    },
+    "callAsyncInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncInterceptedTap1": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "callAsyncInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "callAsyncIntercepted": {
+      "type": "async",
+      "value": 6
+    },
+    "promiseNone": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseNoneWithArg": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseSingleSyncCalled": true,
+    "promiseSingleSync": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseSingleSyncWithArgCalled": 42,
+    "promiseSingleSyncWithArg": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleSyncCalled1": true,
+    "promiseMultipleSync": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleSyncWithArgCalled1": 42,
+    "promiseMultipleSyncWithArg": {
+      "type": "promise",
+      "value": 84
+    },
+    "promiseMultipleSyncWithArgNoReturnCalled1": 42,
+    "promiseMultipleSyncWithArgNoReturnCalled2": 42,
+    "promiseMultipleSyncWithArgNoReturn": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultipleSyncWithArgFirstReturnCalled1": 42,
+    "promiseMultipleSyncWithArgFirstReturn": {
+      "type": "promise",
+      "value": 84
+    },
+    "promiseMultipleSyncWithArgLastReturnCalled1": 42,
+    "promiseMultipleSyncWithArgLastReturnCalled2": 42,
+    "promiseMultipleSyncWithArgLastReturn": {
+      "type": "promise",
+      "value": 85
+    },
+    "promiseMultipleSyncWithArgsCalled1": [
+      42,
+      43,
+      44
+    ],
+    "promiseMultipleSyncWithArgs": {
+      "type": "promise",
+      "value": 129
+    },
+    "promiseMultipleSyncErrorCalled1": true,
+    "promiseMultipleSyncErrorCalled2": true,
+    "promiseMultipleSyncError": {
+      "type": "promise",
+      "error": "Error in sync2"
+    },
+    "promiseInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "promiseInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "promiseInterceptedTap1": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "promiseInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "promiseIntercepted": {
+      "type": "promise",
+      "value": 6
+    }
+  },
+  "async": {
+    "callAsyncNone": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncNoneWithArg": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncSingleSyncCalled1": true,
+    "callAsyncSingleSync": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncSingleSyncWithArgCalled1": 42,
+    "callAsyncSingleSyncWithArg": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncSingleSyncWithArgNoReturnCalled1": 42,
+    "callAsyncSingleSyncWithArgNoReturn": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultipleSyncCalled1": true,
+    "callAsyncMultipleSync": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleSyncLastReturnCalled1": true,
+    "callAsyncMultipleSyncLastReturnCalled2": true,
+    "callAsyncMultipleSyncLastReturn": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncMultipleSyncNoReturnCalled1": true,
+    "callAsyncMultipleSyncNoReturnCalled2": true,
+    "callAsyncMultipleSyncNoReturn": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultipleSyncWithArgCalled1": 42,
+    "callAsyncMultipleSyncWithArg": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncMultipleSyncWithArgNoReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgNoReturnCalled2": 42,
+    "callAsyncMultipleSyncWithArgNoReturn": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultipleSyncWithArgLastReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgLastReturnCalled2": 42,
+    "callAsyncMultipleSyncWithArgLastReturn": {
+      "type": "async",
+      "value": 44
+    },
+    "callAsyncMultipleSyncWithArgFirstReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgFirstReturn": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncSingleAsyncWithArgCalled1": 42,
+    "callAsyncSingleAsyncWithArg": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleAsyncWithArgCalled1": 42,
+    "callAsyncMultipleAsyncWithArg": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncMultipleAsyncWithArgNoReturnCalled1": 42,
+    "callAsyncMultipleAsyncWithArgNoReturnCalled2": 42,
+    "callAsyncMultipleAsyncWithArgNoReturn": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultipleAsyncWithArgFirstReturnCalled1": 42,
+    "callAsyncMultipleAsyncWithArgFirstReturn": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncMultipleAsyncWithArgLastReturnCalled1": 42,
+    "callAsyncMultipleAsyncWithArgLastReturnCalled2": 42,
+    "callAsyncMultipleAsyncWithArgLastReturn": {
+      "type": "async",
+      "value": 44
+    },
+    "callAsyncSinglePromiseWithArgCalled1": 42,
+    "callAsyncSinglePromiseWithArg": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncSinglePromiseWithUndefinedCalled1": 42,
+    "callAsyncSinglePromiseWithUndefined": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncSinglePromiseWithNullArgCalled1": 42,
+    "callAsyncSinglePromiseWithNullArg": {
+      "type": "async",
+      "value": null
+    },
+    "callAsyncSinglePromiseWithZeroArgCalled1": 42,
+    "callAsyncSinglePromiseWithZeroArg": {
+      "type": "async",
+      "value": 0
+    },
+    "callAsyncSinglePromiseWithEmptyStringArgCalled1": 42,
+    "callAsyncSinglePromiseWithEmptyStringArg": {
+      "type": "async",
+      "value": ""
+    },
+    "callAsyncSinglePromiseWithNullReject": {
+      "type": "async",
+      "error": "Tap function (tapPromise) rejects \\"null\\" value"
+    },
+    "callAsyncSinglePromiseWithUndefinedReject": {
+      "type": "async",
+      "error": "Tap function (tapPromise) rejects \\"undefined\\" value"
+    },
+    "callAsyncSinglePromiseWithZeroReject": {
+      "type": "async",
+      "error": "Tap function (tapPromise) rejects \\"0\\" value"
+    },
+    "callAsyncSinglePromiseWithFalseReject": {
+      "type": "async",
+      "error": "Tap function (tapPromise) rejects \\"false\\" value"
+    },
+    "callAsyncSinglePromiseWithEmptyReject": {
+      "type": "async",
+      "error": "Tap function (tapPromise) rejects \\"\\" value"
+    },
+    "callAsyncMultiplePromiseWithArgCalled1": 42,
+    "callAsyncMultiplePromiseWithArgCalled2": 42,
+    "callAsyncMultiplePromiseWithArg": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncMultiplePromiseWithArgNoReturnCalled1": 42,
+    "callAsyncMultiplePromiseWithArgNoReturnCalled2": 42,
+    "callAsyncMultiplePromiseWithArgNoReturn": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultiplePromiseWithArgFirstReturnCalled1": 42,
+    "callAsyncMultiplePromiseWithArgFirstReturnCalled2": 42,
+    "callAsyncMultiplePromiseWithArgFirstReturn": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncMultiplePromiseWithArgLastReturnCalled1": 42,
+    "callAsyncMultiplePromiseWithArgLastReturnCalled2": 42,
+    "callAsyncMultiplePromiseWithArgLastReturn": {
+      "type": "async",
+      "value": 44
+    },
+    "callAsyncMultipleMixed1WithArgCalled1": 42,
+    "callAsyncMultipleMixed1WithArg": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncMultipleMixed2WithArgCalled1": 42,
+    "callAsyncMultipleMixed2WithArgCalled2": 42,
+    "callAsyncMultipleMixed2WithArg": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncMultipleMixed3WithArgCalled1": 42,
+    "callAsyncMultipleMixed3WithArg": {
+      "type": "async",
+      "value": 43
+    },
+    "callAsyncMultipleSyncErrorCalled1": true,
+    "callAsyncMultipleSyncError": {
+      "type": "async",
+      "error": "Error in sync2"
+    },
+    "callAsyncMultipleAsyncErrorCalled1": true,
+    "callAsyncMultipleAsyncError": {
+      "type": "async",
+      "error": "Error in async2"
+    },
+    "callAsyncMultipleAsyncLateErrorCalled1": true,
+    "callAsyncMultipleAsyncLateErrorCalled3": true,
+    "callAsyncMultipleAsyncLateError": {
+      "type": "async",
+      "error": "Error in async2"
+    },
+    "callAsyncMultipleAsyncLateErrorEarlyResult1Called1": true,
+    "callAsyncMultipleAsyncLateErrorEarlyResult1Called3": true,
+    "callAsyncMultipleAsyncLateErrorEarlyResult1": {
+      "type": "async",
+      "error": "Error in async2"
+    },
+    "callAsyncMultipleAsyncLateErrorEarlyResult2Called1": true,
+    "callAsyncMultipleAsyncLateErrorEarlyResult2Called3": true,
+    "callAsyncMultipleAsyncLateErrorEarlyResult2": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleAsyncEarlyErrorCalled1": true,
+    "callAsyncMultipleAsyncEarlyError": {
+      "type": "async",
+      "error": "Error in async2"
+    },
+    "callAsyncMultiplePromiseErrorCalled1": true,
+    "callAsyncMultiplePromiseErrorCalled3": true,
+    "callAsyncMultiplePromiseError": {
+      "type": "async",
+      "error": "Error in async2"
+    },
+    "callAsyncMultiplePromiseLateErrorCalled1": true,
+    "callAsyncMultiplePromiseLateErrorCalled3": true,
+    "callAsyncMultiplePromiseLateError": {
+      "type": "async",
+      "error": "Error in async2"
+    },
+    "callAsyncMultiplePromiseEarlyErrorCalled1": true,
+    "callAsyncMultiplePromiseEarlyErrorCalled3": true,
+    "callAsyncMultiplePromiseEarlyError": {
+      "type": "async",
+      "error": "Error in async2"
+    },
+    "callAsyncMultipleMixedError1WithArgCalled1": 42,
+    "callAsyncMultipleMixedError1WithArg": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleMixedError2WithArgCalled1": 42,
+    "callAsyncMultipleMixedError2WithArg": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleMixedError3WithArgCalled1": 42,
+    "callAsyncMultipleMixedError3WithArg": {
+      "type": "async",
+      "error": "Error in async"
+    },
+    "callAsyncMultipleMixedLateErrorCalled1": true,
+    "callAsyncMultipleMixedLateErrorCalled2": true,
+    "callAsyncMultipleMixedLateErrorCalled3": true,
+    "callAsyncMultipleMixedLateError": {
+      "type": "async",
+      "error": "Error in async"
+    },
+    "promiseNone": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseNoneWithArg": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseSingleSyncCalled1": true,
+    "promiseSingleSync": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseSingleSyncWithArgCalled1": 42,
+    "promiseSingleSyncWithArg": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseSingleSyncWithArgNoReturnCalled1": 42,
+    "promiseSingleSyncWithArgNoReturn": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultipleSyncCalled1": true,
+    "promiseMultipleSync": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleSyncLastReturnCalled1": true,
+    "promiseMultipleSyncLastReturnCalled2": true,
+    "promiseMultipleSyncLastReturn": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseMultipleSyncNoReturnCalled1": true,
+    "promiseMultipleSyncNoReturnCalled2": true,
+    "promiseMultipleSyncNoReturn": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultipleSyncWithArgCalled1": 42,
+    "promiseMultipleSyncWithArg": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseMultipleSyncWithArgNoReturnCalled1": 42,
+    "promiseMultipleSyncWithArgNoReturnCalled2": 42,
+    "promiseMultipleSyncWithArgNoReturn": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultipleSyncWithArgLastReturnCalled1": 42,
+    "promiseMultipleSyncWithArgLastReturnCalled2": 42,
+    "promiseMultipleSyncWithArgLastReturn": {
+      "type": "promise",
+      "value": 44
+    },
+    "promiseMultipleSyncWithArgFirstReturnCalled1": 42,
+    "promiseMultipleSyncWithArgFirstReturn": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseSingleAsyncWithArgCalled1": 42,
+    "promiseSingleAsyncWithArg": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleAsyncWithArgCalled1": 42,
+    "promiseMultipleAsyncWithArg": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseMultipleAsyncWithArgNoReturnCalled1": 42,
+    "promiseMultipleAsyncWithArgNoReturnCalled2": 42,
+    "promiseMultipleAsyncWithArgNoReturn": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultipleAsyncWithArgFirstReturnCalled1": 42,
+    "promiseMultipleAsyncWithArgFirstReturn": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseMultipleAsyncWithArgLastReturnCalled1": 42,
+    "promiseMultipleAsyncWithArgLastReturnCalled2": 42,
+    "promiseMultipleAsyncWithArgLastReturn": {
+      "type": "promise",
+      "value": 44
+    },
+    "promiseSinglePromiseWithArgCalled1": 42,
+    "promiseSinglePromiseWithArg": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseSinglePromiseWithUndefinedCalled1": 42,
+    "promiseSinglePromiseWithUndefined": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseSinglePromiseWithNullArgCalled1": 42,
+    "promiseSinglePromiseWithNullArg": {
+      "type": "promise",
+      "value": null
+    },
+    "promiseSinglePromiseWithZeroArgCalled1": 42,
+    "promiseSinglePromiseWithZeroArg": {
+      "type": "promise",
+      "value": 0
+    },
+    "promiseSinglePromiseWithEmptyStringArgCalled1": 42,
+    "promiseSinglePromiseWithEmptyStringArg": {
+      "type": "promise",
+      "value": ""
+    },
+    "promiseSinglePromiseWithNullReject": {
+      "type": "promise",
+      "error": "Tap function (tapPromise) rejects \\"null\\" value"
+    },
+    "promiseSinglePromiseWithUndefinedReject": {
+      "type": "promise",
+      "error": "Tap function (tapPromise) rejects \\"undefined\\" value"
+    },
+    "promiseSinglePromiseWithZeroReject": {
+      "type": "promise",
+      "error": "Tap function (tapPromise) rejects \\"0\\" value"
+    },
+    "promiseSinglePromiseWithFalseReject": {
+      "type": "promise",
+      "error": "Tap function (tapPromise) rejects \\"false\\" value"
+    },
+    "promiseSinglePromiseWithEmptyReject": {
+      "type": "promise",
+      "error": "Tap function (tapPromise) rejects \\"\\" value"
+    },
+    "promiseMultiplePromiseWithArgCalled1": 42,
+    "promiseMultiplePromiseWithArgCalled2": 42,
+    "promiseMultiplePromiseWithArg": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseMultiplePromiseWithArgNoReturnCalled1": 42,
+    "promiseMultiplePromiseWithArgNoReturnCalled2": 42,
+    "promiseMultiplePromiseWithArgNoReturn": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultiplePromiseWithArgFirstReturnCalled1": 42,
+    "promiseMultiplePromiseWithArgFirstReturnCalled2": 42,
+    "promiseMultiplePromiseWithArgFirstReturn": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseMultiplePromiseWithArgLastReturnCalled1": 42,
+    "promiseMultiplePromiseWithArgLastReturnCalled2": 42,
+    "promiseMultiplePromiseWithArgLastReturn": {
+      "type": "promise",
+      "value": 44
+    },
+    "promiseMultipleMixed1WithArgCalled1": 42,
+    "promiseMultipleMixed1WithArg": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseMultipleMixed2WithArgCalled1": 42,
+    "promiseMultipleMixed2WithArgCalled2": 42,
+    "promiseMultipleMixed2WithArg": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseMultipleMixed3WithArgCalled1": 42,
+    "promiseMultipleMixed3WithArg": {
+      "type": "promise",
+      "value": 43
+    },
+    "promiseMultipleSyncErrorCalled1": true,
+    "promiseMultipleSyncError": {
+      "type": "promise",
+      "error": "Error in sync2"
+    },
+    "promiseMultipleAsyncErrorCalled1": true,
+    "promiseMultipleAsyncError": {
+      "type": "promise",
+      "error": "Error in async2"
+    },
+    "promiseMultipleAsyncLateErrorCalled1": true,
+    "promiseMultipleAsyncLateErrorCalled3": true,
+    "promiseMultipleAsyncLateError": {
+      "type": "promise",
+      "error": "Error in async2"
+    },
+    "promiseMultipleAsyncLateErrorEarlyResult1Called1": true,
+    "promiseMultipleAsyncLateErrorEarlyResult1Called3": true,
+    "promiseMultipleAsyncLateErrorEarlyResult1": {
+      "type": "promise",
+      "error": "Error in async2"
+    },
+    "promiseMultipleAsyncLateErrorEarlyResult2Called1": true,
+    "promiseMultipleAsyncLateErrorEarlyResult2Called3": true,
+    "promiseMultipleAsyncLateErrorEarlyResult2": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleAsyncEarlyErrorCalled1": true,
+    "promiseMultipleAsyncEarlyError": {
+      "type": "promise",
+      "error": "Error in async2"
+    },
+    "promiseMultiplePromiseErrorCalled1": true,
+    "promiseMultiplePromiseErrorCalled3": true,
+    "promiseMultiplePromiseError": {
+      "type": "promise",
+      "error": "Error in async2"
+    },
+    "promiseMultiplePromiseLateErrorCalled1": true,
+    "promiseMultiplePromiseLateErrorCalled3": true,
+    "promiseMultiplePromiseLateError": {
+      "type": "promise",
+      "error": "Error in async2"
+    },
+    "promiseMultiplePromiseEarlyErrorCalled1": true,
+    "promiseMultiplePromiseEarlyErrorCalled3": true,
+    "promiseMultiplePromiseEarlyError": {
+      "type": "promise",
+      "error": "Error in async2"
+    },
+    "promiseMultipleMixedError1WithArgCalled1": 42,
+    "promiseMultipleMixedError1WithArg": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleMixedError2WithArgCalled1": 42,
+    "promiseMultipleMixedError2WithArg": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleMixedError3WithArgCalled1": 42,
+    "promiseMultipleMixedError3WithArg": {
+      "type": "promise",
+      "error": "Error in async"
+    },
+    "promiseMultipleMixedLateErrorCalled1": true,
+    "promiseMultipleMixedLateErrorCalled2": true,
+    "promiseMultipleMixedLateErrorCalled3": true,
+    "promiseMultipleMixedLateError": {
+      "type": "promise",
+      "error": "Error in async"
+    }
+  },
+  "intercept": {
+    "callAsyncInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncInterceptedTap1": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync"
+    },
+    "callAsyncInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync"
+    },
+    "callAsyncInterceptedResult1": 6,
+    "callAsyncInterceptedResult2": 6,
+    "callAsyncIntercepted": {
+      "type": "async",
+      "value": 6
+    },
+    "callAsyncContextInterceptedCall1": [
+      {
+        "number": 42
+      },
+      1,
+      2,
+      3
+    ],
+    "callAsyncContextInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncContextInterceptedTap1": {
+      "number": 42
+    },
+    "callAsyncContextIntercepted": {
+      "type": "async",
+      "value": 48
+    },
+    "callAsyncUnusedContextInterceptedCall1": [
+      "[undefined]",
+      1,
+      2,
+      3
+    ],
+    "callAsyncUnusedContextInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncUnusedContextInterceptedTap1": "[undefined]",
+    "callAsyncUnusedContextIntercepted": {
+      "type": "async",
+      "value": 6
+    },
+    "promiseInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "promiseInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "promiseInterceptedTap1": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync"
+    },
+    "promiseInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync"
+    },
+    "promiseInterceptedResult1": 6,
+    "promiseInterceptedResult2": 6,
+    "promiseIntercepted": {
+      "type": "promise",
+      "value": 6
+    },
+    "promiseContextInterceptedCall1": [
+      {
+        "number": 42
+      },
+      1,
+      2,
+      3
+    ],
+    "promiseContextInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "promiseContextInterceptedTap1": {
+      "number": 42
+    },
+    "promiseContextIntercepted": {
+      "type": "promise",
+      "value": 48
+    },
+    "promiseUnusedContextInterceptedCall1": [
+      "[undefined]",
+      1,
+      2,
+      3
+    ],
+    "promiseUnusedContextInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "promiseUnusedContextInterceptedTap1": "[undefined]",
+    "promiseUnusedContextIntercepted": {
+      "type": "promise",
+      "value": 6
+    }
+  }
+}
+`;

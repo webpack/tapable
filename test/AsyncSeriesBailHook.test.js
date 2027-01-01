@@ -4,16 +4,19 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it } = require("node:test");
 const AsyncSeriesBailHook = require("../lib/AsyncSeriesBailHook");
-const HookTester = require("./HookTester.test");
+const HookTester = require("./helpers/HookTester");
+const snapshot = require("./helpers/snapshot");
 
 describe("AsyncSeriesBailHook", () => {
-	it("should have to correct behavior", async () => {
+	it("should have to correct behavior", async (t) => {
 		const tester = new HookTester((args) => new AsyncSeriesBailHook(args));
 
 		const result = await tester.run();
 
-		expect(result).toMatchSnapshot();
+		snapshot(t, result);
 	});
 
 	it("should reject when a result interceptor throws after an async tap", async () => {
@@ -27,16 +30,16 @@ describe("AsyncSeriesBailHook", () => {
 			setTimeout(() => callback(null, 42), 1)
 		);
 
-		await expect(hook.promise()).rejects.toThrow("interceptor error");
+		await assert.rejects(() => hook.promise(), /interceptor error/);
 	});
 
-	it("should not crash with many plugins", () => {
+	it("should not crash with many plugins", async () => {
 		const hook = new AsyncSeriesBailHook(["x"]);
 		for (let i = 0; i < 1000; i++) {
 			hook.tap("Test", () => 42);
 		}
 		hook.tapAsync("Test", (x, callback) => callback(null, 42));
 		hook.tapPromise("Test", (_x) => Promise.resolve(42));
-		return expect(hook.promise()).resolves.toBe(42);
+		assert.strictEqual(await hook.promise(), 42);
 	});
 });
