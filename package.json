@@ -44,12 +44,10 @@
     "@changesets/cli": "^3.2.0",
     "@changesets/get-github-info": "^1.0.1",
     "@codspeed/core": "^6.1.1",
-    "@stylistic/eslint-plugin": "^6.1.2",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "eslint-config-webpack": "^5.5.0",
     "prettier": "^3.10.3",
-    "prettier-1": "npm:prettier@^1.19.1",
     "tinybench": "^6.2.6",
     "typescript": "^7.1.2"
   },

@@ -13,9 +13,6 @@ const expectNoSyntaxError = (code) => {
 	new Function("a, b, c", code);
 };
 
-const pretty = (code) =>
-	require("prettier-1").format(code, { filepath: "code.js" });
-
 describe("HookCodeFactory", () => {
 	describe("callTap", () => {
 		const factoryConfigurations = {
@@ -92,7 +89,6 @@ describe("HookCodeFactory", () => {
 						onDone: () => "onDone();\n"
 					});
 					snapshot(t, code);
-					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
@@ -102,7 +98,6 @@ describe("HookCodeFactory", () => {
 						onResult: (result) => `onResult(${result});\n`
 					});
 					snapshot(t, code);
-					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
@@ -112,7 +107,6 @@ describe("HookCodeFactory", () => {
 						onDone: () => "onDone();\n"
 					});
 					snapshot(t, code);
-					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
@@ -122,7 +116,6 @@ describe("HookCodeFactory", () => {
 						onResult: (result) => `onResult(${result});\n`
 					});
 					snapshot(t, code);
-					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
@@ -132,7 +125,6 @@ describe("HookCodeFactory", () => {
 						onDone: () => "onDone();\n"
 					});
 					snapshot(t, code);
-					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
@@ -142,7 +134,6 @@ describe("HookCodeFactory", () => {
 						onResult: (result) => `onResult(${result});\n`
 					});
 					snapshot(t, code);
-					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 			});
@@ -248,7 +239,6 @@ describe("HookCodeFactory", () => {
 						rethrowIfPossible: true
 					});
 					snapshot(t, code);
-					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
@@ -261,7 +251,6 @@ describe("HookCodeFactory", () => {
 						rethrowIfPossible: true
 					});
 					snapshot(t, code);
-					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 
@@ -272,7 +261,6 @@ describe("HookCodeFactory", () => {
 						rethrowIfPossible: true
 					});
 					snapshot(t, code);
-					snapshot(t, pretty(code));
 					expectNoSyntaxError(code);
 				});
 			});
