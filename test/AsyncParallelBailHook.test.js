@@ -4,38 +4,44 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it, mock } = require("node:test");
 const AsyncParallelBailHook = require("../lib/AsyncParallelBailHook");
-const HookTester = require("./HookTester.test");
+const HookTester = require("./helpers/HookTester");
+const { getLastCall } = require("./helpers/mocks");
+const snapshot = require("./helpers/snapshot");
 
 describe("AsyncParallelBailHook", () => {
-	it("should have to correct behavior", async () => {
+	it("should have to correct behavior", async (t) => {
 		const tester = new HookTester((args) => new AsyncParallelBailHook(args));
 
 		const result = await tester.run();
 
-		expect(result).toMatchSnapshot();
-	}, 15000);
+		snapshot(t, result);
+	});
 
 	it("should reject when a sync tap throws a falsy value", async () => {
 		for (const value of [null, undefined, 0, false, ""]) {
 			const hook = new AsyncParallelBailHook();
-			const mock = jest.fn();
+			const mockFn = mock.fn();
 			hook.tap("A", () => {
 				throw value;
 			});
-			hook.tap("B", mock);
+			hook.tap("B", mockFn);
 
-			await expect(hook.promise()).rejects.toThrow(
-				`Tap function (tap) throws "${value}" value`
+			await assert.rejects(
+				() => hook.promise(),
+				(err) =>
+					err.message.includes(`Tap function (tap) throws "${value}" value`)
 			);
-			expect(mock).not.toHaveBeenCalled();
+			assert.strictEqual(mockFn.mock.callCount(), 0);
 		}
 	});
 
 	it("should check each non-bailing result only once", () => {
 		const hook = new AsyncParallelBailHook();
 		for (let i = 0; i < 100; i++) hook.tap(`Plugin${i}`, () => undefined);
-		const callback = jest.fn();
+		const callback = mock.fn();
 		// the first call compiles the hook
 		hook.callAsync(callback);
 
@@ -56,9 +62,9 @@ describe("AsyncParallelBailHook", () => {
 			delete Object.prototype.error;
 		}
 
-		expect(checks).toBe(100);
-		expect(callback).toHaveBeenCalledTimes(2);
-		expect(callback).toHaveBeenLastCalledWith(null);
+		assert.strictEqual(checks, 100);
+		assert.strictEqual(callback.mock.callCount(), 2);
+		assert.deepStrictEqual(getLastCall(callback), [null]);
 	});
 
 	it("should bail with the first result when taps finish out of order", () => {
@@ -68,18 +74,18 @@ describe("AsyncParallelBailHook", () => {
 		for (let i = 0; i < 5; i++) {
 			hook.tapAsync(`Plugin${i}`, (callback) => callbacks.push(callback));
 		}
-		const callback = jest.fn();
+		const callback = mock.fn();
 		hook.callAsync(callback);
 
 		callbacks[1]();
 		callbacks[4](null, "4");
 		callbacks[3](new Error("3"));
 		callbacks[0]();
-		expect(callback).not.toHaveBeenCalled();
+		assert.strictEqual(callback.mock.callCount(), 0);
 		callbacks[2](null, "2");
 
-		expect(callback).toHaveBeenCalledTimes(1);
-		expect(callback).toHaveBeenCalledWith(null, "2");
+		assert.strictEqual(callback.mock.callCount(), 1);
+		assert.deepStrictEqual(getLastCall(callback), [null, "2"]);
 	});
 
 	it("should not change the outcome when a tap calls back twice", () => {
@@ -89,7 +95,7 @@ describe("AsyncParallelBailHook", () => {
 		for (let i = 0; i < 3; i++) {
 			hook.tapAsync(`Plugin${i}`, (callback) => callbacks.push(callback));
 		}
-		const callback = jest.fn();
+		const callback = mock.fn();
 		hook.callAsync(callback);
 
 		callbacks[0]();
@@ -97,11 +103,11 @@ describe("AsyncParallelBailHook", () => {
 		// unsupported, but the slot is checked again as it always was
 		callbacks[0](null, "0");
 
-		expect(callback).toHaveBeenCalledTimes(1);
-		expect(callback).toHaveBeenCalledWith(null, "0");
+		assert.strictEqual(callback.mock.callCount(), 1);
+		assert.deepStrictEqual(getLastCall(callback), [null, "0"]);
 	});
 
-	it("should complete once when a tapAsync throws synchronously while an earlier tap is pending", (done) => {
+	it("should complete once when a tapAsync throws synchronously while an earlier tap is pending", (t, done) => {
 		const hook = new AsyncParallelBailHook([]);
 		hook.tapAsync("first", (callback) =>
 			setTimeout(() => callback(null, "first result"), 1)
@@ -109,13 +115,13 @@ describe("AsyncParallelBailHook", () => {
 		hook.tapAsync("second", () => {
 			throw new Error("sync throw");
 		});
-		const callback = jest.fn();
+		const callback = mock.fn();
 
-		expect(() => hook.callAsync(callback)).not.toThrow();
+		assert.doesNotThrow(() => hook.callAsync(callback));
 
 		setTimeout(() => {
-			expect(callback).toHaveBeenCalledTimes(1);
-			expect(callback).toHaveBeenCalledWith(null, "first result");
+			assert.strictEqual(callback.mock.callCount(), 1);
+			assert.deepStrictEqual(getLastCall(callback), [null, "first result"]);
 			done();
 		}, 20);
 	});

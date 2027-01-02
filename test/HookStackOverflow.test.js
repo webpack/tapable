@@ -1,5 +1,7 @@
 "use strict";
 
+const assert = require("assert");
+const { describe, it } = require("node:test");
 const AsyncSeriesHook = require("../lib/AsyncSeriesHook");
 
 describe("HookStackOverflow", () => {
@@ -12,7 +14,7 @@ describe("HookStackOverflow", () => {
 			hook.tapPromise("TestPlugin", (_a, _b) => Promise.resolve());
 		}
 
-		expect(hook.taps).toBeDefined();
+		assert.notStrictEqual(hook.taps, undefined);
 
 		return hook.promise(1, 2);
 	});

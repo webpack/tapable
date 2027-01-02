@@ -4,6 +4,8 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it } = require("node:test");
 const AsyncParallelHook = require("../lib/AsyncParallelHook");
 const AsyncSeriesHook = require("../lib/AsyncSeriesHook");
 const MultiHookTest = require("../lib/MultiHook");
@@ -23,7 +25,7 @@ describe("MultiHook", () => {
 				}
 			};
 			new MultiHookTest([fakeHook, fakeHook])[name]("options", "fn");
-			expect(calls).toEqual([
+			assert.deepStrictEqual(calls, [
 				{ options: "options", fn: "fn" },
 				{ options: "options", fn: "fn" }
 			]);
@@ -38,7 +40,7 @@ describe("MultiHook", () => {
 			}
 		};
 		new MultiHookTest([fakeHook, fakeHook]).intercept("interceptor");
-		expect(calls).toEqual(["interceptor", "interceptor"]);
+		assert.deepStrictEqual(calls, ["interceptor", "interceptor"]);
 	});
 
 	it("should redirect withOptions", () => {
@@ -57,7 +59,7 @@ describe("MultiHook", () => {
 			"options"
 		);
 		newHook.tap("options", "fn");
-		expect(calls).toEqual([
+		assert.deepStrictEqual(calls, [
 			"options",
 			"options",
 			{ options: "options", fn: "fn" },
@@ -72,10 +74,22 @@ describe("MultiHook", () => {
 		const fakeHook2 = {
 			isUsed: () => false
 		};
-		expect(new MultiHookTest([fakeHook1, fakeHook1]).isUsed()).toBe(true);
-		expect(new MultiHookTest([fakeHook1, fakeHook2]).isUsed()).toBe(true);
-		expect(new MultiHookTest([fakeHook2, fakeHook1]).isUsed()).toBe(true);
-		expect(new MultiHookTest([fakeHook2, fakeHook2]).isUsed()).toBe(false);
+		assert.strictEqual(
+			new MultiHookTest([fakeHook1, fakeHook1]).isUsed(),
+			true
+		);
+		assert.strictEqual(
+			new MultiHookTest([fakeHook1, fakeHook2]).isUsed(),
+			true
+		);
+		assert.strictEqual(
+			new MultiHookTest([fakeHook2, fakeHook1]).isUsed(),
+			true
+		);
+		assert.strictEqual(
+			new MultiHookTest([fakeHook2, fakeHook2]).isUsed(),
+			false
+		);
 	});
 
 	describe("with sync and async hooks", () => {
@@ -88,7 +102,7 @@ describe("MultiHook", () => {
 			});
 			sync.call(1);
 			await async.promise(2);
-			expect(calls).toEqual([1, 2]);
+			assert.deepStrictEqual(calls, [1, 2]);
 		});
 
 		it("should forward intercept to every hook", () => {
@@ -96,8 +110,8 @@ describe("MultiHook", () => {
 			const async = new AsyncParallelHook();
 			const interceptor = { call: () => {} };
 			new MultiHookTest([sync, async]).intercept(interceptor);
-			expect(sync.interceptors).toHaveLength(1);
-			expect(async.interceptors).toHaveLength(1);
+			assert.strictEqual(sync.interceptors.length, 1);
+			assert.strictEqual(async.interceptors.length, 1);
 		});
 
 		for (const SyncType of [
@@ -115,12 +129,16 @@ describe("MultiHook", () => {
 					const registered = [];
 					async.intercept({ register: (tap) => registered.push(tap.name) });
 					const multi = new MultiHookTest([async, sync], "anyBuild");
-					expect(() => multi[method]("A", () => {})).toThrow(
-						`${method} is not supported on a ${SyncType.name} (hook 1 "progress" of MultiHook "anyBuild"); no hook was tapped`
+					assert.throws(
+						() => multi[method]("A", () => {}),
+						(err) =>
+							err.message.includes(
+								`${method} is not supported on a ${SyncType.name} (hook 1 "progress" of MultiHook "anyBuild"); no hook was tapped`
+							)
 					);
-					expect(async.taps).toEqual([]);
-					expect(sync.taps).toEqual([]);
-					expect(registered).toEqual([]);
+					assert.deepStrictEqual(async.taps, []);
+					assert.deepStrictEqual(sync.taps, []);
+					assert.deepStrictEqual(registered, []);
 				});
 			}
 		}
@@ -129,16 +147,24 @@ describe("MultiHook", () => {
 			const async = new AsyncSeriesHook();
 			const sync = new SyncHook();
 			const late = new MultiHookTest([async, sync]).withOptions({ stage: 10 });
-			expect(() => late.tapPromise("A", async () => {})).toThrow(
-				"tapPromise is not supported on a SyncHook (hook 1 of MultiHook); no hook was tapped"
+			assert.throws(
+				() => late.tapPromise("A", async () => {}),
+				/tapPromise is not supported on a SyncHook \(hook 1 of MultiHook\); no hook was tapped/
 			);
-			expect(() => late.withOptions({}).tapAsync("A", () => {})).toThrow(
-				"tapAsync is not supported on a SyncHook"
+			assert.throws(
+				() => late.withOptions({}).tapAsync("A", () => {}),
+				/tapAsync is not supported on a SyncHook/
 			);
-			expect(async.taps).toEqual([]);
+			assert.deepStrictEqual(async.taps, []);
 			late.tap("B", () => {});
-			expect(async.taps.map((tap) => tap.stage)).toEqual([10]);
-			expect(sync.taps.map((tap) => tap.stage)).toEqual([10]);
+			assert.deepStrictEqual(
+				async.taps.map((tap) => tap.stage),
+				[10]
+			);
+			assert.deepStrictEqual(
+				sync.taps.map((tap) => tap.stage),
+				[10]
+			);
 		});
 
 		it("should still tapPromise and tapAsync when every hook is async", async () => {
@@ -157,8 +183,11 @@ describe("MultiHook", () => {
 			});
 			await series.promise(1);
 			await parallel.promise(2);
-			expect(calls).toEqual(["P1", "C1", "P2", "C2"]);
-			expect(series.taps.map((tap) => tap.stage)).toEqual([1, 1]);
+			assert.deepStrictEqual(calls, ["P1", "C1", "P2", "C2"]);
+			assert.deepStrictEqual(
+				series.taps.map((tap) => tap.stage),
+				[1, 1]
+			);
 		});
 
 		it("should tap no hook when a nested MultiHook holds a sync hook", () => {
@@ -167,22 +196,34 @@ describe("MultiHook", () => {
 			const inner = new MultiHookTest([sync], "inner");
 			const multi = new MultiHookTest([async, inner], "outer");
 			for (const method of ["tapAsync", "tapPromise"]) {
-				expect(() => multi[method]("A", () => {})).toThrow(
-					`${method} is not supported on a SyncHook (hook 0 "progress" of MultiHook "inner") (hook 1 "inner" of MultiHook "outer"); no hook was tapped`
+				assert.throws(
+					() => multi[method]("A", () => {}),
+					(err) =>
+						err.message.includes(
+							`${method} is not supported on a SyncHook (hook 0 "progress" of MultiHook "inner") (hook 1 "inner" of MultiHook "outer"); no hook was tapped`
+						)
 				);
-				expect(() => multi.withOptions({})[method]("A", () => {})).toThrow(
-					`${method} is not supported on a SyncHook`
+				assert.throws(
+					() => multi.withOptions({})[method]("A", () => {}),
+					(err) =>
+						err.message.includes(`${method} is not supported on a SyncHook`)
 				);
 			}
-			expect(async.taps).toEqual([]);
+			assert.deepStrictEqual(async.taps, []);
 
 			const nestedAsync = new AsyncSeriesHook();
 			new MultiHookTest([async, new MultiHookTest([nestedAsync])]).tapPromise(
 				"B",
 				async () => {}
 			);
-			expect(async.taps.map((tap) => tap.name)).toEqual(["B"]);
-			expect(nestedAsync.taps.map((tap) => tap.name)).toEqual(["B"]);
+			assert.deepStrictEqual(
+				async.taps.map((tap) => tap.name),
+				["B"]
+			);
+			assert.deepStrictEqual(
+				nestedAsync.taps.map((tap) => tap.name),
+				["B"]
+			);
 		});
 
 		it("should tap no hook when the sync hook comes from another copy of tapable", () => {
@@ -215,24 +256,28 @@ describe("MultiHook", () => {
 				}
 			};
 			const async = new AsyncSeriesHook();
-			expect(() =>
-				new MultiHookTest([async, otherSync], "outer").tapPromise(
-					"A",
-					async () => {}
-				)
-			).toThrow(
-				'tapPromise is not supported on a SyncHook (hook 1 "progress" of MultiHook "outer"); no hook was tapped'
+			assert.throws(
+				() =>
+					new MultiHookTest([async, otherSync], "outer").tapPromise(
+						"A",
+						async () => {}
+					),
+				/tapPromise is not supported on a SyncHook \(hook 1 "progress" of MultiHook "outer"\); no hook was tapped/
 			);
-			expect(() =>
-				new MultiHookTest([async, otherGroup], "outer").tapAsync("A", () => {})
-			).toThrow(
-				'tapAsync is not supported on a SyncHook (hook 0 "progress" of MultiHook "other") (hook 1 "other" of MultiHook "outer"); no hook was tapped'
+			assert.throws(
+				() =>
+					new MultiHookTest([async, otherGroup], "outer").tapAsync(
+						"A",
+						() => {}
+					),
+				/tapAsync is not supported on a SyncHook \(hook 0 "progress" of MultiHook "other"\) \(hook 1 "other" of MultiHook "outer"\); no hook was tapped/
 			);
-			expect(async.taps).toEqual([]);
+			assert.deepStrictEqual(async.taps, []);
 
 			// The marks this copy puts on its own sync hooks are the shared ones.
 			const sync = new SyncHook();
-			expect(sync.tapPromise[Symbol.for("tapable.unsupportedTap")]).toBe(
+			assert.strictEqual(
+				sync.tapPromise[Symbol.for("tapable.unsupportedTap")],
 				"tapPromise is not supported on a SyncHook"
 			);
 		});
@@ -243,10 +288,11 @@ describe("MultiHook", () => {
 				tapPromise: (options) => calls.push(options)
 			};
 			const multi = new MultiHookTest([fakeHook, { tap: () => {} }]);
-			expect(() => multi.tapPromise("A", async () => {})).toThrow(
-				"tapPromise is not a function (hook 1 of MultiHook); no hook was tapped"
+			assert.throws(
+				() => multi.tapPromise("A", async () => {}),
+				/tapPromise is not a function \(hook 1 of MultiHook\); no hook was tapped/
 			);
-			expect(calls).toEqual([]);
+			assert.deepStrictEqual(calls, []);
 		});
 	});
 });

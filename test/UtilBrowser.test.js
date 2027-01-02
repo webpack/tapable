@@ -3,33 +3,38 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it, mock } = require("node:test");
 const utilBrowserTest = require("../lib/util-browser");
+const { getLastCall } = require("./helpers/mocks");
 
 describe("util-browser", () => {
 	it("should warn only once and forward arguments", () => {
-		const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
-		const inner = jest.fn((...args) => args.reduce((a, b) => a + b, 0));
+		const warn = mock.method(console, "warn", () => {});
+		const inner = mock.fn((...args) => args.reduce((a, b) => a + b, 0));
 		const wrapped = utilBrowserTest.deprecate(inner, "do not use");
 
-		expect(wrapped(1, 2, 3)).toBe(6);
-		expect(wrapped(4, 5)).toBe(9);
+		assert.strictEqual(wrapped(1, 2, 3), 6);
+		assert.strictEqual(wrapped(4, 5), 9);
 
-		expect(inner).toHaveBeenCalledTimes(2);
-		expect(warn).toHaveBeenCalledTimes(1);
-		expect(warn).toHaveBeenCalledWith("DeprecationWarning: do not use");
+		assert.strictEqual(inner.mock.callCount(), 2);
+		assert.strictEqual(warn.mock.callCount(), 1);
+		assert.deepStrictEqual(getLastCall(warn), [
+			"DeprecationWarning: do not use"
+		]);
 
-		warn.mockRestore();
+		warn.mock.restore();
 	});
 
 	it("should preserve `this` when invoked as a method", () => {
-		const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+		const warn = mock.method(console, "warn", () => {});
 		const obj = {
 			value: 42,
 			run: utilBrowserTest.deprecate(function run() {
 				return this.value;
 			}, "method deprecated")
 		};
-		expect(obj.run()).toBe(42);
-		warn.mockRestore();
+		assert.strictEqual(obj.run(), 42);
+		warn.mock.restore();
 	});
 });

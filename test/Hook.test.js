@@ -4,6 +4,8 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it } = require("node:test");
 const AsyncParallelBailHook = require("../lib/AsyncParallelBailHook");
 const AsyncParallelHook = require("../lib/AsyncParallelHook");
 const AsyncSeriesBailHook = require("../lib/AsyncSeriesBailHook");
@@ -19,24 +21,30 @@ const SyncWaterfallHook = require("../lib/SyncWaterfallHook");
 describe("Hook", () => {
 	it("should throw when compile is not overridden", () => {
 		const hook = new HookTest(["arg"]);
-		expect(() =>
-			hook.compile({ taps: [], interceptors: [], args: [], type: "sync" })
-		).toThrow(/Abstract: should be overridden/);
+		assert.throws(
+			() =>
+				hook.compile({ taps: [], interceptors: [], args: [], type: "sync" }),
+			/Abstract: should be overridden/
+		);
 	});
 
 	it("should throw when tap options are not a string or object", () => {
 		const hook = new SyncHook();
-		expect(() => hook.tap(42, () => {})).toThrow(
-			new Error("Invalid tap options")
+		assert.throws(
+			() => hook.tap(42, () => {}),
+			(err) => err.message === "Invalid tap options"
 		);
-		expect(() => hook.tap(null, () => {})).toThrow(
-			new Error("Invalid tap options")
+		assert.throws(
+			() => hook.tap(null, () => {}),
+			(err) => err.message === "Invalid tap options"
 		);
-		expect(() => hook.tap(undefined, () => {})).toThrow(
-			new Error("Invalid tap options")
+		assert.throws(
+			() => hook.tap(undefined, () => {}),
+			(err) => err.message === "Invalid tap options"
 		);
-		expect(() => hook.tap(true, () => {})).toThrow(
-			new Error("Invalid tap options")
+		assert.throws(
+			() => hook.tap(true, () => {}),
+			(err) => err.message === "Invalid tap options"
 		);
 	});
 
@@ -44,8 +52,8 @@ describe("Hook", () => {
 		const hook = new SyncHook(["a"], "myHook");
 		const wrapped = hook.withOptions({ stage: 10 });
 
-		expect(wrapped.name).toBe("myHook");
-		expect(wrapped.isUsed()).toBe(false);
+		assert.strictEqual(wrapped.name, "myHook");
+		assert.strictEqual(wrapped.isUsed(), false);
 
 		const interceptorCalls = [];
 		wrapped.intercept({ call: (x) => interceptorCalls.push(x) });
@@ -54,14 +62,14 @@ describe("Hook", () => {
 		wrapped.tap("A", (x) => calls.push(["A", x]));
 		wrapped.tap({ name: "B" }, (x) => calls.push(["B", x]));
 
-		expect(wrapped.isUsed()).toBe(true);
+		assert.strictEqual(wrapped.isUsed(), true);
 
 		hook.call(1);
-		expect(calls).toEqual([
+		assert.deepStrictEqual(calls, [
 			["A", 1],
 			["B", 1]
 		]);
-		expect(interceptorCalls).toEqual([1]);
+		assert.deepStrictEqual(interceptorCalls, [1]);
 	});
 
 	it("should not expose taps/interceptors on the withOptions wrapper", () => {
@@ -71,25 +79,25 @@ describe("Hook", () => {
 		wrapped.tap("A", () => {});
 		wrapped.intercept({});
 
-		expect(hook.taps).toHaveLength(1);
-		expect(hook.interceptors).toHaveLength(1);
-		expect(wrapped.taps).toBeUndefined();
-		expect(wrapped.interceptors).toBeUndefined();
+		assert.strictEqual(hook.taps.length, 1);
+		assert.strictEqual(hook.interceptors.length, 1);
+		assert.strictEqual(wrapped.taps, undefined);
+		assert.strictEqual(wrapped.interceptors, undefined);
 	});
 
 	it("should allow nested withOptions to merge options", () => {
 		const hook = new SyncHook();
 		const nested = hook.withOptions({ stage: -5 }).withOptions({ before: "Z" });
 		nested.tap("A", () => {});
-		expect(hook.taps[0].stage).toBe(-5);
-		expect(hook.taps[0].before).toBe("Z");
+		assert.strictEqual(hook.taps[0].stage, -5);
+		assert.strictEqual(hook.taps[0].before, "Z");
 	});
 
 	it("should keep the tap options unchanged when an interceptor's register returns undefined", () => {
 		const hook = new SyncHook();
 		hook.intercept({ register: () => undefined });
 		hook.tap("A", () => {});
-		expect(hook.taps[0].name).toBe("A");
+		assert.strictEqual(hook.taps[0].name, "A");
 	});
 
 	it("should keep existing taps when an interceptor's register returns undefined", () => {
@@ -97,9 +105,9 @@ describe("Hook", () => {
 		const calls = [];
 		hook.tap("A", () => calls.push("A"));
 		hook.intercept({ register: () => undefined });
-		expect(hook.taps[0].name).toBe("A");
+		assert.strictEqual(hook.taps[0].name, "A");
 		hook.call();
-		expect(calls).toEqual(["A"]);
+		assert.deepStrictEqual(calls, ["A"]);
 	});
 
 	it("should call an interceptor's register with the same this for existing and later taps", () => {
@@ -114,7 +122,10 @@ describe("Hook", () => {
 		});
 		hook.tap("C", () => {});
 		hook.tap("D", () => {});
-		expect(hook.taps.map((tap) => tap.id)).toEqual([1, 2, 3, 4]);
+		assert.deepStrictEqual(
+			hook.taps.map((tap) => tap.id),
+			[1, 2, 3, 4]
+		);
 	});
 
 	it("should call register of an interceptor added during register for the tap being registered", () => {
@@ -145,8 +156,8 @@ describe("Hook", () => {
 		hook.tap("B", () => {});
 		hook.tap("C", () => {});
 		hook.call();
-		expect(registered).toEqual(["A", "B", "C"]);
-		expect(wrapped).toEqual(["A", "B", "C"]);
+		assert.deepStrictEqual(registered, ["A", "B", "C"]);
+		assert.deepStrictEqual(wrapped, ["A", "B", "C"]);
 	});
 
 	it("should call the current taps through a reference to call saved before they changed", () => {
@@ -163,7 +174,7 @@ describe("Hook", () => {
 		hook.call(4);
 		saved(5);
 
-		expect(calls).toEqual([
+		assert.deepStrictEqual(calls, [
 			"A 1",
 			"A 2",
 			"B 2",
@@ -191,7 +202,7 @@ describe("Hook", () => {
 		// `hook.call` is read before `tapAndGetArgument()` is evaluated
 		hook.call(tapAndGetArgument());
 
-		expect(calls).toEqual(["A 1", "A 2", "B 2"]);
+		assert.deepStrictEqual(calls, ["A 1", "A 2", "B 2"]);
 	});
 
 	it("should not call a tap as another type through saved references to callAsync and promise", async () => {
@@ -220,7 +231,7 @@ describe("Hook", () => {
 		});
 		await savedPromise(6);
 
-		expect(calls).toEqual([
+		assert.deepStrictEqual(calls, [
 			"A 1",
 			"A 2",
 			"B 3",
@@ -269,29 +280,30 @@ describe("Hook", () => {
 				});
 
 				hook.callAsync(1, () => {});
-				expect(executed).toEqual(["A", "B"]);
-				expect(announced).toEqual(executed);
+				assert.deepStrictEqual(executed, ["A", "B"]);
+				assert.deepStrictEqual(announced, executed);
 
 				// The next call is recompiled and includes the added tap.
 				announced.length = 0;
 				executed.length = 0;
 				hook.callAsync(1, () => {});
-				expect(executed).toEqual(["Added", "A", "B"]);
-				expect(announced).toEqual(executed);
+				assert.deepStrictEqual(executed, ["Added", "A", "B"]);
+				assert.deepStrictEqual(announced, executed);
 			}
 		}
 	});
 
 	it("should throw when options.name is missing entirely on an object tap", () => {
 		const hook = new SyncHook();
-		expect(() => hook.tap({}, () => {})).toThrow(
-			new Error("Missing name for tap")
+		assert.throws(
+			() => hook.tap({}, () => {}),
+			(err) => err.message === "Missing name for tap"
 		);
 	});
 
 	it("should accept the optional hook name argument in the Hook constructor", () => {
 		const hook = new SyncHook(["a"], "namedHook");
-		expect(hook.name).toBe("namedHook");
+		assert.strictEqual(hook.name, "namedHook");
 	});
 
 	it("should allow to insert hooks before others and in stages", () => {
@@ -309,7 +321,7 @@ describe("Hook", () => {
 
 		calls.length = 0;
 		hook.call();
-		expect(calls).toEqual(["B", "A"]);
+		assert.deepStrictEqual(calls, ["B", "A"]);
 
 		hook.tap(
 			{
@@ -321,7 +333,7 @@ describe("Hook", () => {
 
 		calls.length = 0;
 		hook.call();
-		expect(calls).toEqual(["C", "B", "A"]);
+		assert.deepStrictEqual(calls, ["C", "B", "A"]);
 
 		hook.tap(
 			{
@@ -333,7 +345,7 @@ describe("Hook", () => {
 
 		calls.length = 0;
 		hook.call();
-		expect(calls).toEqual(["C", "D", "B", "A"]);
+		assert.deepStrictEqual(calls, ["C", "D", "B", "A"]);
 
 		hook.tap(
 			{
@@ -352,7 +364,7 @@ describe("Hook", () => {
 
 		calls.length = 0;
 		hook.call();
-		expect(calls).toEqual(["E", "F", "C", "D", "B", "A"]);
+		assert.deepStrictEqual(calls, ["E", "F", "C", "D", "B", "A"]);
 	});
 
 	it("should work with `withOptions`", () => {
@@ -376,22 +388,26 @@ describe("Hook", () => {
 
 		calls.length = 0;
 		hook.call();
-		expect(calls).toEqual(["A", "B"]);
+		assert.deepStrictEqual(calls, ["A", "B"]);
 	});
 
 	it("should throw without a valid name", () => {
 		const hook = new SyncHook();
-		expect(() => hook.tap("", () => {})).toThrow(
-			new Error("Missing name for tap")
+		assert.throws(
+			() => hook.tap("", () => {}),
+			(err) => err.message === "Missing name for tap"
 		);
-		expect(() => hook.tap(" ", () => {})).toThrow(
-			new Error("Missing name for tap")
+		assert.throws(
+			() => hook.tap(" ", () => {}),
+			(err) => err.message === "Missing name for tap"
 		);
-		expect(() => hook.tap({ name: "" }, () => {})).toThrow(
-			new Error("Missing name for tap")
+		assert.throws(
+			() => hook.tap({ name: "" }, () => {}),
+			(err) => err.message === "Missing name for tap"
 		);
-		expect(() => hook.tap({ name: " " }, () => {})).toThrow(
-			new Error("Missing name for tap")
+		assert.throws(
+			() => hook.tap({ name: " " }, () => {}),
+			(err) => err.message === "Missing name for tap"
 		);
 	});
 
@@ -402,14 +418,17 @@ describe("Hook", () => {
 
 		// Options with a key besides `name` go through the slow path, which
 		// must put the trimmed name on its own copy of the options.
-		expect(() => hook.tap(frozen, () => {})).not.toThrow();
+		assert.doesNotThrow(() => hook.tap(frozen, () => {}));
 		hook.tap(padded, () => {});
 
-		expect(hook.taps.map((tap) => [tap.name, tap.stage])).toEqual([
-			["A", 10],
-			["B", 20]
-		]);
-		expect(padded).toEqual({ name: " B ", stage: 20 });
+		assert.deepStrictEqual(
+			hook.taps.map((tap) => [tap.name, tap.stage]),
+			[
+				["A", 10],
+				["B", 20]
+			]
+		);
+		assert.deepStrictEqual(padded, { name: " B ", stage: 20 });
 	});
 
 	it("should preserve custom tap options (e.g. webpack's `additionalAssets`) on the tap descriptor", () => {
@@ -423,10 +442,10 @@ describe("Hook", () => {
 		// slow path - also checked for completeness.
 		hook.tap({ name: "B", stage: 10, extra: "value" }, () => {});
 
-		expect(hook.taps[0].name).toBe("A");
-		expect(hook.taps[0].additionalAssets).toBe(true);
-		expect(hook.taps[1].name).toBe("B");
-		expect(hook.taps[1].extra).toBe("value");
+		assert.strictEqual(hook.taps[0].name, "A");
+		assert.strictEqual(hook.taps[0].additionalAssets, true);
+		assert.strictEqual(hook.taps[1].name, "B");
+		assert.strictEqual(hook.taps[1].extra, "value");
 	});
 
 	it("should preserve symbol-keyed custom tap options on the tap descriptor", () => {
@@ -449,13 +468,15 @@ describe("Hook", () => {
 		// Options merged by `withOptions` go through the same path.
 		hook.withOptions({ [custom]: "value" }).tap("C", () => {});
 
-		expect(hook.taps.map((tap) => tap.name)).toEqual(["A", "C", "B"]);
-		expect(hook.taps.map((tap) => tap[custom])).toEqual([
-			"value",
-			"value",
-			"value"
-		]);
-		expect(registered).toEqual(["value", "value", "value"]);
+		assert.deepStrictEqual(
+			hook.taps.map((tap) => tap.name),
+			["A", "C", "B"]
+		);
+		assert.deepStrictEqual(
+			hook.taps.map((tap) => tap[custom]),
+			["value", "value", "value"]
+		);
+		assert.deepStrictEqual(registered, ["value", "value", "value"]);
 	});
 
 	describe("instance shape (V8 hidden-class layout)", () => {
@@ -500,7 +521,7 @@ describe("Hook", () => {
 		it("hook.prototype has a null prototype", () => {
 			// `Object.setPrototypeOf(Hook.prototype, null)` keeps property
 			// lookup at one hop and protects against prototype pollution.
-			expect(Object.getPrototypeOf(HookTest.prototype)).toBeNull();
+			assert.strictEqual(Object.getPrototypeOf(HookTest.prototype), null);
 		});
 
 		it("makes compile/tap/tapAsync/tapPromise own properties on every Hook instance", () => {
@@ -508,10 +529,20 @@ describe("Hook", () => {
 			// Self-assignments in the constructor must produce own props,
 			// not inherited ones - otherwise subclass overwrites would
 			// trigger a hidden-class transition on every instance.
-			expect(Object.prototype.hasOwnProperty.call(hook, "compile")).toBe(true);
-			expect(Object.prototype.hasOwnProperty.call(hook, "tap")).toBe(true);
-			expect(Object.prototype.hasOwnProperty.call(hook, "tapAsync")).toBe(true);
-			expect(Object.prototype.hasOwnProperty.call(hook, "tapPromise")).toBe(
+			assert.strictEqual(
+				Object.prototype.hasOwnProperty.call(hook, "compile"),
+				true
+			);
+			assert.strictEqual(
+				Object.prototype.hasOwnProperty.call(hook, "tap"),
+				true
+			);
+			assert.strictEqual(
+				Object.prototype.hasOwnProperty.call(hook, "tapAsync"),
+				true
+			);
+			assert.strictEqual(
+				Object.prototype.hasOwnProperty.call(hook, "tapPromise"),
 				true
 			);
 		});
@@ -529,13 +560,16 @@ describe("Hook", () => {
 				"_promise",
 				"promise"
 			]) {
-				expect(Object.prototype.hasOwnProperty.call(hook, key)).toBe(true);
+				assert.strictEqual(
+					Object.prototype.hasOwnProperty.call(hook, key),
+					true
+				);
 			}
 		});
 
 		it("preserves the own-property insertion order on a base Hook", () => {
 			const hook = new HookTest(["arg"]);
-			expect(Object.keys(hook)).toEqual(baseOwnKeys);
+			assert.deepStrictEqual(Object.keys(hook), baseOwnKeys);
 		});
 
 		it("preserves the same own-property layout across every Hook subclass", () => {
@@ -559,7 +593,7 @@ describe("Hook", () => {
 			];
 
 			for (const hook of subclasses) {
-				expect(Object.keys(hook)).toEqual(subclassOwnKeys);
+				assert.deepStrictEqual(Object.keys(hook), subclassOwnKeys);
 			}
 		});
 
@@ -574,7 +608,7 @@ describe("Hook", () => {
 			hook.tap("A", () => {});
 			hook.call(1);
 
-			expect(Object.keys(hook)).toEqual(subclassOwnKeys);
+			assert.deepStrictEqual(Object.keys(hook), subclassOwnKeys);
 		});
 
 		it("keeps Async* hooks in the same layout even with call/_call set to undefined", () => {
@@ -583,10 +617,16 @@ describe("Hook", () => {
 			// own properties (just holding `undefined`) so the hidden class
 			// matches the rest of the family.
 			const hook = new AsyncSeriesHook(["arg"]);
-			expect(Object.prototype.hasOwnProperty.call(hook, "call")).toBe(true);
-			expect(Object.prototype.hasOwnProperty.call(hook, "_call")).toBe(true);
-			expect(hook.call).toBeUndefined();
-			expect(hook._call).toBeUndefined();
+			assert.strictEqual(
+				Object.prototype.hasOwnProperty.call(hook, "call"),
+				true
+			);
+			assert.strictEqual(
+				Object.prototype.hasOwnProperty.call(hook, "_call"),
+				true
+			);
+			assert.strictEqual(hook.call, undefined);
+			assert.strictEqual(hook._call, undefined);
 		});
 	});
 
@@ -615,17 +655,17 @@ describe("Hook", () => {
 				? [null, "value"]
 				: [null];
 
-			expect(await callAsync()).toStrictEqual(expected);
+			assert.deepStrictEqual(await callAsync(), expected);
 
 			hook.tap("sync", () => {});
 
-			expect(await callAsync()).toStrictEqual(expected);
+			assert.deepStrictEqual(await callAsync(), expected);
 
 			if (HookClass.name.startsWith("Async")) {
 				hook.tapAsync("async", (arg, callback) => callback());
 				hook.tapPromise("promise", () => Promise.resolve());
 
-				expect(await callAsync()).toStrictEqual(expected);
+				assert.deepStrictEqual(await callAsync(), expected);
 			}
 		}
 	});
@@ -649,7 +689,8 @@ describe("Hook", () => {
 				const hook = new HookClass(["arg"]);
 
 				for (const OtherClass of classes) {
-					expect(hook instanceof OtherClass).toBe(
+					assert.strictEqual(
+						hook instanceof OtherClass,
 						OtherClass === HookClass ||
 							(OtherClass === SyncHook && syncSubclasses.includes(HookClass))
 					);
@@ -659,8 +700,8 @@ describe("Hook", () => {
 
 		it("should treat the other sync hooks as subclasses of SyncHook", () => {
 			for (const HookClass of syncSubclasses) {
-				expect(new HookClass(["arg"]) instanceof SyncHook).toBe(true);
-				expect(new SyncHook(["arg"]) instanceof HookClass).toBe(false);
+				assert.strictEqual(new HookClass(["arg"]) instanceof SyncHook, true);
+				assert.strictEqual(new SyncHook(["arg"]) instanceof HookClass, false);
 			}
 		});
 
@@ -679,7 +720,7 @@ describe("Hook", () => {
 
 			for (const HookClass of classes) {
 				for (const value of values) {
-					expect(value instanceof HookClass).toBe(false);
+					assert.strictEqual(value instanceof HookClass, false);
 				}
 			}
 		});
@@ -688,19 +729,20 @@ describe("Hook", () => {
 			for (const HookClass of classes) {
 				class NamedHook extends HookClass {}
 
-				expect(new HookClass(["arg"]) instanceof NamedHook).toBe(false);
-				expect({} instanceof NamedHook).toBe(false);
+				assert.strictEqual(new HookClass(["arg"]) instanceof NamedHook, false);
+				assert.strictEqual({} instanceof NamedHook, false);
 
 				const hook = new NamedHook(["arg"]);
-				expect(hook instanceof NamedHook).toBe(true);
-				expect(hook instanceof HookClass).toBe(true);
-				expect(hook instanceof HookTest).toBe(true);
-				expect(hook instanceof SyncHook).toBe(
+				assert.strictEqual(hook instanceof NamedHook, true);
+				assert.strictEqual(hook instanceof HookClass, true);
+				assert.strictEqual(hook instanceof HookTest, true);
+				assert.strictEqual(
+					hook instanceof SyncHook,
 					HookClass === SyncHook || syncSubclasses.includes(HookClass)
 				);
 				for (const OtherClass of classes) {
 					if (OtherClass === HookClass || OtherClass === SyncHook) continue;
-					expect(hook instanceof OtherClass).toBe(false);
+					assert.strictEqual(hook instanceof OtherClass, false);
 				}
 			}
 		});
@@ -723,17 +765,18 @@ describe("Hook", () => {
 		it("should keep plain hooks on the shared prototype", () => {
 			for (const HookClass of classes) {
 				class NamedHook extends HookClass {}
-				expect(new NamedHook(["arg"]).constructor).toBe(NamedHook);
+				assert.strictEqual(new NamedHook(["arg"]).constructor, NamedHook);
 				const hook = new HookClass(["arg"]);
-				expect(Object.getPrototypeOf(hook)).toBe(HookTest.prototype);
-				expect(hook.constructor).toBe(HookClass);
+				assert.strictEqual(Object.getPrototypeOf(hook), HookTest.prototype);
+				assert.strictEqual(hook.constructor, HookClass);
 			}
 		});
 
 		it("should give a subclass instance the same own properties as a plain hook", () => {
 			for (const HookClass of classes) {
 				class NamedHook extends HookClass {}
-				expect(Object.keys(new NamedHook(["arg"]))).toEqual(
+				assert.deepStrictEqual(
+					Object.keys(new NamedHook(["arg"])),
 					Object.keys(new HookClass(["arg"]))
 				);
 			}
@@ -763,12 +806,13 @@ describe("Hook", () => {
 			hook.tap("A", (a) => calls.push(`A${a}`));
 			hook.withOptions({ stage: -1 }).tap("B", (a) => calls.push(`B${a}`));
 			hook.call(1);
-			expect(hook.name).toBe("recording");
-			expect(hook.recorded).toEqual(["A", "B"]);
-			expect(hook.names()).toEqual(["B", "A"]);
-			expect(calls).toEqual(["B1", "A1"]);
-			expect(() => hook.tapPromise("C", async () => {})).toThrow(
-				"tapPromise is not supported on a SyncHook"
+			assert.strictEqual(hook.name, "recording");
+			assert.deepStrictEqual(hook.recorded, ["A", "B"]);
+			assert.deepStrictEqual(hook.names(), ["B", "A"]);
+			assert.deepStrictEqual(calls, ["B1", "A1"]);
+			assert.throws(
+				() => hook.tapPromise("C", async () => {}),
+				/tapPromise is not supported on a SyncHook/
 			);
 		});
 
@@ -783,22 +827,25 @@ describe("Hook", () => {
 			const hook = new Pipeline(["value"]);
 			hook.tapPromise("double", async (value) => value * 2);
 			hook.tap("inc", (value) => value + 1);
-			expect(hook.call).toBeUndefined();
-			expect(await hook.promise(3)).toBe(7);
-			expect(hook.compiled).toBe(1);
-			expect(() => new Pipeline([])).toThrow(
-				"Waterfall hooks must have at least one argument"
+			assert.strictEqual(hook.call, undefined);
+			assert.strictEqual(await hook.promise(3), 7);
+			assert.strictEqual(hook.compiled, 1);
+			assert.throws(
+				() => new Pipeline([]),
+				/Waterfall hooks must have at least one argument/
 			);
 		});
 
 		it("should let a sync subclass reject async taps like its hook type", () => {
 			class Checked extends SyncBailHook {}
-			expect(() => new Checked().tapAsync("A", () => {})).toThrow(
-				"tapAsync is not supported on a SyncBailHook"
+			assert.throws(
+				() => new Checked().tapAsync("A", () => {}),
+				/tapAsync is not supported on a SyncBailHook/
 			);
-			expect(() =>
-				Checked.prototype.tapPromise.call(new Checked(), "A", () => {})
-			).toThrow("tapPromise is not supported on a SyncBailHook");
+			assert.throws(
+				() => Checked.prototype.tapPromise.call(new Checked(), "A", () => {}),
+				/tapPromise is not supported on a SyncBailHook/
+			);
 		});
 
 		it("should still create a plain hook when called without new", () => {
@@ -807,9 +854,10 @@ describe("Hook", () => {
 			const calls = [];
 			hook.tap("A", (value) => calls.push(value));
 			hook.call(1);
-			expect(calls).toEqual([1]);
-			expect(hook).toBeInstanceOf(SyncHook);
-			expect(Object.getPrototypeOf(hook)).toBe(
+			assert.deepStrictEqual(calls, [1]);
+			assert.ok(hook instanceof SyncHook);
+			assert.strictEqual(
+				Object.getPrototypeOf(hook),
 				Object.getPrototypeOf(new SyncHook())
 			);
 		});
@@ -828,8 +876,8 @@ describe("Hook", () => {
 			const calls = [];
 			hook.tap("A", (value) => calls.push(value));
 			hook.call(1);
-			expect(hook.tapped).toBe("A");
-			expect(calls).toEqual([1]);
+			assert.strictEqual(hook.tapped, "A");
+			assert.deepStrictEqual(calls, [1]);
 		});
 
 		it("should reject a subclass overriding a compiled call method", () => {
@@ -841,11 +889,13 @@ describe("Hook", () => {
 					return Promise.resolve();
 				}
 			}
-			expect(() => new CallOverride()).toThrow(
-				"CallOverride cannot override call, which SyncHook replaces with its compiled function"
+			assert.throws(
+				() => new CallOverride(),
+				/CallOverride cannot override call, which SyncHook replaces with its compiled function/
 			);
-			expect(() => new PromiseOverride()).toThrow(
-				"PromiseOverride cannot override promise, which AsyncSeriesHook replaces with its compiled function"
+			assert.throws(
+				() => new PromiseOverride(),
+				/PromiseOverride cannot override promise, which AsyncSeriesHook replaces with its compiled function/
 			);
 		});
 	});
@@ -894,7 +944,7 @@ describe("Hook", () => {
 		hook.call();
 		// C goes to the front, as `Y` has no tap, but stays behind B, whose
 		// `before` names C.
-		expect(calls).toEqual(["B", "C", "A", "D", "E"]);
+		assert.deepStrictEqual(calls, ["B", "C", "A", "D", "E"]);
 	});
 
 	it("should keep taps in front of a later tap named in their before (#168)", () => {
@@ -904,7 +954,7 @@ describe("Hook", () => {
 		hook.tap({ name: "b", before: "c" }, () => calls.push("b"));
 		hook.tap("c", () => calls.push("c"));
 		hook.call();
-		expect(calls).toEqual(["a", "b", "c"]);
+		assert.deepStrictEqual(calls, ["a", "b", "c"]);
 	});
 
 	it("should keep a chain of before options registered in order (#168)", () => {
@@ -916,7 +966,7 @@ describe("Hook", () => {
 		hook.tap({ name: "c", before: "d" }, () => calls.push("c"));
 		hook.tap("d", () => calls.push("d"));
 		hook.call();
-		expect(calls).toEqual(["a", "b", "c", "x", "d"]);
+		assert.deepStrictEqual(calls, ["a", "b", "c", "x", "d"]);
 	});
 
 	it("should keep a tap with a before naming no tap at the front (webpack/webpack#20693)", () => {
@@ -931,7 +981,7 @@ describe("Hook", () => {
 		);
 		hook.tap("Later", () => calls.push("Later"));
 		hook.call();
-		expect(calls).toEqual(["HMR", "Other", "Later"]);
+		assert.deepStrictEqual(calls, ["HMR", "Other", "Later"]);
 	});
 
 	it("should keep a tap behind a tap naming it in before even with a lower stage (#168)", () => {
@@ -941,7 +991,7 @@ describe("Hook", () => {
 		hook.tap({ name: "b", stage: -10 }, () => calls.push("b"));
 		hook.tap({ name: "c", stage: -20 }, () => calls.push("c"));
 		hook.call();
-		expect(calls).toEqual(["c", "a", "b"]);
+		assert.deepStrictEqual(calls, ["c", "a", "b"]);
 	});
 
 	it("should let the own before of a tap win when both before options can't hold", () => {
@@ -952,7 +1002,7 @@ describe("Hook", () => {
 		// x wants to run before n, n wants to run before y, y before x.
 		hook.tap({ name: "n", before: "y" }, () => calls.push("n"));
 		hook.call();
-		expect(calls).toEqual(["n", "y", "x"]);
+		assert.deepStrictEqual(calls, ["n", "y", "x"]);
 	});
 
 	it("should let the own before of a tap win when another name in it has no tap", () => {
@@ -962,7 +1012,7 @@ describe("Hook", () => {
 		hook.tap({ name: "y", before: "x" }, () => calls.push("y"));
 		hook.tap({ name: "n", before: ["y", "missing"] }, () => calls.push("n"));
 		hook.call();
-		expect(calls).toEqual(["n", "y", "x"]);
+		assert.deepStrictEqual(calls, ["n", "y", "x"]);
 	});
 
 	it("should treat a NaN stage as the default stage", () => {
@@ -978,7 +1028,7 @@ describe("Hook", () => {
 		hook.tap({ name: "E", stage: -5 }, () => calls.push("E"));
 
 		hook.call();
-		expect(calls).toEqual(["E", "B", "C", "D", "A"]);
+		assert.deepStrictEqual(calls, ["E", "B", "C", "D", "A"]);
 	});
 
 	it("should trim before values like tap names", () => {
@@ -1015,7 +1065,7 @@ describe("Hook", () => {
 		);
 
 		hook.call();
-		expect(calls).toEqual(["E", "First", "C", "D", "A", "B"]);
+		assert.deepStrictEqual(calls, ["E", "First", "C", "D", "A", "B"]);
 	});
 
 	it("should insert before all taps sharing a name used in before", () => {
@@ -1038,7 +1088,7 @@ describe("Hook", () => {
 
 		calls.length = 0;
 		hook.call();
-		expect(calls).toEqual(["X", "B", "A1", "Y", "A2"]);
+		assert.deepStrictEqual(calls, ["X", "B", "A1", "Y", "A2"]);
 
 		hook.tap(
 			{
@@ -1051,7 +1101,7 @@ describe("Hook", () => {
 
 		calls.length = 0;
 		hook.call();
-		expect(calls).toEqual(["X", "B", "C", "A1", "Y", "A2"]);
+		assert.deepStrictEqual(calls, ["X", "B", "C", "A1", "Y", "A2"]);
 
 		hook.tap(
 			{
@@ -1064,7 +1114,7 @@ describe("Hook", () => {
 
 		calls.length = 0;
 		hook.call();
-		expect(calls).toEqual(["D", "X", "B", "C", "A1", "Y", "A2"]);
+		assert.deepStrictEqual(calls, ["D", "X", "B", "C", "A1", "Y", "A2"]);
 	});
 
 	it("should keep every tap when an interceptor's register taps the same hook", () => {
@@ -1095,19 +1145,25 @@ describe("Hook", () => {
 			}
 		});
 
-		expect(registered).toEqual(["A", "B", "First", "BeforeB", "Last", "C"]);
-		expect(hook.taps.map((tap) => tap.name)).toEqual([
-			"First",
+		assert.deepStrictEqual(registered, [
 			"A",
-			"BeforeB",
 			"B",
-			"C",
-			"Last"
+			"First",
+			"BeforeB",
+			"Last",
+			"C"
 		]);
-		expect(hook.taps.every((tap) => tap.seen)).toBe(true);
+		assert.deepStrictEqual(
+			hook.taps.map((tap) => tap.name),
+			["First", "A", "BeforeB", "B", "C", "Last"]
+		);
+		assert.strictEqual(
+			hook.taps.every((tap) => tap.seen),
+			true
+		);
 
 		hook.call();
-		expect(calls).toEqual(["First", "A", "BeforeB", "B", "C", "Last"]);
+		assert.deepStrictEqual(calls, ["First", "A", "BeforeB", "B", "C", "Last"]);
 	});
 
 	it("should keep the outer register results when register calls intercept again", () => {
@@ -1126,11 +1182,17 @@ describe("Hook", () => {
 			}
 		});
 
-		expect(hook.taps.map((tap) => tap.name)).toEqual(["A", "B"]);
+		assert.deepStrictEqual(
+			hook.taps.map((tap) => tap.name),
+			["A", "B"]
+		);
 		// Every tap keeps the outer result. B was replaced by the nested
 		// interceptor before the outer one saw it, so it has both.
-		expect(hook.taps.map((tap) => Boolean(tap.outer))).toEqual([true, true]);
-		expect(hook.taps[1].inner).toBe(true);
+		assert.deepStrictEqual(
+			hook.taps.map((tap) => Boolean(tap.outer)),
+			[true, true]
+		);
+		assert.strictEqual(hook.taps[1].inner, true);
 	});
 
 	it("should compile only once for a reference to call saved before the hook changed", () => {
@@ -1151,8 +1213,16 @@ describe("Hook", () => {
 		saved(3);
 		saved(4);
 
-		expect(compiled).toBe(1);
-		expect(calls).toEqual(["A 1", "A 2", "B 2", "A 3", "B 3", "A 4", "B 4"]);
+		assert.strictEqual(compiled, 1);
+		assert.deepStrictEqual(calls, [
+			"A 1",
+			"A 2",
+			"B 2",
+			"A 3",
+			"B 3",
+			"A 4",
+			"B 4"
+		]);
 	});
 
 	it("should report a falsy value thrown by an interceptor as an error", async () => {
@@ -1167,8 +1237,8 @@ describe("Hook", () => {
 			const err = await new Promise((resolve) => {
 				hook.callAsync(1, resolve);
 			});
-			expect(err).toBeInstanceOf(Error);
-			expect(err.message).toBe(`Interceptor throws "${thrown}" value`);
+			assert.ok(err instanceof Error);
+			assert.strictEqual(err.message, `Interceptor throws "${thrown}" value`);
 		}
 	});
 
@@ -1184,7 +1254,7 @@ describe("Hook", () => {
 		const err = await new Promise((resolve) => {
 			hook.callAsync(1, resolve);
 		});
-		expect(err).toBeInstanceOf(Error);
+		assert.ok(err instanceof Error);
 	});
 
 	it("should pass a tapPromise result with a non-function then to the callback as an error", async () => {
@@ -1194,8 +1264,8 @@ describe("Hook", () => {
 		const err = await new Promise((resolve) => {
 			hook.callAsync(resolve);
 		});
-		expect(err).toBeInstanceOf(Error);
-		expect(err.message).toMatch(/did not return promise/);
+		assert.ok(err instanceof Error);
+		assert.ok(/did not return promise/.test(err.message));
 	});
 
 	it("should insert taps in the same order as the shift-based insert", () => {
@@ -1276,7 +1346,8 @@ describe("Hook", () => {
 					hook.taps.find((tap) => tap.id === k)
 				);
 			}
-			expect(hook.taps.map((tap) => tap.id)).toEqual(
+			assert.deepStrictEqual(
+				hook.taps.map((tap) => tap.id),
 				expected.map((tap) => tap.id)
 			);
 		}

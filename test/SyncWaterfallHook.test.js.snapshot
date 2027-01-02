@@ -1,0 +1,257 @@
+exports[`SyncWaterfallHook > should have to correct behavior 1`] = `
+{
+  "sync": {
+    "callNone": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "callNoneWithArg": {
+      "type": "return",
+      "value": 42
+    },
+    "callSingleSync": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "callSingleSyncWithArgCalled": 42,
+    "callSingleSyncWithArg": {
+      "type": "return",
+      "value": 42
+    },
+    "callMultipleSync": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "callMultipleSyncWithArgCalled1": 42,
+    "callMultipleSyncWithArgCalled2": 84,
+    "callMultipleSyncWithArg": {
+      "type": "return",
+      "value": 127
+    },
+    "callMultipleSyncWithArgNoReturnCalled1": 42,
+    "callMultipleSyncWithArgNoReturnCalled2": 42,
+    "callMultipleSyncWithArgNoReturn": {
+      "type": "return",
+      "value": 42
+    },
+    "callMultipleSyncWithArgFirstReturnCalled1": 42,
+    "callMultipleSyncWithArgFirstReturnCalled2": 84,
+    "callMultipleSyncWithArgFirstReturn": {
+      "type": "return",
+      "value": 84
+    },
+    "callMultipleSyncWithArgLastReturnCalled1": 42,
+    "callMultipleSyncWithArgLastReturnCalled2": 42,
+    "callMultipleSyncWithArgLastReturn": {
+      "type": "return",
+      "value": 85
+    },
+    "callMultipleSyncWithArgsCalled1": [
+      42,
+      43,
+      44
+    ],
+    "callMultipleSyncWithArgsCalled2": [
+      129,
+      43,
+      44
+    ],
+    "callMultipleSyncWithArgs": {
+      "type": "return",
+      "value": 217
+    },
+    "callMultipleSyncError": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "callInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "callInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "callInterceptedTap1": {
+      "type": "sync",
+      "fn": 2,
+      "name": "sync2"
+    },
+    "callInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "callIntercepted": {
+      "type": "return",
+      "value": 9
+    },
+    "callAsyncNone": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "callAsyncNoneWithArg": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncSingleSync": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "callAsyncSingleSyncWithArgCalled": 42,
+    "callAsyncSingleSyncWithArg": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleSync": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "callAsyncMultipleSyncWithArgCalled1": 42,
+    "callAsyncMultipleSyncWithArgCalled2": 84,
+    "callAsyncMultipleSyncWithArg": {
+      "type": "async",
+      "value": 127
+    },
+    "callAsyncMultipleSyncWithArgNoReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgNoReturnCalled2": 42,
+    "callAsyncMultipleSyncWithArgNoReturn": {
+      "type": "async",
+      "value": 42
+    },
+    "callAsyncMultipleSyncWithArgFirstReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgFirstReturnCalled2": 84,
+    "callAsyncMultipleSyncWithArgFirstReturn": {
+      "type": "async",
+      "value": 84
+    },
+    "callAsyncMultipleSyncWithArgLastReturnCalled1": 42,
+    "callAsyncMultipleSyncWithArgLastReturnCalled2": 42,
+    "callAsyncMultipleSyncWithArgLastReturn": {
+      "type": "async",
+      "value": 85
+    },
+    "callAsyncMultipleSyncWithArgsCalled1": [
+      42,
+      43,
+      44
+    ],
+    "callAsyncMultipleSyncWithArgsCalled2": [
+      129,
+      43,
+      44
+    ],
+    "callAsyncMultipleSyncWithArgs": {
+      "type": "async",
+      "value": 217
+    },
+    "callAsyncMultipleSyncError": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "callAsyncInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "callAsyncInterceptedTap1": {
+      "type": "sync",
+      "fn": 2,
+      "name": "sync2"
+    },
+    "callAsyncInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "callAsyncIntercepted": {
+      "type": "async",
+      "value": 9
+    },
+    "promiseNone": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "promiseNoneWithArg": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseSingleSync": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "promiseSingleSyncWithArgCalled": 42,
+    "promiseSingleSyncWithArg": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleSync": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "promiseMultipleSyncWithArgCalled1": 42,
+    "promiseMultipleSyncWithArgCalled2": 84,
+    "promiseMultipleSyncWithArg": {
+      "type": "promise",
+      "value": 127
+    },
+    "promiseMultipleSyncWithArgNoReturnCalled1": 42,
+    "promiseMultipleSyncWithArgNoReturnCalled2": 42,
+    "promiseMultipleSyncWithArgNoReturn": {
+      "type": "promise",
+      "value": 42
+    },
+    "promiseMultipleSyncWithArgFirstReturnCalled1": 42,
+    "promiseMultipleSyncWithArgFirstReturnCalled2": 84,
+    "promiseMultipleSyncWithArgFirstReturn": {
+      "type": "promise",
+      "value": 84
+    },
+    "promiseMultipleSyncWithArgLastReturnCalled1": 42,
+    "promiseMultipleSyncWithArgLastReturnCalled2": 42,
+    "promiseMultipleSyncWithArgLastReturn": {
+      "type": "promise",
+      "value": 85
+    },
+    "promiseMultipleSyncWithArgsCalled1": [
+      42,
+      43,
+      44
+    ],
+    "promiseMultipleSyncWithArgsCalled2": [
+      129,
+      43,
+      44
+    ],
+    "promiseMultipleSyncWithArgs": {
+      "type": "promise",
+      "value": 217
+    },
+    "promiseMultipleSyncError": {
+      "error": "Waterfall hooks must have at least one argument"
+    },
+    "promiseInterceptedCall1": [
+      1,
+      2,
+      3
+    ],
+    "promiseInterceptedCall2": [
+      1,
+      2,
+      3
+    ],
+    "promiseInterceptedTap1": {
+      "type": "sync",
+      "fn": 2,
+      "name": "sync2"
+    },
+    "promiseInterceptedTap2": {
+      "type": "sync",
+      "fn": 3,
+      "name": "sync1"
+    },
+    "promiseIntercepted": {
+      "type": "promise",
+      "value": 9
+    }
+  },
+  "async": {},
+  "intercept": {}
+}
+`;

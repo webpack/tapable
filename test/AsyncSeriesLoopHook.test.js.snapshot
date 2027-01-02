@@ -1,0 +1,130 @@
+exports[`AsyncSeriesLoopHook > should have to correct behavior 1`] = `
+{
+  "sync": {
+    "callAsyncNone": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncNoneWithArg": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncSingleSyncCalled": 42,
+    "callAsyncSingleSync": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultipleSyncCalled1": 83,
+    "callAsyncMultipleSyncCalled2": 42,
+    "callAsyncMultipleSync": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncInterceptedSyncCalledCall": 1,
+    "callAsyncInterceptedSyncCalledLoop": 83,
+    "callAsyncInterceptedSyncCalledTap": 125,
+    "callAsyncInterceptedSyncCalled1": 83,
+    "callAsyncInterceptedSyncCalled2": 42,
+    "callAsyncInterceptedSync": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "promiseNone": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseNoneWithArg": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseSingleSyncCalled": 42,
+    "promiseSingleSync": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultipleSyncCalled1": 83,
+    "promiseMultipleSyncCalled2": 42,
+    "promiseMultipleSync": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseInterceptedSyncCalledCall": 1,
+    "promiseInterceptedSyncCalledLoop": 83,
+    "promiseInterceptedSyncCalledTap": 125,
+    "promiseInterceptedSyncCalled1": 83,
+    "promiseInterceptedSyncCalled2": 42,
+    "promiseInterceptedSync": {
+      "type": "promise",
+      "value": "[undefined]"
+    }
+  },
+  "async": {
+    "callAsyncBrokenPromise": {
+      "type": "async",
+      "error": "Tap function (tapPromise) did not return promise (returned this is not a promise)"
+    },
+    "callAsyncSinglePromiseCalled": 42,
+    "callAsyncSinglePromise": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultiplePromiseCalled1": 83,
+    "callAsyncMultiplePromiseCalled2": 42,
+    "callAsyncMultiplePromise": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncSingleAsyncCalled": 42,
+    "callAsyncSingleAsync": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMultipleAsyncCalled1": 83,
+    "callAsyncMultipleAsyncCalled2": 42,
+    "callAsyncMultipleAsync": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "callAsyncMixedCalled1": 124,
+    "callAsyncMixedCalled2": 83,
+    "callAsyncMixedCalled3": 42,
+    "callAsyncMixed": {
+      "type": "async",
+      "value": "[undefined]"
+    },
+    "promiseBrokenPromise": {
+      "type": "promise",
+      "error": "Tap function (tapPromise) did not return promise (returned this is not a promise)"
+    },
+    "promiseSinglePromiseCalled": 42,
+    "promiseSinglePromise": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultiplePromiseCalled1": 83,
+    "promiseMultiplePromiseCalled2": 42,
+    "promiseMultiplePromise": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseSingleAsyncCalled": 42,
+    "promiseSingleAsync": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMultipleAsyncCalled1": 83,
+    "promiseMultipleAsyncCalled2": 42,
+    "promiseMultipleAsync": {
+      "type": "promise",
+      "value": "[undefined]"
+    },
+    "promiseMixedCalled1": 124,
+    "promiseMixedCalled2": 83,
+    "promiseMixedCalled3": 42,
+    "promiseMixed": {
+      "type": "promise",
+      "value": "[undefined]"
+    }
+  }
+}
+`;

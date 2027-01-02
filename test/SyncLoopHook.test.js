@@ -3,31 +3,37 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it, mock } = require("node:test");
 const SyncLoopHook = require("../lib/SyncLoopHook");
-const HookTester = require("./HookTester.test");
+const HookTester = require("./helpers/HookTester");
+const { getCalls, getLastCall } = require("./helpers/mocks");
+const snapshot = require("./helpers/snapshot");
 
 describe("SyncLoopHook", () => {
 	it("should throw on tapAsync", () => {
 		const hook = new SyncLoopHook(["a"]);
-		expect(() => hook.tapAsync("A", () => {})).toThrow(
+		assert.throws(
+			() => hook.tapAsync("A", () => {}),
 			/tapAsync is not supported on a SyncLoopHook/
 		);
 	});
 
 	it("should throw on tapPromise", () => {
 		const hook = new SyncLoopHook(["a"]);
-		expect(() => hook.tapPromise("A", () => {})).toThrow(
+		assert.throws(
+			() => hook.tapPromise("A", () => {}),
 			/tapPromise is not supported on a SyncLoopHook/
 		);
 	});
 
-	it("should have to correct behavior", async () => {
+	it("should have to correct behavior", async (t) => {
 		const tester = new HookTester((args) => new SyncLoopHook(args));
 
 		const result = await tester.runForLoop(true);
 
-		expect(result).toMatchSnapshot();
-	}, 15000);
+		snapshot(t, result);
+	});
 
 	it("should loop through taps until all return undefined", () => {
 		const hook = new SyncLoopHook(["counter"]);
@@ -40,8 +46,8 @@ describe("SyncLoopHook", () => {
 			if (secondCalls++ < 1) return true;
 		});
 		hook.call();
-		expect(firstCalls).toBeGreaterThanOrEqual(3);
-		expect(secondCalls).toBeGreaterThanOrEqual(2);
+		assert.ok(firstCalls >= 3);
+		assert.ok(secondCalls >= 2);
 	});
 
 	it("should call the error interceptor when a tap throws in call()", () => {
@@ -49,8 +55,8 @@ describe("SyncLoopHook", () => {
 		const error = new Error("boom");
 		let firstCalls = 0;
 
-		const mockError = jest.fn();
-		const mockDone = jest.fn();
+		const mockError = mock.fn();
+		const mockDone = mock.fn();
 
 		hook.intercept({
 			error: mockError,
@@ -64,19 +70,22 @@ describe("SyncLoopHook", () => {
 			throw error;
 		});
 
-		expect(() => hook.call()).toThrow(error);
+		assert.throws(
+			() => hook.call(),
+			(err) => err === error
+		);
 
-		expect(firstCalls).toBe(3);
-		expect(mockError).toHaveBeenCalledTimes(1);
-		expect(mockError).toHaveBeenLastCalledWith(error);
-		expect(mockDone).not.toHaveBeenCalled();
+		assert.strictEqual(firstCalls, 3);
+		assert.strictEqual(mockError.mock.callCount(), 1);
+		assert.deepStrictEqual(getLastCall(mockError), [error]);
+		assert.strictEqual(mockDone.mock.callCount(), 0);
 	});
 
 	it("should call the result interceptor when a tap restarts the loop", () => {
 		const hook = new SyncLoopHook(["arg"]);
-		const mockLoop = jest.fn();
-		const mockResult = jest.fn();
-		const mockDone = jest.fn();
+		const mockLoop = mock.fn();
+		const mockResult = mock.fn();
+		const mockDone = mock.fn();
 		let count = 2;
 		hook.intercept({ loop: mockLoop, result: mockResult, done: mockDone });
 		hook.tap("A", () => {});
@@ -84,27 +93,27 @@ describe("SyncLoopHook", () => {
 
 		hook.call(1);
 
-		expect(mockLoop).toHaveBeenCalledTimes(3);
-		expect(mockResult.mock.calls).toEqual([["again1"], ["again0"]]);
-		expect(mockDone).toHaveBeenCalledTimes(1);
+		assert.strictEqual(mockLoop.mock.callCount(), 3);
+		assert.deepStrictEqual(getCalls(mockResult), [["again1"], ["again0"]]);
+		assert.strictEqual(mockDone.mock.callCount(), 1);
 	});
 
 	it("should not call the result interceptor when no tap returns a value", () => {
 		const hook = new SyncLoopHook();
-		const mockResult = jest.fn();
+		const mockResult = mock.fn();
 		hook.intercept({ result: mockResult });
 		hook.tap("A", () => {});
 
 		hook.call();
 
-		expect(mockResult).not.toHaveBeenCalled();
+		assert.strictEqual(mockResult.mock.callCount(), 0);
 	});
 
 	it("should be callable without arguments using default args", () => {
 		const hook = new SyncLoopHook();
-		const mock = jest.fn();
-		hook.tap("A", mock);
+		const mockFn = mock.fn();
+		hook.tap("A", mockFn);
 		hook.call();
-		expect(mock).toHaveBeenCalledTimes(1);
+		assert.strictEqual(mockFn.mock.callCount(), 1);
 	});
 });

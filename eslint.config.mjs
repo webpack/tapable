@@ -20,11 +20,19 @@ export default defineConfig([
 		}
 	},
 	{
+		// Tests use short names, and run on Node.js 8 and newer only: ES2018
+		// syntax is the limit there.
 		files: ["test/**/*"],
 		languageOptions: {
 			parserOptions: {
 				ecmaVersion: 2018
 			}
+		},
+		rules: {
+			"id-length": "off",
+			"no-console": "off",
+			"n/no-unsupported-features/es-syntax": "off",
+			"n/no-unsupported-features/node-builtins": "off"
 		}
 	},
 	{

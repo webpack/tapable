@@ -31,35 +31,25 @@
     "fmt:base": "node ./node_modules/prettier/bin/prettier.cjs --cache --ignore-unknown .",
     "fix": "npm run fix:code && npm run fmt",
     "fix:code": "npm run lint:code -- --fix",
-    "test": "jest",
+    "test": "node --test --test-reporter=dot \"test/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"lib/**\" --test-reporter=dot --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"test/*.test.js\"",
+    "test:update-snapshots": "node --test --test-reporter=dot --test-update-snapshots \"test/*.test.js\"",
+    "test:legacy": "jest",
+    "test:legacy:coverage": "jest --coverage",
     "benchmark": "node --max-old-space-size=4096 --hash-seed=1 --random-seed=1 --no-opt --predictable --predictable-gc-schedule --interpreted-frames-native-stack --allow-natives-syntax --expose-gc --no-concurrent-sweeping ./benchmark/run.mjs",
     "version": "changeset version",
     "release": "changeset publish"
   },
-  "jest": {
-    "transform": {
-      "test[\\\\/].+\\.js$": "babel-jest"
-    },
-    "snapshotFormat": {
-      "escapeString": true,
-      "printBasicPrototype": true
-    }
-  },
   "devDependencies": {
-    "@babel/core": "^8.1.5",
-    "@babel/preset-env": "^8.1.5",
-    "@changesets/cli": "^3.1.0",
+    "@changesets/cli": "^3.2.0",
     "@changesets/get-github-info": "^1.0.1",
     "@codspeed/core": "^6.1.1",
-    "@stylistic/eslint-plugin": "^6.0.1",
-    "babel-jest": "^30.3.0",
-    "eslint": "^10.16.0",
-    "eslint-config-webpack": "^5.1.1",
-    "jest": "^30.3.0",
-    "prettier": "^3.10.2",
-    "prettier-1": "npm:prettier@^1",
-    "tinybench": "^6.2.5",
-    "typescript": "^6.0.3"
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-config-webpack": "^5.5.0",
+    "prettier": "^3.10.3",
+    "tinybench": "^6.2.6",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=6"

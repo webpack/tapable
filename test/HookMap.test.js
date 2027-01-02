@@ -3,32 +3,36 @@
 */
 "use strict";
 
+const assert = require("assert");
+const { describe, it, mock } = require("node:test");
+const AsyncSeriesHook = require("../lib/AsyncSeriesHook");
 const HookMapTest = require("../lib/HookMap");
 const SyncHook = require("../lib/SyncHook");
+const { getCalls, getLastCall } = require("./helpers/mocks");
 
 describe("HookMap", () => {
 	it("should return undefined from get when the key is unknown", () => {
 		const map = new HookMapTest(() => new SyncHook());
-		expect(map.get("missing")).toBeUndefined();
+		assert.strictEqual(map.get("missing"), undefined);
 	});
 
 	it("should lazily create hooks through for(...) and cache them", () => {
-		const factory = jest.fn(() => new SyncHook(["a"]));
+		const factory = mock.fn(() => new SyncHook(["a"]));
 		const map = new HookMapTest(factory, "myMap");
 
-		expect(map.name).toBe("myMap");
+		assert.strictEqual(map.name, "myMap");
 
 		const hook1 = map.for("key1");
 		const hook2 = map.for("key1");
 		const hook3 = map.for("key2");
 
-		expect(hook1).toBe(hook2);
-		expect(hook1).not.toBe(hook3);
-		expect(factory).toHaveBeenCalledTimes(2);
-		expect(factory).toHaveBeenNthCalledWith(1, "key1");
-		expect(factory).toHaveBeenNthCalledWith(2, "key2");
+		assert.strictEqual(hook1, hook2);
+		assert.notStrictEqual(hook1, hook3);
+		assert.strictEqual(factory.mock.callCount(), 2);
+		assert.deepStrictEqual(getCalls(factory)[0], ["key1"]);
+		assert.deepStrictEqual(getCalls(factory)[1], ["key2"]);
 
-		expect(map.get("key1")).toBe(hook1);
+		assert.strictEqual(map.get("key1"), hook1);
 	});
 
 	it("should apply interceptor factories when creating hooks", () => {
@@ -37,113 +41,103 @@ describe("HookMap", () => {
 
 		map.intercept({
 			factory: (key, hook) => {
-				expect(key).toBe("foo");
-				expect(hook).toBeDefined();
+				assert.strictEqual(key, "foo");
+				assert.notStrictEqual(hook, undefined);
 				return wrapped;
 			}
 		});
 
-		expect(map.for("foo")).toBe(wrapped);
+		assert.strictEqual(map.for("foo"), wrapped);
 	});
 
 	it("should default the interceptor factory to pass-through", () => {
 		const map = new HookMapTest(() => new SyncHook());
 		map.intercept({});
 		const hook = map.for("bar");
-		expect(hook).toBeDefined();
-		expect(map.get("bar")).toBe(hook);
+		assert.notStrictEqual(hook, undefined);
+		assert.strictEqual(map.get("bar"), hook);
 	});
 
 	it("should keep the hook cached by a nested for(...) from an interceptor", () => {
 		const map = new HookMapTest(() => new SyncHook(["a"]));
-		const mock = jest.fn();
+		const mockFn = mock.fn();
 		const installed = new Set();
 
 		map.intercept({
 			factory: (key, hook) => {
 				if (!installed.has(key)) {
 					installed.add(key);
-					map.for(key).tap("lazy", mock);
+					map.for(key).tap("lazy", mockFn);
 				}
 				return hook;
 			}
 		});
 
 		const hook = map.for("k");
-		expect(map.get("k")).toBe(hook);
-		expect(map.for("k")).toBe(hook);
+		assert.strictEqual(map.get("k"), hook);
+		assert.strictEqual(map.for("k"), hook);
 
 		hook.call(1);
-		expect(mock).toHaveBeenCalledTimes(1);
-		expect(mock).toHaveBeenCalledWith(1);
+		assert.strictEqual(mockFn.mock.callCount(), 1);
+		assert.deepStrictEqual(getLastCall(mockFn), [1]);
 	});
 
 	it("should keep the hook cached by a nested for(...) from the factory", () => {
-		const mock = jest.fn();
+		const mockFn = mock.fn();
 		let nested = false;
 		const map = new HookMapTest((key) => {
 			if (!nested) {
 				nested = true;
-				map.for(key).tap("lazy", mock);
+				map.for(key).tap("lazy", mockFn);
 			}
 			return new SyncHook(["a"]);
 		});
 
 		const hook = map.for("k");
-		expect(map.get("k")).toBe(hook);
+		assert.strictEqual(map.get("k"), hook);
 
 		hook.call(1);
-		expect(mock).toHaveBeenCalledTimes(1);
-		expect(mock).toHaveBeenCalledWith(1);
+		assert.strictEqual(mockFn.mock.callCount(), 1);
+		assert.deepStrictEqual(getLastCall(mockFn), [1]);
 	});
 
 	it("should treat an undefined interceptor factory as pass-through", () => {
 		const created = new SyncHook();
 		const map = new HookMapTest(() => created);
-		const factory = jest.fn((key, hook) => hook);
+		const factory = mock.fn((key, hook) => hook);
 
 		map.intercept({ factory: undefined });
 		map.intercept({ factory });
 
-		expect(map.for("bar")).toBe(created);
-		expect(map.get("bar")).toBe(created);
-		expect(factory).toHaveBeenCalledWith("bar", created);
+		assert.strictEqual(map.for("bar"), created);
+		assert.strictEqual(map.get("bar"), created);
+		assert.deepStrictEqual(getLastCall(factory), ["bar", created]);
 	});
 
-	it("should forward deprecated tap helpers to the underlying hook", () => {
-		const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+	it("should forward deprecated tap helpers to the underlying hook", async () => {
+		const warn = mock.method(console, "warn", () => {});
 		const map = new HookMapTest(() => new SyncHook(["a"]));
 
-		const syncMock = jest.fn();
+		const syncMock = mock.fn();
 		map.tap("k", "plugin-sync", syncMock);
 		map.for("k").call(1);
-		expect(syncMock).toHaveBeenCalledWith(1);
+		assert.deepStrictEqual(getLastCall(syncMock), [1]);
 
-		const asyncMap = new HookMapTest(
-			() => new (require("../lib/AsyncSeriesHook"))(["a"])
-		);
-		const asyncMock = jest.fn((_a, cb) => cb());
+		const asyncMap = new HookMapTest(() => new AsyncSeriesHook(["a"]));
+		const asyncMock = mock.fn((_a, cb) => cb());
 		asyncMap.tapAsync("k", "plugin-async", asyncMock);
-
-		return new Promise((resolve) => {
-			asyncMap.for("k").callAsync(2, () => {
-				expect(asyncMock).toHaveBeenCalled();
-
-				const promiseMap = new HookMapTest(
-					() => new (require("../lib/AsyncSeriesHook"))(["a"])
-				);
-				const promiseMock = jest.fn(() => Promise.resolve());
-				promiseMap.tapPromise("k", "plugin-promise", promiseMock);
-
-				promiseMap
-					.for("k")
-					.promise(3)
-					.then(() => {
-						expect(promiseMock).toHaveBeenCalledWith(3);
-						warn.mockRestore();
-						resolve();
-					});
-			});
+		await new Promise((resolve) => {
+			asyncMap.for("k").callAsync(2, resolve);
 		});
+		assert.strictEqual(asyncMock.mock.callCount(), 1);
+		assert.strictEqual(getLastCall(asyncMock)[0], 2);
+
+		const promiseMap = new HookMapTest(() => new AsyncSeriesHook(["a"]));
+		const promiseMock = mock.fn(() => Promise.resolve());
+		promiseMap.tapPromise("k", "plugin-promise", promiseMock);
+		await promiseMap.for("k").promise(3);
+		assert.deepStrictEqual(getLastCall(promiseMock), [3]);
+
+		warn.mock.restore();
 	});
 });
